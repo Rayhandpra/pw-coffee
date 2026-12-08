@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PW Coffee — Coffee, Food &amp; Chill | Semarang</title>
+<meta name="description" content="Menu PW Coffee Semarang Barat: matcha, kopi, nasi, mie, dan cemilan. Lihat minuman dalam 3D. Buka setiap hari 15.00–23.00 WIB.">
+<meta name="theme-color" content="#6f8a3d">
+<meta property="og:title" content="PW Coffee — Coffee, Food &amp; Chill">
+<meta property="og:description" content="Menu lengkap PW Coffee, Semarang Barat. Buka setiap hari 15.00–23.00 WIB.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/logo-pw-360.png">
+<link rel="icon" type="image/png" href="img/logo-pw-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "PW Coffee", "description": "PW Coffee, Coffee, Food & Chill di Semarang Barat.", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Puspowarno Selatan III No.63, Salamanmloyo", "addressLocality": "Semarang", "addressRegion": "Jawa Tengah", "postalCode": "50149", "addressCountry": "ID"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "15:00", "closes": "23:00"}], "sameAs": ["https://instagram.com/pwcoffee.smg"], "foundingDate": "2021"}</script>
+<style>
+:root{
+  --cream:#f6f0e0; --paper:#fffcf3; --oat:#ebe1c8; --ink:#33241a; --ink2:#6b5646;
+  --avo:#8da24a; --avo-d:#5e7634; --avo-l:#e4ebc9; --moc:#8a5a3a; --moc-d:#5c3b27; --car:#c58f52;
+  --txt:#fff8e6; --line:rgba(51,36,26,.12);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--car);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- tone ---------- */
+.tone-matcha{--t:#5e7634;--tl:#e4ebc9}
+.tone-coffee{--t:#7a4e32;--tl:#f1e2d0}
+.tone-food{--t:#8a6b2f;--tl:#f3e8cb}
+
+/* ---------- nav ---------- */
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--avo),var(--car));transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.nav{position:fixed;inset:0 0 auto 0;height:70px;z-index:50;display:flex;align-items:center;gap:22px;padding:0 max(20px,calc((100% - 1180px)/2));color:var(--txt);transition:background .3s,color .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(246,240,224,.92);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.brand b{display:block;font-family:var(--serif);font-size:19px;letter-spacing:.04em;line-height:1.1}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.links{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:600}
+.links a:not(.btn){opacity:.88;position:relative}
+.links a:not(.btn):hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;background:var(--txt);color:var(--ink);font-weight:700;font-size:14px;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.nav.scrolled .btn{background:var(--ink);color:var(--txt)}
+.status{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(255,248,230,.16)}
+.nav.scrolled .status{background:rgba(51,36,26,.07)}
+.status i{width:8px;height:8px;border-radius:50%;background:#c7b9a4}
+.status.open i{background:#9bd15a;box-shadow:0 0 0 0 rgba(155,209,90,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(155,209,90,0)}100%{box-shadow:0 0 0 0 rgba(155,209,90,0)}}
+.burger{display:none;margin-left:auto;width:42px;height:42px;border-radius:12px;background:rgba(255,248,230,.16);place-items:center}
+.nav.scrolled .burger{background:rgba(51,36,26,.07)}
+.burger i,.burger i::before,.burger i::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+
+/* ---------- stage 3D ---------- */
+.stage{position:relative;z-index:1;min-height:max(100svh,700px);overflow:hidden;color:var(--txt);border-radius:0 0 48px 48px;isolation:isolate;background:#6f8a3d;touch-action:pan-y}
+.bg{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity .9s ease;
+  background:radial-gradient(46% 58% at 50% 54%,var(--g) 0%,transparent 72%),linear-gradient(100deg,var(--d) 0%,var(--m) 58%,var(--m) 100%)}
+.bg.on{opacity:1}
+.grain{position:absolute;inset:0;z-index:-2;opacity:.5;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%20%200%200%200%200%20.2%20%200%200%200%200%20.1%20%200%200%200%20.5%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E")}
+.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:-1;background:linear-gradient(to top,rgba(36,24,16,.38),transparent);pointer-events:none}
+.word{position:absolute;left:50%;top:44%;z-index:-1;translate:calc(-50% + var(--mx,0)*-26px) -50%;white-space:nowrap;font-weight:800;letter-spacing:-.025em;line-height:.9;
+  font-size:min(23vw,calc(155vw / var(--wl,6)),340px);color:rgba(255,248,230,.06);-webkit-text-stroke:2px rgba(255,248,230,.3);user-select:none;pointer-events:none;transition:opacity .4s}
+.word.out{opacity:0}
+.center{position:absolute;inset:0;display:grid;place-items:center;perspective:1100px;pointer-events:none;padding:76px 0 196px}
+.rig{position:relative;height:100%;max-height:520px;aspect-ratio:.82;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));touch-action:pan-y}
+.floor{position:absolute;left:50%;bottom:-3%;width:78%;height:8%;translate:-50% 0;background:radial-gradient(closest-side,rgba(30,18,10,.5),transparent);filter:blur(7px);transform:translateZ(-30px)}
+.splash{position:absolute;left:50%;bottom:4%;width:112%;translate:-50% 0;transform:translateZ(-70px);color:var(--sp,#fff);opacity:.5;animation:splash .9s var(--ease) both}
+.splash svg{width:100%;height:auto}
+@keyframes splash{from{scale:.5;opacity:0}to{scale:1;opacity:.5}}
+.cupwrap{position:absolute;inset:0;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite alternate}
+.cupwrap img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 34px 28px rgba(30,18,10,.5))}
+.stage.gone .cupwrap img{filter:grayscale(.55) drop-shadow(0 34px 28px rgba(30,18,10,.5));opacity:.8}
+@keyframes sway{from{transform:translateY(0) rotateY(-5deg)}to{transform:translateY(-14px) rotateY(5deg)}}
+#fls{position:absolute;inset:0;transform-style:preserve-3d}
+.fl{position:absolute;left:calc(50% + var(--x)*1%);top:calc(50% + var(--y)*1%);width:var(--s);aspect-ratio:1;transform:translate3d(-50%,-50%,var(--z));transform-style:preserve-3d;
+  animation:fin .8s var(--ease) both;animation-delay:calc(var(--i)*80ms + 180ms)}
+@keyframes fin{from{scale:.15;opacity:0}to{scale:1;opacity:1}}
+.fl .in{position:absolute;inset:0;transform-style:preserve-3d;animation:flt var(--d) ease-in-out infinite alternate;animation-delay:var(--dl);filter:drop-shadow(0 14px 12px rgba(30,18,10,.32))}
+@keyframes flt{from{transform:translateY(-12px) rotate3d(1,1,0,-16deg) rotateZ(var(--r0))}to{transform:translateY(14px) rotate3d(1,.4,0,20deg) rotateZ(var(--r1))}}
+.fl svg{width:100%;height:100%;color:var(--c)}
+.cube{position:absolute;inset:14%;transform-style:preserve-3d;animation:cube 16s linear infinite;--h:calc(var(--s)*.36)}
+.cube i{position:absolute;inset:0;border-radius:12%;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(214,236,244,.16) 60%,rgba(255,255,255,.3))}
+.cube i:nth-child(1){transform:translateZ(var(--h))}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(var(--h))}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(var(--h))}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(var(--h))}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(var(--h))}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(var(--h))}
+@keyframes cube{to{transform:rotateX(360deg) rotateY(360deg)}}
+
+/* info kiri */
+.info{position:absolute;left:max(20px,calc((100% - 1180px)/2));top:50%;translate:0 -46%;width:min(36vw,440px);z-index:3}
+.kick{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.92}
+.kick b{padding:4px 10px;border-radius:99px;background:var(--txt);color:var(--ink);letter-spacing:.08em;font-size:11px}
+.info h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,5.2vw,72px);line-height:1.02;letter-spacing:-.015em;margin:14px 0 14px;text-wrap:balance}
+.info .lead{font-size:16px;line-height:1.6;max-width:40ch;opacity:.94;text-shadow:0 1px 10px rgba(0,0,0,.15)}
+.prices{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 24px}
+.pr{display:flex;align-items:baseline;gap:8px;padding:10px 18px 10px 16px;border-radius:18px;background:rgba(255,248,230,.16);border:1px solid rgba(255,248,230,.3);backdrop-filter:blur(6px)}
+.pr small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.pr b{font-family:var(--serif);font-size:34px;line-height:1}
+.pr em{font-style:normal;font-weight:700;font-size:15px}
+.gone-tag{display:inline-block;padding:8px 14px;border-radius:12px;background:rgba(36,24,16,.5);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;background:var(--txt);color:var(--ink);font-weight:700;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,18,10,.28)}
+.cta svg,.arrow{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.info.swap>*{animation:rise .6s var(--ease) both}
+.info.swap>*:nth-child(2){animation-delay:.05s}.info.swap>*:nth-child(3){animation-delay:.1s}.info.swap>*:nth-child(4){animation-delay:.15s}.info.swap>*:nth-child(5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+
+/* panel kanan */
+.spec{position:absolute;right:max(20px,calc((100% - 1180px)/2));top:50%;translate:0 -46%;width:250px;z-index:3;padding:20px;border-radius:24px;background:rgba(255,248,230,.13);border:1px solid rgba(255,248,230,.28);backdrop-filter:blur(12px)}
+.spec h2{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.spec ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.spec li{padding:6px 12px;border-radius:99px;background:rgba(255,248,230,.16);font-size:13px;font-weight:600}
+.meter{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:600;margin-top:9px}
+.dots5{display:flex;gap:5px}.dots5 i{width:11px;height:11px;border-radius:50%;background:rgba(255,248,230,.25);transition:background .4s}
+.dots5 i.on{background:var(--txt)}
+.spec.swap{animation:rise .6s var(--ease) both}
+
+/* dock */
+.dock{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:4;padding:0 20px}
+.tabs{display:flex;gap:8px;padding:5px;border-radius:99px;background:rgba(36,24,16,.28);backdrop-filter:blur(8px)}
+.tab{padding:8px 16px;border-radius:99px;font-size:13px;font-weight:700;transition:background .25s,color .25s}
+.tab.on{background:var(--txt);color:var(--ink)}
+.rail{display:flex;align-items:center;gap:12px;max-width:100%}
+.nv{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,248,230,.18);border:1px solid rgba(255,248,230,.35);transition:background .25s,transform .25s}
+.nv:hover{background:rgba(255,248,230,.32);transform:scale(1.06)}
+.nv svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.thumbs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:8px 6px;max-width:min(640px,calc(100vw - 150px))}
+.thumbs::-webkit-scrollbar{display:none}
+.tb{flex:none;width:52px;height:60px;border-radius:16px;background:rgba(255,248,230,.14);padding:5px;position:relative;transition:transform .3s var(--ease),background .3s}
+.tb img{width:100%;height:100%;object-fit:contain}
+.tb.on{background:rgba(255,248,230,.34);transform:translateY(-6px) scale(1.1);box-shadow:0 0 0 2px var(--txt)}
+.tb.gone img{opacity:.55;filter:grayscale(.6)}
+.hint{font-size:12px;opacity:.78;letter-spacing:.04em}
+.count3{position:absolute;right:max(20px,calc((100% - 1180px)/2));bottom:34px;font-size:13px;font-weight:700;letter-spacing:.14em;opacity:.85;z-index:4}
+
+/* ---------- menu ---------- */
+.menu{position:relative;margin-top:-48px;padding:112px 0 80px;background:var(--cream)}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--avo-d)}
+.mh h2{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.015em;margin:8px 0 10px}
+.mh p{color:var(--ink2);max-width:58ch}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 26px}
+.legend>div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.legend b{flex:none;min-width:38px;height:38px;padding:0 10px;display:grid;place-items:center;border-radius:12px;background:var(--avo-l);color:var(--avo-d);font-family:var(--serif);font-size:18px}
+.legend b.sm{font-family:var(--sans);font-size:11.5px;letter-spacing:.04em}
+.legend b.hb{background:#efe1d4;color:var(--moc-d);font-family:var(--sans);font-size:11px;text-transform:uppercase}
+.legend p{font-size:13.5px;color:var(--ink2);line-height:1.45}
+.legend strong{display:block;color:var(--ink);font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.seg{display:flex;padding:5px;border-radius:99px;background:var(--oat)}
+.seg button{padding:9px 20px;border-radius:99px;font-weight:700;font-size:14px;color:var(--ink2);transition:background .25s,color .25s}
+.seg button.on{background:var(--ink);color:var(--txt)}
+.srch{position:relative;flex:1;min-width:210px;max-width:380px}
+.srch input{width:100%;padding:13px 18px 13px 44px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:15px;color:var(--ink)}
+.srch svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--ink2);fill:none;stroke-width:2;stroke-linecap:round}
+.chips{position:sticky;top:70px;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;margin:0 0 6px;background:var(--cream);box-shadow:0 1px 0 var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.ch2{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:99px;background:var(--paper);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--ink2);transition:background .2s,color .2s,border-color .2s}
+.ch2 svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ch2 i{font-style:normal;font-size:12px;opacity:.7}
+.ch2.on{background:var(--avo-d);border-color:var(--avo-d);color:#fff}
+.count{font-size:13.5px;color:var(--ink2);margin:10px 0 18px;min-height:20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.cards.solo{grid-template-columns:minmax(0,660px);justify-content:center}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px 24px 14px;box-shadow:0 10px 30px rgba(51,36,26,.06);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--t)}
+.card.full{grid-column:1/-1}
+.card.full ul{columns:2;column-gap:36px}
+.ch{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.hexic{flex:none;width:46px;height:46px;border-radius:15px;background:var(--tl);color:var(--t);display:grid;place-items:center}
+.hexic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ch h3{font-family:var(--serif);font-size:25px;line-height:1.1}
+.ch p{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.px{margin-left:auto;padding:5px 12px;border-radius:99px;background:var(--tl);color:var(--t);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.colhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.cl{display:flex;gap:6px}.cl span{min-width:52px;text-align:right}
+.card ul{list-style:none}
+.row{display:flex;align-items:center;gap:12px;padding:9px 6px;border-radius:14px;break-inside:avoid;cursor:pointer;transition:background .2s}
+.row:hover{background:var(--tl)}
+.rl{flex:1;min-width:0;display:flex;align-items:flex-end;gap:10px}
+.nm{font-weight:600;font-size:15.5px;line-height:1.3}
+.dots{flex:1;min-width:14px;margin-bottom:6px;border-bottom:2px dotted rgba(51,36,26,.25)}
+.pc{min-width:52px;text-align:right;font-family:var(--serif);font-weight:700;font-size:22px;color:var(--t);line-height:1}
+.pc.na{color:#b5a898;font-weight:500}
+.row.out .nm{color:#8d7f70}.row.out .pc{color:#a89b8c}
+.tag-out{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:#efe1d4;color:var(--moc-d);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+.th{flex:none;width:42px;height:50px;border-radius:13px;background:var(--tl);padding:4px;display:grid;place-items:center;color:var(--t)}
+.th img{width:100%;height:100%;object-fit:contain}
+.th svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.row.out .th img{opacity:.5;filter:grayscale(.6)}
+@keyframes flash{0%,100%{background:transparent}30%,70%{background:rgba(197,143,82,.32)}}
+.row.flash{animation:flash 1.8s ease}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--ink2);background:var(--paper);border-radius:22px;border:1px dashed var(--line)}
+
+/* ---------- kunjungi ---------- */
+.visit{padding:40px 0 96px;background:var(--cream)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:44px}
+.vals div{padding:22px;border-radius:24px;background:var(--avo-l);color:var(--avo-d)}
+.vals div:nth-child(2){background:#f1e2d0;color:var(--moc-d)}
+.vals div:nth-child(3){background:#f3e8cb;color:#7a5a1f}
+.vals b{display:block;font-family:var(--serif);font-size:26px;line-height:1.1;margin-bottom:6px}
+.vals p{font-size:14px;opacity:.9;color:var(--ink)}
+.vgrid{display:grid;grid-template-columns:360px 1fr;gap:40px;align-items:center}
+.dialbox{position:relative;width:100%;max-width:340px;margin:0 auto}
+#dial svg{width:100%;height:auto}
+.dial-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial-c small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.dial-c b{font-family:var(--serif);font-size:30px;line-height:1.1}
+.dial-c em{font-style:normal;font-weight:700;color:var(--avo-d);font-size:13px}
+.vtx h2{font-family:var(--serif);font-size:clamp(30px,4vw,46px);line-height:1.08;margin:8px 0 14px}
+.vtx address{font-style:normal;color:var(--ink2);font-size:16px;margin-bottom:22px;max-width:44ch}
+.vbtn{display:flex;flex-wrap:wrap;gap:12px}
+.vbtn .cta{background:var(--ink);color:var(--txt)}
+.vbtn .cta.alt{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+
+/* ---------- footer ---------- */
+.foot{background:#2b1d14;color:#e9dfca;padding:46px 0 36px}
+.fin{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.fin img{width:84px;height:84px;border-radius:50%}
+.fin h3{font-family:var(--serif);font-size:24px;color:#fff}
+.fin p{font-size:14px;opacity:.8}
+.fin nav{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:14px}
+.copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;opacity:.65}
+
+/* ---------- detail dialog ---------- */
+dialog.detail{border:0;padding:0;margin:auto;width:min(820px,calc(100vw - 28px));max-height:calc(100svh - 28px);overflow:auto;border-radius:30px;background:var(--paper);color:var(--ink);box-shadow:0 40px 100px rgba(20,12,6,.5)}
+dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
+.dgrid{display:grid;grid-template-columns:.9fr 1.1fr}
+.dimg{display:grid;place-items:center;padding:30px;background:radial-gradient(70% 70% at 50% 50%,#fff8,transparent),var(--tl);min-height:340px}
+.dimg img{max-height:360px;width:auto;filter:drop-shadow(0 22px 20px rgba(30,18,10,.35))}
+.dimg .big{width:120px;height:120px;border-radius:34px;background:rgba(255,255,255,.55);display:grid;place-items:center;color:var(--t)}
+.dimg .big svg{width:56px;height:56px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dimg small{display:block;margin-top:12px;font-size:12.5px;color:var(--ink2);text-align:center}
+.dtx{padding:30px 30px 28px}
+.catpill{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--tl);color:var(--t);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dtx h3{font-family:var(--serif);font-size:34px;line-height:1.08;margin:12px 0}
+.dpr{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.dpr span{padding:8px 14px;border-radius:14px;background:var(--tl);color:var(--t);font-size:12.5px;font-weight:700}
+.dpr b{font-family:var(--serif);font-size:24px;margin:0 3px 0 6px;color:var(--ink)}
+.dtx p{color:var(--ink2);margin-bottom:16px}
+.dtx h4{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.dtx ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.dtx li{padding:6px 12px;border-radius:99px;background:var(--oat);font-size:13px;font-weight:600}
+.dtx .meter{color:var(--ink)}
+.dtx .dots5 i{background:#e3d9c3}.dtx .dots5 i.on{background:var(--t)}
+.dtx .cta{margin-top:18px;background:var(--ink);color:var(--txt)}
+.dx{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center;font-size:22px;line-height:1;z-index:2}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;translate:0 24px;transition:opacity .7s var(--ease),translate .7s var(--ease)}
+.rv.in{opacity:1;translate:0 0}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .spec{display:none}
+  .info{width:min(40vw,420px)}
+  .legend{grid-template-columns:1fr 1fr}
+  .vgrid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .links{position:fixed;inset:70px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;padding:10px 20px 20px;background:var(--cream);color:var(--ink);box-shadow:0 20px 40px rgba(0,0,0,.18);transform:translateY(-130%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+  .links.open{transform:none;visibility:visible;transition:transform .3s,visibility 0s}
+  .links a:not(.btn){padding:14px 4px;border-bottom:1px solid var(--line)}
+  .links .btn{margin-top:14px;justify-content:center;background:var(--ink);color:var(--txt)}
+  .burger{display:grid}
+  .status{display:none}
+  .stage{display:flex;flex-direction:column;min-height:0;padding:92px 0 24px;border-radius:0 0 36px 36px}
+  .info{position:relative;left:auto;top:auto;translate:none;width:auto;padding:0 20px;text-align:center;order:1}
+  .kick{justify-content:center}
+  .info .lead{margin:0 auto;font-size:15px}
+  .prices{justify-content:center;margin:16px 0 18px}
+  .pr b{font-size:28px}
+  .center{position:relative;inset:auto;order:2;height:min(48svh,370px);margin-top:10px;padding:0}
+  .rig{height:100%}
+  .word{top:48%}
+  .dock{position:relative;bottom:auto;order:3;margin-top:14px}
+  .thumbs{max-width:calc(100vw - 130px)}
+  .hint{display:none}
+  .count3{display:none}
+  .menu{margin-top:-36px;padding-top:84px}
+  .cards,.card.full ul{grid-template-columns:1fr;columns:1}
+  .legend{grid-template-columns:1fr}
+  .vals{grid-template-columns:1fr}
+  .dgrid{grid-template-columns:1fr}
+  .dimg{min-height:240px;padding:24px}.dimg img{max-height:240px}
+  .ch{flex-wrap:wrap;row-gap:10px}.ch .px{margin-left:60px}
+}
+@media (max-width:480px){
+  .brand small{display:none}
+  .card{padding:18px 16px 10px}
+  .nm{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;translate:none}
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4cc55"/><stop offset="1" stop-color="#34601c"/></linearGradient>
+<linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe8b0"/><stop offset="1" stop-color="#2f7a48"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94623f"/><stop offset="1" stop-color="#34200f"/></linearGradient>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3dc78"/><stop offset="1" stop-color="#4c8a3a"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0605f"/><stop offset="1" stop-color="#c52f3a"/></linearGradient>
+<linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f0b8b0"/></linearGradient>
+<symbol id="i-leaf" viewBox="0 0 100 100"><path d="M50 5C86 22 92 62 50 95 8 62 14 22 50 5Z" fill="url(#gl)" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M50 12V92M50 40L32 30M50 56L28 46M50 40L68 30M50 56L72 46" stroke="#44601f" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M50 8C72 20 82 42 72 64" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-mint" viewBox="0 0 100 100"><path d="M50 6C58 10 62 8 70 14 72 22 80 24 84 32 84 42 90 48 86 58 80 68 78 78 66 84 58 90 54 94 50 96 46 94 42 90 34 84 22 78 20 68 14 58 10 48 16 42 16 32 20 24 28 22 30 14 38 8 42 10 50 6Z" fill="url(#gm)"/><path d="M50 12V92M50 36L34 28M50 52L30 44M50 36L66 28M50 52L70 44" stroke="#2f6b3d" stroke-opacity=".45" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-bean" viewBox="0 0 100 100"><g transform="rotate(35 50 50)"><ellipse cx="50" cy="50" rx="30" ry="42" fill="url(#gb)"/><path d="M50 9C36 32 64 68 50 91" stroke="#24120a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="37" cy="30" rx="7" ry="14" fill="#fff" opacity=".2" transform="rotate(-10 37 30)"/></g></symbol>
+<symbol id="i-drop" viewBox="0 0 100 100"><path d="M50 5C70 36 86 52 86 66A36 36 0 0 1 14 66C14 52 30 36 50 5Z" fill="currentColor" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><path d="M50 5C70 36 86 52 86 66A36 36 0 0 1 14 66C14 52 30 36 50 5Z" fill="url(#gy)"/><ellipse cx="34" cy="62" rx="6" ry="14" fill="#fff" opacity=".5" transform="rotate(14 34 62)"/></symbol>
+<symbol id="i-chunk" viewBox="0 0 100 100"><path d="M50 8 90 30 50 52 10 30Z" fill="currentColor"/><path d="M10 30 50 52V94L10 72Z" fill="currentColor"/><path d="M90 30 50 52V94L90 72Z" fill="currentColor"/><path d="M50 8 90 30 50 52 10 30Z" fill="#fff" fill-opacity=".3"/><path d="M10 30 50 52V94L10 72Z" fill="#000" fill-opacity=".16"/><path d="M90 30 50 52V94L90 72Z" fill="#000" fill-opacity=".36"/></symbol>
+<symbol id="i-coconut" viewBox="0 0 100 100"><path d="M10 72C6 36 40 10 92 22 86 54 52 82 10 72Z" fill="#fffaf0"/><path d="M10 72C52 82 86 54 92 22" stroke="#a5784a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M22 54C34 38 54 28 74 26" stroke="#e9dcc4" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-pandan" viewBox="0 0 100 100"><path d="M22 97C10 56 30 16 86 3 76 44 62 78 22 97Z" fill="url(#gp)"/><path d="M22 97C42 62 60 36 86 3" stroke="#2f6a2a" stroke-opacity=".5" stroke-width="2.4" fill="none"/></symbol>
+<symbol id="i-strawberry" viewBox="0 0 100 100"><path d="M50 95C20 72 10 46 20 30 30 16 44 22 50 28 56 22 70 16 80 30 90 46 80 72 50 95Z" fill="url(#gs)"/><g fill="#ffe08a"><ellipse cx="36" cy="46" rx="2.4" ry="3.6"/><ellipse cx="52" cy="42" rx="2.4" ry="3.6"/><ellipse cx="66" cy="48" rx="2.4" ry="3.6"/><ellipse cx="44" cy="62" rx="2.4" ry="3.6"/><ellipse cx="60" cy="64" rx="2.4" ry="3.6"/><ellipse cx="50" cy="78" rx="2.4" ry="3.6"/></g><path d="M50 28 36 16 46 21 50 7 54 21 64 16Z" fill="#5a9a3a"/><ellipse cx="32" cy="42" rx="5" ry="10" fill="#fff" opacity=".3" transform="rotate(20 32 42)"/></symbol>
+<symbol id="i-lemon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f0bf2c"/><circle cx="50" cy="50" r="40" fill="#fbe27a"/><g stroke="#fff6c8" stroke-width="3" stroke-linecap="round"><path d="M50 50V12M50 50V88M50 50H12M50 50H88M50 50 23 23M50 50 77 77M50 50 77 23M50 50 23 77"/></g><circle cx="50" cy="50" r="5" fill="#fff6c8"/></symbol>
+<symbol id="i-lychee" viewBox="0 0 100 100"><circle cx="50" cy="52" r="40" fill="url(#gc)"/><g fill="#e79a90" fill-opacity=".35"><circle cx="30" cy="40" r="3"/><circle cx="62" cy="34" r="3"/><circle cx="70" cy="58" r="3"/><circle cx="40" cy="68" r="3"/><circle cx="54" cy="80" r="3"/></g><ellipse cx="36" cy="36" rx="9" ry="6" fill="#fff" opacity=".7" transform="rotate(-30 36 36)"/></symbol>
+<symbol id="i-salt" viewBox="0 0 100 100"><g fill="#fff" stroke="#d8d0be" stroke-width="2"><path d="M20 42 34 28 48 42 34 56Z"/><path d="M54 20 64 10 74 20 64 30Z"/><path d="M50 62 66 48 82 62 66 78Z"/></g></symbol>
+<symbol id="i-splash" viewBox="0 0 100 100"><path d="M6 78C4 60 16 52 20 40 22 52 28 54 30 36 32 22 38 14 42 6 46 20 50 30 54 22 58 34 60 42 64 30 68 40 72 46 76 38 80 48 90 52 94 70 96 84 80 92 50 92 22 92 8 90 6 78Z" fill="currentColor"/><circle cx="14" cy="26" r="5" fill="currentColor"/><circle cx="86" cy="22" r="4" fill="currentColor"/><circle cx="95" cy="50" r="3.4" fill="currentColor"/><circle cx="6" cy="48" r="3" fill="currentColor"/><path d="M20 78C24 66 34 60 38 50" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="bar"></div>
+<header id="nav" class="nav">
+  <a class="brand" href="#beranda" aria-label="PW Coffee, ke atas"><img src="img/logo-pw-96.png" alt="" width="44" height="44"><span><b>PW COFFEE</b><small>Coffee • Food &amp; Chill</small></span></a>
+  <nav id="links" class="links" aria-label="Navigasi utama">
+    <a href="#beranda">Menu 3D</a><a href="#menu">Daftar Menu</a><a href="#kunjungi">Kunjungi Kami</a>
+    <a class="btn" href="#menu" data-go="all">Lihat Semua Menu</a>
+  </nav>
+  <div id="status" class="status"><i></i><span id="statusTxt">…</span></div>
+  <button id="burger" class="burger" aria-label="Buka menu navigasi" aria-expanded="false"><i></i></button>
+</header>
+
+<main>
+<section id="beranda" class="stage" aria-label="Menu Matcha dan Coffee dalam 3D">
+  <div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="grain"></div>
+  <div class="word" id="word" aria-hidden="true"></div>
+  <div class="center"><div class="rig" id="rig">
+    <div class="floor"></div>
+    <div class="splash" id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#i-splash"/></svg></div>
+    <div class="cupwrap" id="cupwrap"><img id="cup" alt="" width="560" height="660"></div>
+    <div id="fls" aria-hidden="true"></div>
+  </div></div>
+
+  <div class="info swap" id="info">
+    <p class="kick" id="kick"></p>
+    <h1 id="name"></h1>
+    <p class="lead" id="desc"></p>
+    <div class="prices" id="prices"></div>
+    <a class="cta" id="cta" href="#menu" data-go="all">Lihat di daftar menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <aside class="spec" id="spec" aria-label="Bahan dan rasa">
+    <h2>Bahan</h2><ul id="ings"></ul>
+    <h2>Rasa</h2><div id="meters"></div>
+  </aside>
+
+  <div class="dock">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Pilih seri minuman"></div>
+    <div class="rail">
+      <button class="nv" id="prev" aria-label="Menu sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="thumbs" id="thumbs" role="tablist" aria-label="Pilih minuman"></div>
+      <button class="nv" id="next" aria-label="Menu berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="hint">Geser layar, tarik cup, atau tekan ← → untuk ganti rasa</p>
+  </div>
+  <div class="count3" id="idx" aria-hidden="true"></div>
+</section>
+
+<section id="menu" class="menu">
+  <div class="wrap">
+    <div class="mh rv"><span class="eyebrow">Daftar Menu</span><h2>Semua menu PW Coffee</h2>
+      <p>Pilih kategori, cari nama menu, atau ketuk sebuah menu untuk melihat bahan dan rasanya.</p></div>
+    <div class="legend rv" aria-label="Cara membaca menu">
+      <div><b>K</b><p><strong>Harga dalam K (ribuan)</strong>Angka <b style="all:unset;font-weight:700;color:var(--ink)">20</b> berarti Rp20.000.</p></div>
+      <div><b class="sm">R · L</b><p><strong>Reg dan Large</strong>Dua ukuran gelas. Harganya berjajar dalam satu baris.</p></div>
+      <div><b class="sm">LRG</b><p><strong>Large only</strong>Matcha Series hanya tersedia ukuran Large.</p></div>
+      <div><b class="hb">Habis</b><p><strong>Sedang habis</strong>Menu belum bisa dipesan hari ini.</p></div>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="seg" role="tablist" aria-label="Jenis menu"><button class="on" data-g="all">Semua</button><button data-g="minuman">Minuman</button><button data-g="makanan">Makanan</button></div>
+      <label class="srch"><span class="sr">Cari menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cari menu, misal: latte" autocomplete="off"></label>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="Kategori menu"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="kunjungi" class="visit">
+  <div class="wrap">
+    <div class="vals rv">
+      <div><b>Good Food</b><p>Nasi, mie, dan cemilan untuk menemani obrolan panjang.</p></div>
+      <div><b>Good Drink</b><p>Kopi, matcha, dan minuman rempah, diracik setiap hari.</p></div>
+      <div><b>Good Time</b><p>Sejak 2021, tempat nongkrong dan chill bersama di Semarang Barat.</p></div>
+    </div>
+    <div class="vgrid rv">
+      <div class="dialbox"><div id="dial"></div></div>
+      <div class="vtx">
+        <span class="eyebrow">Kunjungi Kami</span>
+        <h2>Buka setiap hari, mulai sore sampai malam.</h2>
+        <address>Jl. Puspowarno Selatan III No.63, Salamanmloyo, Semarang Barat, Semarang 50149</address>
+        <div class="vbtn">
+          <a class="cta" href="https://www.google.com/maps/search/?api=1&query=PW+Coffee+Jl.+Puspowarno+Selatan+III+No.63+Semarang" target="_blank" rel="noopener">Buka di Google Maps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="cta alt" href="https://instagram.com/pwcoffee.smg" target="_blank" rel="noopener">Instagram @pwcoffee.smg</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="fin"><img src="img/logo-pw-360.png" alt="Logo PW Coffee" width="84" height="84">
+    <div><h3>PW Coffee</h3><p>Coffee • Food &amp; Chill · Est. 2021</p></div>
+    <nav aria-label="Footer"><a href="#beranda">Menu 3D</a><a href="#menu">Daftar Menu</a><a href="#kunjungi">Kunjungi Kami</a></nav></div>
+  <p class="copy">© 2026 PW Coffee, Semarang. Harga dalam K (ribuan rupiah) dan dapat berubah sewaktu-waktu.</p>
+</div></footer>
+
+<dialog id="detail" class="detail" aria-label="Detail menu">
+  <button class="dx" id="dx" aria-label="Tutup">×</button>
+  <div class="dgrid">
+    <div class="dimg" id="dimg"></div>
+    <div class="dtx"><span class="catpill" id="dcat"></span><h3 id="dname"></h3><div class="dpr" id="dpr"></div>
+      <p id="ddesc"></p><h4>Bahan</h4><ul id="dings"></ul><div id="dmeters"></div>
+      <a class="cta" id="d3d" href="#beranda" hidden>Lihat di 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></a></div>
+  </div>
+</dialog>
+<script>
+/* Visual cup 3D per menu (warna latar, kata, bahan melayang). Foto asli menyusul. */
+const SCENE = {"Ice Matcha Latte": {"word": "MATCHA", "scene": ["#C3D27E", "#8DA24A", "#5E7634"], "fl": ["leaf", "ice", "drop", "leaf"], "drop": "#9DB84E"}, "Matcha Caramel Milk": {"word": "CARAMEL", "scene": ["#CDBF78", "#9C9248", "#6A5A33"], "fl": ["leaf", "drop", "ice", "leaf"], "drop": "#C98A3C"}, "Coconut Matcha Latte": {"word": "COCONUT", "scene": ["#CFD8A2", "#9FB06A", "#6A8044"], "fl": ["coconut", "leaf", "ice", "coconut"], "drop": "#F6F4EA"}, "Matcha Honey Latte": {"word": "HONEY", "scene": ["#D2CC7A", "#A3A548", "#6F7A38"], "fl": ["drop", "leaf", "ice", "leaf"], "drop": "#E4B655"}, "Matcha Cocoa Brown": {"word": "COCOA", "scene": ["#B7B26A", "#8A8446", "#5C4A2E"], "fl": ["chunk", "leaf", "ice", "chunk"], "drop": "#6B4A33"}, "Matcha Palm Sugar": {"word": "PALM", "scene": ["#C2B56A", "#93834A", "#62492C"], "fl": ["chunk", "leaf", "ice", "chunk"], "drop": "#A87A43"}, "Ice Matcha Mint Milk": {"word": "MINT", "scene": ["#B5DDA0", "#7FA866", "#4F7A47"], "fl": ["mint", "mint", "ice", "leaf"], "drop": "#86BE76"}, "Matcha Tiramisu Creamy": {"word": "TIRAMISU", "scene": ["#B9B077", "#8A7C4A", "#5E4630"], "fl": ["bean", "chunk", "leaf", "ice"], "drop": "#5A3A28"}, "Matcha Pink Strawberry": {"word": "BERRY", "scene": ["#C9CF9A", "#98A965", "#667E45"], "fl": ["strawberry", "leaf", "ice", "strawberry"], "drop": "#E98FA1"}, "Coffee Latte": {"word": "LATTE", "scene": ["#D9B48C", "#A87A52", "#6E4A33"], "fl": ["bean", "ice", "drop", "bean"], "drop": "#B07A4A"}, "Brown Sugar": {"word": "BROWN", "scene": ["#CFA36F", "#9A6A3F", "#5F3C25"], "fl": ["chunk", "bean", "ice", "chunk"], "drop": "#8A5A38"}, "Butterscotch": {"word": "BUTTER", "scene": ["#DDB36F", "#B58446", "#7A5530"], "fl": ["drop", "bean", "ice", "drop"], "drop": "#C98A3C"}, "Americano": {"word": "AMERICANO", "scene": ["#B58F6E", "#7E5A41", "#4A3224"], "fl": ["bean", "ice", "bean", "ice"], "drop": "#3B2416"}, "Coconut Latte": {"word": "COCONUT", "scene": ["#DCC3A0", "#B0916C", "#7B5F46"], "fl": ["coconut", "bean", "ice", "coconut"], "drop": "#C9A27A"}, "Pandan Latte": {"word": "PANDAN", "scene": ["#BDB67A", "#8C8A4E", "#5F5233"], "fl": ["pandan", "bean", "ice", "pandan"], "drop": "#8DBA5E"}, "Sea Salt Caramel": {"word": "SALT", "scene": ["#E0BE86", "#BC8D52", "#80603A"], "fl": ["salt", "drop", "bean", "ice"], "drop": "#C9894A"}, "Vanilla Cloud": {"word": "CLOUD", "scene": ["#E6D3B5", "#B99C78", "#7E6448"], "fl": ["drop", "bean", "ice", "drop"], "drop": "#F6EEDC"}, "Creamy Aren": {"word": "AREN", "scene": ["#C99B6B", "#92623A", "#593A24"], "fl": ["chunk", "bean", "ice", "chunk"], "drop": "#6D4426"}, "Lemon Tea": {"word": "LEMON", "scene": ["#E3D285", "#B2A24A", "#76692F"], "fl": ["lemon", "mint", "ice", "lemon"], "drop": "#F2B536"}, "Lychee Tea": {"word": "LYCHEE", "scene": ["#E2BBB0", "#B58478", "#7C5148"], "fl": ["lychee", "mint", "ice", "lychee"], "drop": "#F2A9B6"}, "Ice Chocolate": {"word": "CHOCO", "scene": ["#B58B6C", "#7D5640", "#4A3024"], "fl": ["chunk", "ice", "chunk", "drop"], "drop": "#4A2C1C"}, "Ice Thai Tea": {"word": "THAI TEA", "scene": ["#E0A06A", "#B8703F", "#7A4527"], "fl": ["leaf", "ice", "drop", "leaf"], "drop": "#D9662C"}, "Vanilla Latte": {"word": "VANILLA", "scene": ["#E2C9A4", "#B48F66", "#765639"], "fl": ["bean", "ice", "drop", "bean"], "drop": "#E9D3B0"}};
+/* ============================================================
+   DATA — ubah di sini saja. Harga dalam K (ribuan): 20 = Rp20.000
+   Item: ['Nama', harga1, harga2?, 'x'?]   'x' = menu Habis
+   cols = nama kolom harga (urutan harga1, harga2)
+   DETAIL = data DUMMY sementara (deskripsi, bahan, rasa) — ganti bila sudah ada data asli
+   DETAIL[nama] = ['deskripsi', 'bahan1|bahan2|...', [manis, kuat, creamy] (1-5) atau null]
+   ============================================================ */
+const OPEN = 15, CLOSE = 23;           // jam buka WIB
+const MENU = [
+  { id:'matcha', t:'Matcha Series', short:'Matcha', grp:'minuman', tone:'matcha', ic:'leaf', cols:['Large'], note:'Cup Large only', items:[
+    ['Ice Matcha Latte',17],['Matcha Caramel Milk',17],['Coconut Matcha Latte',17],['Matcha Honey Latte',17],
+    ['Matcha Cocoa Brown',18],['Matcha Palm Sugar',18],
+    ['Ice Matcha Mint Milk',17,'x'],['Matcha Tiramisu Creamy',18,'x'],['Matcha Pink Strawberry',17,'x'] ]},
+  { id:'icecoffee', t:'Ice Coffee', short:'Ice Coffee', grp:'minuman', tone:'coffee', ic:'iced', cols:['Reg','Large'], items:[
+    ['Coffee Latte',13,16],['Brown Sugar',16,19],['Butterscotch',16,19],['Vanilla Latte',14,18],['Americano',14,null],
+    ['Coconut Latte',16,19],['Pandan Latte',16,19],['Sea Salt Caramel',16,19],['Vanilla Cloud',16,19],['Creamy Aren',16,19] ]},
+  { id:'hot', t:'Hot Coffee', short:'Hot Coffee', grp:'minuman', tone:'coffee', ic:'cup', cols:['Reg'], items:[
+    ['Kopi Tubruk',10],['Kopi Robusta',10],['Hot Americano',12],['Hot Caffe Latte',17],
+    ['Hot Butterscotch',17,'x'],['Hot Vanilla Latte',17,'x'],['Hot Cappuccino',17,'x'],['Hot Mocaccino',17,'x'] ]},
+  { id:'non', t:'Non Coffee', short:'Non Coffee', grp:'minuman', tone:'matcha', ic:'glass', cols:['Harga'], items:[
+    ['Lemon Tea',12],['Lychee Tea',15],['Ice Chocolate',17],['Ice Thai Tea',15] ]},
+  { id:'rempah', t:'Minuman Rempah', short:'Rempah', grp:'minuman', tone:'food', ic:'drop', cols:['Harga'], full:true, items:[
+    ['Jahe Madu',15],['Wedang Uwuh',12],['Wedang Serai Lemon',15],['Jahe Susu',12],['Teh Rempah',15],['Kunyit Asam',12,'x'] ]},
+  { id:'nasi', t:'Menu Nasi', short:'Nasi', grp:'makanan', tone:'food', ic:'bowl', cols:['Harga'], full:true, items:[
+    ['Nasi Goreng Special',22],['Nasi Goreng Hainan',20],['Nasi Ayam Sambal Matah',22],['Nasi Ayam Geprek',22],['Nasi Ayam Katsu',25],
+    ['Chicken Salted Egg',25],['Chicken Black Pepper Rice',23],['Chicken Teriyaki Rice',23],['Beef Black Pepper Rice',28],['Beef BBQ Rice',28] ]},
+  { id:'mie', t:'Menu Mie', short:'Mie', grp:'makanan', tone:'food', ic:'noodle', cols:['Harga'], items:[
+    ['Mie Creamy Chicken',23],['Mie Chili Chicken',22],['Mie Kuah / Goreng Special',20] ]},
+  { id:'cemilan', t:'Cemilan Favorit', short:'Cemilan', grp:'makanan', tone:'coffee', ic:'fries', cols:['Harga'], items:[
+    ['Cheesy Fries',20],['Sosis Kentang',20],['Tempe Mendoan',15],['Pisang Goreng Keju',18],['Snack Platter',25],
+    ['Kentang Goreng Original',15],['Pentol Kriwil',15,'x'] ]}
+];
+
+const DETAIL = {
+  /* Matcha Series */
+  'Ice Matcha Latte':['Matcha premium dikocok dingin bersama susu segar. Lembut, sedikit pahit, dan manis secukupnya.','Matcha|Susu segar|Gula cair|Es batu',[3,4,4]],
+  'Matcha Caramel Milk':['Matcha susu dengan lapisan saus karamel di dinding gelas. Manis legit dengan aroma teh hijau.','Matcha|Susu segar|Saus karamel|Es batu',[4,3,4]],
+  'Coconut Matcha Latte':['Matcha dingin dengan susu kelapa dan taburan serutan kelapa. Segar dan wangi tropis.','Matcha|Susu kelapa|Serutan kelapa|Es batu',[3,3,4]],
+  'Matcha Honey Latte':['Matcha latte dengan madu murni. Manisnya ringan dan terasa natural.','Matcha|Susu segar|Madu|Es batu',[3,3,4]],
+  'Matcha Cocoa Brown':['Matcha bertemu cokelat pekat, ditutup saus cokelat di atasnya.','Matcha|Susu segar|Saus cokelat|Bubuk kakao',[4,3,4]],
+  'Matcha Palm Sugar':['Matcha dengan gula aren cair. Manis legit beraroma karamel yang pas dengan pahit matcha.','Matcha|Susu segar|Gula aren|Es batu',[4,4,3]],
+  'Ice Matcha Mint Milk':['Matcha susu dengan sirup mint. Dingin, segar, dan ringan di tenggorokan.','Matcha|Susu segar|Sirup mint|Daun mint',[3,3,3]],
+  'Matcha Tiramisu Creamy':['Matcha berlapis krim lembut ala tiramisu dengan taburan kakao.','Matcha|Susu segar|Krim keju|Bubuk kakao',[4,3,5]],
+  'Matcha Pink Strawberry':['Matcha susu bertemu puree stroberi. Segar, manis, dan berwarna cantik.','Matcha|Susu segar|Puree stroberi|Es batu',[4,3,4]],
+  /* Ice Coffee */
+  'Coffee Latte':['Espresso dengan susu segar. Rasa kopi seimbang, lembut, dan creamy.','Espresso|Susu segar|Gula cair|Es batu',[3,3,4]],
+  'Brown Sugar':['Kopi susu dengan sirup brown sugar yang meleleh di dinding gelas.','Espresso|Susu segar|Sirup brown sugar|Es batu',[4,3,4]],
+  'Butterscotch':['Kopi susu dengan saus butterscotch. Beraroma mentega karamel yang hangat.','Espresso|Susu segar|Saus butterscotch|Es batu',[4,3,4]],
+  'Vanilla Latte':['Kopi susu dengan sirup vanila. Lembut, wangi, dan tidak terlalu manis.','Espresso|Susu segar|Sirup vanila|Es batu',[3,3,4]],
+  'Americano':['Espresso dan air dingin tanpa susu. Pilihan untuk pencinta kopi murni.','Espresso|Air dingin|Es batu',[1,5,1]],
+  'Coconut Latte':['Kopi susu dengan susu kelapa. Gurih manis dengan wangi tropis.','Espresso|Susu kelapa|Gula cair|Serutan kelapa',[3,3,4]],
+  'Pandan Latte':['Kopi susu dengan sirup pandan. Wangi khas jajanan Nusantara.','Espresso|Susu segar|Sirup pandan|Es batu',[3,3,4]],
+  'Sea Salt Caramel':['Kopi karamel dengan krim asin di atasnya. Perpaduan manis dan gurih.','Espresso|Susu segar|Saus karamel|Krim sea salt',[4,3,4]],
+  'Vanilla Cloud':['Kopi susu vanila dengan busa krim tebal selembut awan.','Espresso|Susu segar|Sirup vanila|Cold foam',[3,3,5]],
+  'Creamy Aren':['Kopi susu gula aren. Legit, creamy, dan favorit untuk nongkrong.','Espresso|Susu segar|Gula aren|Es batu',[4,3,5]],
+  /* Hot Coffee */
+  'Kopi Tubruk':['Kopi hitam seduh tradisional dengan ampas yang mengendap. Pekat dan hangat.','Kopi bubuk|Air panas|Gula (opsional)',[2,5,1]],
+  'Kopi Robusta':['Biji robusta diseduh panas. Pahit tegas dengan aroma kuat.','Kopi robusta|Air panas',[1,5,1]],
+  'Hot Americano':['Espresso dengan air panas, bersih dan ringan.','Espresso|Air panas',[1,4,1]],
+  'Hot Caffe Latte':['Espresso dengan susu steam dan lapisan foam halus.','Espresso|Susu steam|Foam',[3,3,5]],
+  'Hot Butterscotch':['Latte panas dengan saus butterscotch.','Espresso|Susu steam|Saus butterscotch',[4,3,4]],
+  'Hot Vanilla Latte':['Latte panas dengan sirup vanila yang wangi.','Espresso|Susu steam|Sirup vanila',[3,3,4]],
+  'Hot Cappuccino':['Espresso dengan susu steam dan foam tebal. Kopi lebih terasa.','Espresso|Susu steam|Foam tebal',[2,4,4]],
+  'Hot Mocaccino':['Kopi, cokelat, dan susu steam dalam satu cangkir hangat.','Espresso|Cokelat|Susu steam|Foam',[4,3,4]],
+  /* Non Coffee */
+  'Lemon Tea':['Teh seduh dengan perasan lemon. Segar dengan asam manis yang pas.','Teh|Lemon|Gula|Es batu',[3,1,1]],
+  'Lychee Tea':['Teh dingin dengan sirup dan buah leci. Manis segar dan wangi.','Teh|Sirup leci|Buah leci|Es batu',[4,1,1]],
+  'Ice Chocolate':['Cokelat pekat dengan susu dingin. Manis dan creamy.','Cokelat|Susu segar|Es batu',[4,2,4]],
+  'Ice Thai Tea':['Teh Thai dengan susu. Manis, wangi rempah, dan dingin.','Teh Thai|Susu|Gula|Es batu',[4,3,4]],
+  /* Minuman Rempah */
+  'Jahe Madu':['Wedang jahe dengan madu. Hangat di tenggorokan dan manis alami.','Jahe|Madu|Air panas',[3,4,1]],
+  'Wedang Uwuh':['Minuman tradisional rempah dengan secang dan jahe, disajikan hangat.','Secang|Jahe|Cengkeh|Serai|Gula batu',[3,3,1]],
+  'Wedang Serai Lemon':['Seduhan serai dan lemon yang segar dan menenangkan.','Serai|Lemon|Jahe|Gula',[3,3,1]],
+  'Jahe Susu':['Jahe hangat dengan susu. Lembut dan menghangatkan badan.','Jahe|Susu|Gula',[3,3,4]],
+  'Teh Rempah':['Teh dengan kayu manis, cengkeh, dan jahe. Wangi dan hangat.','Teh|Kayu manis|Cengkeh|Jahe',[2,3,1]],
+  'Kunyit Asam':['Jamu kunyit asam yang segar dengan rasa manis asam.','Kunyit|Asam jawa|Gula aren',[3,2,1]],
+  /* Menu Nasi */
+  'Nasi Goreng Special':['Nasi goreng bumbu khas dengan telur mata sapi, kerupuk, serta irisan tomat, timun, dan selada.','Nasi|Telur mata sapi|Kerupuk|Tomat, timun, selada',null],
+  'Nasi Goreng Hainan':['Nasi goreng gurih beraroma kaldu ayam, disajikan dengan kerupuk dan timun.','Nasi|Kaldu ayam|Kerupuk|Timun',null],
+  'Nasi Ayam Sambal Matah':['Nasi dengan ayam goreng dan sambal matah segar dari serai dan bawang.','Nasi|Ayam goreng|Sambal matah|Lalapan',null],
+  'Nasi Ayam Geprek':['Ayam krispi digeprek dengan sambal bawang pedas, ditemani nasi hangat.','Nasi|Ayam krispi|Sambal bawang|Lalapan',null],
+  'Nasi Ayam Katsu':['Ayam katsu renyah dengan saus katsu dan mayones di atas nasi hangat.','Nasi|Ayam katsu|Saus katsu|Mayones',null],
+  'Chicken Salted Egg':['Ayam krispi berbalut saus telur asin yang gurih dan creamy.','Nasi|Ayam krispi|Saus telur asin|Daun kari',null],
+  'Chicken Black Pepper Rice':['Ayam tumis saus lada hitam dengan bawang bombay di atas nasi.','Nasi|Ayam|Saus lada hitam|Bawang bombay',null],
+  'Chicken Teriyaki Rice':['Ayam dengan saus teriyaki manis gurih dan taburan wijen.','Nasi|Ayam|Saus teriyaki|Wijen',null],
+  'Beef Black Pepper Rice':['Irisan daging sapi dengan saus lada hitam yang pekat.','Nasi|Daging sapi|Saus lada hitam|Paprika',null],
+  'Beef BBQ Rice':['Irisan daging sapi dengan saus BBQ manis berasap.','Nasi|Daging sapi|Saus BBQ|Wijen',null],
+  /* Menu Mie */
+  'Mie Creamy Chicken':['Mie dengan ayam dan saus krim gurih, ditaburi nori.','Mie|Ayam|Saus krim|Nori',null],
+  'Mie Chili Chicken':['Mie dengan ayam dan saus cabai pedas manis.','Mie|Ayam|Saus cabai|Sayuran',null],
+  'Mie Kuah / Goreng Special':['Mie kuah atau goreng dengan telur dan sayuran, bumbu spesial dapur PW.','Mie|Telur|Sayuran|Bumbu spesial',null],
+  /* Cemilan */
+  'Cheesy Fries':['Kentang goreng dengan saus keju dan taburan keju.','Kentang|Saus keju|Bubuk keju',null],
+  'Sosis Kentang':['Sosis dan kentang goreng, cocok untuk dimakan bersama.','Sosis|Kentang goreng|Saus sambal',null],
+  'Tempe Mendoan':['Tempe tipis berbalut tepung bumbu, digoreng setengah matang, dengan sambal kecap.','Tempe|Tepung bumbu|Sambal kecap',null],
+  'Pisang Goreng Keju':['Pisang goreng renyah dengan keju parut dan susu kental manis.','Pisang|Keju|Susu kental manis',null],
+  'Snack Platter':['Piring camilan campur untuk berbagi: nugget, kentang, dan lainnya.','Nugget|Kentang goreng|Sosis|Saus',null],
+  'Kentang Goreng Original':['Kentang goreng renyah dengan garam, disajikan dengan saus sambal.','Kentang|Garam|Saus sambal',null],
+  'Pentol Kriwil':['Pentol goreng dengan bumbu pedas manis.','Pentol|Bumbu pedas manis|Saus sambal',null]
+};
+
+/* foto: nama menu -> kunci file di folder img/ (cup-<kunci>.webp dan th-<kunci>.webp) */
+const IMG = (n) => n.toLowerCase().replace(/ /g, '-');
+const HAS_IMG = new Set(['Kopi Tubruk', 'Nasi Goreng Special']);   // foto asli; cup 3D otomatis ditambah dari SCENE
+
+/* ikon (stroke 24x24) */
+const IC = {
+  leaf:  '<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19c3-5 6-8 10-10"/>',
+  iced:  '<path d="M6 8h12l-1.4 12H7.4L6 8z"/><path d="M5 8h14"/><path d="M13 8l2-5"/><path d="M9 13h6"/>',
+  cup:   '<path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M11 3v3"/>',
+  glass: '<path d="M7 4h10l-1 16H8L7 4z"/><path d="M7.4 9h9.2"/><circle cx="14" cy="14" r="1.6"/>',
+  drop:  '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M12 20v-8M12 15l3-3"/>',
+  bowl:  '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/><path d="M9 21h6"/>',
+  noodle:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M6 9c2-2 4 2 6 0s4 2 6 0"/><path d="M15 3l-4 6M18 4l-4 5"/>',
+  fries: '<path d="M5 10l2 11h10l2-11H5z"/><path d="M8 10V4M12 10V3M16 10V5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  left:  '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>'
+};
+
+/* ---------- util ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => s.replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const pad2 = n => String(n).padStart(2, '0');
+const REDUCED = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LABELS = ['Manis', 'Kuat', 'Creamy'];
+const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+
+/* ---------- normalisasi data ---------- */
+MENU.forEach(c => {
+  c.list = c.items.map(a => ({ n: a[0], p: c.cols.map((_, i) => typeof a[1 + i] === 'number' ? a[1 + i] : null), out: a.includes('x') }));
+});
+const findItem = name => { for (const c of MENU) { const it = c.list.find(x => x.n === name); if (it) return { c, it }; } return null; };
+const avail = c => c.list.filter(x => !x.out);
+const rangeOf = c => {
+  const v = avail(c).map(x => x.p[0]).filter(x => x !== null);
+  if (!v.length) return '';
+  const lo = Math.min(...v), hi = Math.max(...v);
+  return lo === hi ? `${lo}` : `${lo}–${hi}`;
+};
+const hasImg = n => !!SCENE[n] || HAS_IMG.has(n);
+const cupSrc = n => `img/cup-${IMG(n)}.webp`, thSrc = n => `img/th-${IMG(n)}.webp`;
+const priceText = (c, it) => c.cols.map((l, i) => it.p[i] !== null ? `${l === 'Harga' ? 'Harga' : l}|${it.p[i]}` : null).filter(Boolean);
+const metersHTML = t => t ? LABELS.map((l, i) => `<div class="meter"><span>${l}</span><span class="dots5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= t[i] ? 'on' : ''}"></i>`).join('')}</span></div>`).join('') : '';
+
+/* ---------- adegan 3D ---------- */
+const TABS = [{ id: 'matcha', t: 'Matcha Series' }, { id: 'icecoffee', t: 'Ice Coffee' }, { id: 'non', t: 'Non Coffee' }];
+const SCENES = [];
+TABS.forEach(tb => {
+  const c = MENU.find(x => x.id === tb.id);
+  c.list.filter(it => SCENE[it.n]).forEach(it => SCENES.push({ name: it.n, tab: tb.id, c, it, s: SCENE[it.n] }));
+});
+const N = SCENES.length;
+const stage = $('#beranda'), rig = $('#rig'), cup = $('#cup'), fls = $('#fls');
+const SLOTS = [
+  { x: -46, y: -24, z: 110, p: 21, d: 6.5, r: [-25, 20] }, { x: 58, y: -6, z: 90, p: 19, d: 7.5, r: [15, -30] },
+  { x: -54, y: 30, z: 150, p: 24, d: 5.5, r: [10, -20] }, { x: 56, y: 34, z: 80, p: 20, d: 8, r: [-10, 35] },
+  { x: -10, y: -44, z: 170, p: 12, d: 6, r: [0, 90] }, { x: 30, y: 44, z: 130, p: 13, d: 7, r: [0, -80] }
+];
+let cur = -1, busy = false, bgFlip = false;
+
+function floatsHTML(s) {
+  const cols = mix(s.drop || '#fff', '#ffffff', .3);
+  return s.fl.concat(['ice', 'ice']).slice(0, 6).map((k, i) => {
+    const sl = SLOTS[i], inner = k === 'ice'
+      ? `<div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>`
+      : `<svg viewBox="0 0 100 100"><use href="#i-${k}"/></svg>`;
+    return `<div class="fl" data-p="${sl.p}" style="--x:${sl.x};--y:${sl.y};--z:${sl.z}px;--i:${i};--d:${sl.d}s;--dl:${-i * 1.3}s;--r0:${sl.r[0]}deg;--r1:${sl.r[1]}deg;--c:${cols}"><div class="in">${inner}</div></div>`;
+  }).join('');
+}
+function sizeFloats() {
+  const w = rig.clientWidth;
+  $$('.fl', fls).forEach(f => f.style.setProperty('--s', (w * f.dataset.p / 100).toFixed(0) + 'px'));
+}
+function setBg(sc) {
+  const el = $(bgFlip ? '#bg1' : '#bg2'), old = $(bgFlip ? '#bg2' : '#bg1');
+  el.style.setProperty('--g', sc[0]); el.style.setProperty('--m', sc[1]); el.style.setProperty('--d', sc[2]);
+  el.classList.add('on'); old.classList.remove('on'); bgFlip = !bgFlip;
+}
+function paintScene(i) {
+  const sc = SCENES[i], s = sc.s, tabIdx = SCENES.filter(x => x.tab === sc.tab), k = tabIdx.indexOf(sc);
+  setBg(s.scene);
+  stage.classList.toggle('gone', sc.it.out);
+  cup.src = cupSrc(sc.name); cup.alt = `${sc.name} dalam cup PW Coffee`;
+  const w = $('#word'); w.textContent = s.word; w.style.setProperty('--wl', Math.max(5, s.word.length)); w.classList.remove('out');
+  $('#splash').style.setProperty('--sp', mix(s.drop, '#ffffff', .62)); const sp = $('#splash'); sp.style.animation = 'none'; void sp.offsetWidth; sp.style.animation = '';
+  fls.innerHTML = floatsHTML(s); sizeFloats();
+  $('#kick').innerHTML = `${sc.c.t} · ${pad2(k + 1)}/${pad2(tabIdx.length)}${sc.tab === 'matcha' ? ' <b>Baru</b>' : ''}`;
+  $('#name').textContent = sc.name;
+  const d = DETAIL[sc.name] || ['', '', null];
+  $('#desc').textContent = d[0];
+  $('#prices').innerHTML = priceText(sc.c, sc.it).map(x => { const [l, v] = x.split('|'); return `<div class="pr"><small>${l}</small><b>${v}</b><em>K</em></div>`; }).join('') + (sc.it.out ? '<span class="gone-tag">Sedang habis</span>' : '');
+  const cta = $('#cta'); cta.dataset.go = sc.c.id; cta.dataset.item = sc.name;
+  $('#ings').innerHTML = d[1].split('|').map(x => `<li>${esc(x)}</li>`).join('');
+  $('#meters').innerHTML = metersHTML(d[2]);
+  const info = $('#info'); info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
+  const spec = $('#spec'); spec.classList.remove('swap'); void spec.offsetWidth; spec.classList.add('swap');
+  $('#idx').textContent = `${pad2(i + 1)} / ${pad2(N)}`;
+  $$('#tabs .tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === sc.tab); b.setAttribute('aria-selected', b.dataset.tab === sc.tab); });
+  const th = $('#thumbs');
+  if (th.dataset.tab !== sc.tab) {
+    th.dataset.tab = sc.tab;
+    th.innerHTML = SCENES.map((x, j) => x.tab === sc.tab ? `<button class="tb${x.it.out ? ' gone' : ''}" role="tab" data-i="${j}" aria-label="${esc(x.name)}"><img src="${thSrc(x.name)}" alt="" loading="lazy"></button>` : '').join('');
+  }
+  $$('#thumbs .tb').forEach(b => { const on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on) th.scrollTo({ left: b.offsetLeft - th.clientWidth / 2 + b.clientWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' }); });
+}
+function show(i, dir = 1) {
+  i = (i + N) % N;
+  if (i === cur || busy) return;
+  if (cur < 0 || REDUCED) { cur = i; paintScene(i); return; }
+  busy = true; $('#word').classList.add('out');
+  const out = cup.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 90}px) rotateY(${dir * 40}deg) scale(.92)` }], { duration: 220, easing: 'ease-in' });
+  out.onfinish = () => {
+    cur = i; paintScene(i);
+    cup.animate([{ opacity: 0, transform: `translateX(${dir * 120}px) rotateY(${-dir * 55}deg) scale(.88)` }, { opacity: 1, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    busy = false;
+  };
+}
+TABS.forEach(tb => $('#tabs').insertAdjacentHTML('beforeend', `<button class="tab" role="tab" data-tab="${tb.id}">${tb.t}</button>`));
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; const j = SCENES.findIndex(x => x.tab === b.dataset.tab); show(j, j > cur ? 1 : -1); });
+$('#thumbs').addEventListener('click', e => { const b = e.target.closest('.tb'); if (!b) return; const j = +b.dataset.i; show(j, j > cur ? 1 : -1); });
+$('#prev').addEventListener('click', () => show(cur - 1, -1));
+$('#next').addEventListener('click', () => show(cur + 1, 1));
+addEventListener('resize', sizeFloats);
+show(0);
+
+/* pointer: putar cup, geser untuk ganti */
+let tx = 0, ty = 0, cx = 0, cy = 0, vis = true, down = null;
+new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: .05 }).observe(stage);
+if (!REDUCED) {
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    if (down) { tx = Math.max(-1, Math.min(1, (e.clientX - down.x) / 200)); ty = 0; return; }
+    if (e.pointerType === 'touch') return;
+    tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2;
+  });
+  (function loop() {
+    cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+    if (vis) { rig.style.setProperty('--ry', (cx * 16).toFixed(2) + 'deg'); rig.style.setProperty('--rx', (-cy * 9).toFixed(2) + 'deg'); stage.style.setProperty('--mx', cx.toFixed(3)); }
+    requestAnimationFrame(loop);
+  })();
+}
+stage.addEventListener('pointerdown', e => { if (e.target.closest('button,a,.spec,.thumbs')) return; down = { x: e.clientX }; });
+const endDrag = e => {
+  if (!down) return; const dx = e.clientX - down.x; down = null; tx = ty = 0;
+  if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+};
+stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', () => { down = null; tx = ty = 0; });
+addEventListener('keydown', e => {
+  if (!vis || /INPUT|TEXTAREA/.test(document.activeElement.tagName) || $('#detail').open) return;
+  if (e.key === 'ArrowRight') show(cur + 1, 1); else if (e.key === 'ArrowLeft') show(cur - 1, -1);
+});
+
+/* ---------- daftar menu ---------- */
+const S = { grp: 'all', cat: 'all', q: '' };
+function chipsHTML() {
+  const cats = MENU.filter(c => S.grp === 'all' || c.grp === S.grp);
+  const total = cats.reduce((n, c) => n + c.list.length, 0);
+  return `<button class="ch2${S.cat === 'all' ? ' on' : ''}" role="tab" data-cat="all" aria-selected="${S.cat === 'all'}">Semua <i>${total}</i></button>` +
+    cats.map(c => `<button class="ch2${S.cat === c.id ? ' on' : ''}" role="tab" data-cat="${c.id}" aria-selected="${S.cat === c.id}">${ico(c.ic)}${c.short}<i>${c.list.length}</i></button>`).join('');
+}
+function rowHTML(c, it) {
+  const th = hasImg(it.n) ? `<span class="th"><img src="${thSrc(it.n)}" alt="" loading="lazy"></span>` : `<span class="th">${ico(c.ic)}</span>`;
+  const prices = it.p.map(v => `<span class="pc${v === null ? ' na' : ''}">${v === null ? '–' : v}</span>`).join('');
+  return `<li class="row${it.out ? ' out' : ''}" data-name="${esc(it.n)}" tabindex="0" role="button" aria-label="Detail ${esc(it.n)}">${th}<span class="rl"><span class="nm">${esc(it.n)}${it.out ? '<span class="tag-out">Habis</span>' : ''}</span><span class="dots"></span></span>${prices}</li>`;
+}
+function cardHTML(c, items) {
+  const a = avail(c).length, o = c.list.length - a, r = rangeOf(c);
+  const labels = c.cols.map(l => `<span>${l === 'Harga' ? '' : l}</span>`).join('');
+  return `<article class="card tone-${c.tone}${c.full ? ' full' : ''}" id="cat-${c.id}">
+    <header class="ch"><span class="hexic">${ico(c.ic)}</span><div><h3>${c.t}</h3><p>${a} menu tersedia${o ? ` · ${o} habis` : ''}${r ? ` · ${r} K` : ''}</p></div>${c.note ? `<span class="px">${c.note}</span>` : ''}</header>
+    <div class="colhead"><span>Harga dalam K (ribuan)</span><div class="cl">${labels}</div></div>
+    <ul>${items.map(it => rowHTML(c, it)).join('')}</ul></article>`;
+}
+function renderCards() {
+  const toks = S.q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const hit = name => { const w = name.toLowerCase().split(/[^a-z0-9]+/); return toks.every(t => w.some(x => x.startsWith(t))); };
+  const q = toks.length > 0;
+  let n = 0, av = 0, cc = 0, lastFull = false, html = '';
+  MENU.forEach(c => {
+    if (S.grp !== 'all' && c.grp !== S.grp) return;
+    if (S.cat !== 'all' && S.cat !== c.id) return;
+    const catHit = q && (hit(c.t) || hit(c.short));
+    const items = c.list.filter(it => !q || catHit || hit(it.n));
+    if (!items.length) return;
+    n += items.length; av += items.filter(it => !it.out).length; cc++; lastFull = !!c.full; html += cardHTML(c, items);
+  });
+  $('#cards').classList.toggle('solo', cc === 1 && !lastFull);
+  $('#cards').innerHTML = html || '<div class="empty">Menu tidak ditemukan. Coba kata kunci lain, ya.</div>';
+  $('#count').textContent = n ? `Menampilkan ${n} menu${av < n ? ` · ${av} tersedia, ${n - av} habis` : ''}` : '';
+}
+function paintFilters() {
+  $('#chips').innerHTML = chipsHTML();
+  $$('#seg button').forEach(b => b.classList.toggle('on', b.dataset.g === S.grp));
+}
+function syncUI() {
+  paintFilters(); renderCards();
+  const chips = $('#chips'), on = chips.querySelector('.on');
+  if (on) chips.scrollTo({ left: on.offsetLeft - chips.clientWidth / 2 + on.clientWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' });
+}
+function keepInView() {
+  const top = $('#count').getBoundingClientRect().top;
+  if (top < 140) window.scrollTo({ top: scrollY + top - 150, behavior: 'smooth' });
+}
+$('#seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.grp = b.dataset.g; S.cat = 'all'; syncUI(); keepInView(); });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.ch2'); if (!b) return; S.cat = b.dataset.cat; syncUI(); keepInView(); });
+$('#q').addEventListener('input', e => {
+  S.q = e.target.value;
+  if (S.q.trim() && (S.cat !== 'all' || S.grp !== 'all')) { S.cat = 'all'; S.grp = 'all'; paintFilters(); }
+  renderCards();
+});
+function goMenu(cat, name) {
+  S.grp = 'all'; S.cat = cat || 'all'; S.q = ''; $('#q').value = ''; syncUI();
+  requestAnimationFrame(() => {
+    const row = name && $(`.row[data-name="${CSS.escape(name)}"]`);
+    const target = row || $('#count');
+    const y = target.getBoundingClientRect().top + scrollY - (row ? innerHeight / 2 - 40 : 170);
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    if (row) { row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); }
+  });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (!a) return;
+  e.preventDefault(); goMenu(a.dataset.go, a.dataset.item);
+});
+syncUI();
+
+/* ---------- detail menu ---------- */
+const dl = $('#detail');
+function openDetail(name) {
+  const f = findItem(name); if (!f) return;
+  const { c, it } = f, d = DETAIL[name] || ['', '', null];
+  dl.className = 'detail tone-' + c.tone;
+  $('#dimg').innerHTML = hasImg(name) ? `<img src="${cupSrc(name)}" alt="${esc(name)}">` : `<div><div class="big">${ico(c.ic)}</div><small>Foto segera hadir</small></div>`;
+  $('#dcat').textContent = c.t; $('#dname').textContent = name;
+  $('#dpr').innerHTML = priceText(c, it).map(x => { const [l, v] = x.split('|'); return `<span>${l === 'Harga' ? 'Harga' : l}<b>${v}</b>K</span>`; }).join('') + (it.out ? '<span>Sedang habis</span>' : '');
+  $('#ddesc').textContent = d[0];
+  $('#dings').innerHTML = d[1].split('|').map(x => `<li>${esc(x)}</li>`).join('');
+  $('#dmeters').innerHTML = metersHTML(d[2]);
+  const b = $('#d3d'), j = SCENES.findIndex(x => x.name === name);
+  b.hidden = j < 0; b.dataset.scene = j;
+  dl.showModal();
+}
+document.addEventListener('click', e => { const r = e.target.closest('.row'); if (r) openDetail(r.dataset.name); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('row')) { e.preventDefault(); openDetail(e.target.dataset.name); } });
+$('#d3d').addEventListener('click', e => {
+  e.preventDefault(); const j = +e.currentTarget.dataset.scene; dl.close();
+  $('#beranda').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); show(j, j > cur ? 1 : -1);
+});
+$('#dx').addEventListener('click', () => dl.close());
+dl.addEventListener('click', e => { if (e.target === dl) dl.close(); });
+
+/* ---------- status buka + jam melingkar ---------- */
+function wib() {
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  return (+p.find(x => x.type === 'hour').value % 24) + (+p.find(x => x.type === 'minute').value) / 60;
+}
+function statusNow() {
+  const t = wib();
+  if (t >= OPEN && t < CLOSE) return { open: true, t, txt: `Buka · sampai ${CLOSE}.00 WIB` };
+  return { open: false, t, txt: t < OPEN ? `Tutup · buka ${OPEN}.00 WIB` : `Tutup · buka besok ${OPEN}.00` };
+}
+function drawDial(s) {
+  const C = 150, R = 104, pt = (h, r) => { const a = h / 24 * Math.PI * 2 - Math.PI / 2; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+  let ticks = '';
+  for (let h = 0; h < 24; h++) {
+    const big = h % 6 === 0, [x1, y1] = pt(h, big ? 116 : 120), [x2, y2] = pt(h, 128);
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${big ? '#5e7634' : 'rgba(51,36,26,.3)'}" stroke-width="${big ? 2.6 : 1.5}" stroke-linecap="round"/>`;
+  }
+  const labels = [0, 6, 12, 18].map(h => { const [x, y] = pt(h, 144); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#6b5646" font-family="Plus Jakarta Sans,sans-serif">${pad2(h)}</text>`; }).join('');
+  const [ax, ay] = pt(OPEN, R), [bx, by] = pt(CLOSE, R), large = (CLOSE - OPEN) > 12 ? 1 : 0, [nx, ny] = pt(s.t, R);
+  const col = s.open ? '#5e7634' : '#33241a';
+  $('#dial').innerHTML = `<svg viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8da24a"/><stop offset="1" stop-color="#c58f52"/></linearGradient></defs>
+    <circle cx="150" cy="150" r="${R}" fill="none" stroke="rgba(51,36,26,.08)" stroke-width="18"/>${ticks}
+    <path d="M${ax.toFixed(1)} ${ay.toFixed(1)} A${R} ${R} 0 ${large} 1 ${bx.toFixed(1)} ${by.toFixed(1)}" fill="none" stroke="url(#dg)" stroke-width="18" stroke-linecap="round"/>${labels}
+    <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="8" fill="${col}" stroke="#f6f0e0" stroke-width="3.5"/></svg>
+    <div class="dial-c"><small>Buka setiap hari</small><b>${OPEN}.00 – ${CLOSE}.00</b><em>WIB</em></div>`;
+}
+function paintStatus() { const s = statusNow(); $('#status').classList.toggle('open', s.open); $('#statusTxt').textContent = s.txt; drawDial(s); }
+paintStatus(); setInterval(paintStatus, 60000);
+
+/* ---------- nav, progres, reveal ---------- */
+const nav = $('#nav'), bar = $('#bar');
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  nav.classList.toggle('scrolled', scrollY > stage.offsetHeight - 140);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const links = $('#links'), burger = $('#burger');
+burger.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.rv').forEach(el => io.observe(el));
+
+</script>
+</body>
+</html>
