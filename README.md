@@ -25,7 +25,7 @@ pw-coffee-v3/
 
 ## Fitur
 
-- **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (23 rasa): satu layar penuh per minuman dengan cup asli PW Coffee, tulisan besar di belakang cup, percikan cairan, bahan melayang yang besar dan berlapis (depan kabur, tengah tajam, belakang samar), es batu 3D, dan **latar berbeda sesuai karakter menu** (kebun zen untuk matcha, sarang madu untuk honey, daun palem untuk kelapa/aren, gelombang untuk sea salt, awan untuk vanilla cloud, matahari terbenam untuk thai tea, dan lainnya). Ganti rasa dengan panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →.
+- **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (21 rasa): satu layar penuh per minuman dengan cup asli PW Coffee, tulisan besar di belakang cup, percikan cairan, bahan melayang yang besar dan berlapis (depan kabur, tengah tajam, belakang samar), es batu 3D, dan **latar berbeda sesuai karakter menu** (kebun zen untuk matcha, sarang madu untuk honey, daun palem untuk kelapa/aren, gelombang untuk sea salt, awan untuk vanilla cloud, matahari terbenam untuk thai tea, dan lainnya). Ganti rasa dengan panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →.
 - **Daftar menu lengkap** (57 item, 8 kategori): filter Semua/Minuman/Makanan, chip kategori, pencarian, tanda *Habis*.
 - **Detail menu**: ketuk baris menu untuk melihat deskripsi, bahan, dan tingkat rasa. Tombol *Lihat di 3D* muncul untuk minuman yang punya adegan 3D.
 - **Cara Pesan**: tiga langkah (scan QR di meja, pilih menu, bayar QRIS).
@@ -58,7 +58,9 @@ pw-coffee-v3/
 
 Kopi Tubruk dan Nasi Goreng Special juga memakai foto asli. Pemasangan Sea Salt Caramel, Vanilla Cloud, dan Vanilla Latte memakai tebakan dari nama file, jadi tukar bila salah (lihat di bawah).
 
-**Masih dummy** (cup diwarnai dari template, belum ada fotonya): Matcha Cocoa Brown, Matcha Palm Sugar, Ice Matcha Mint Milk, Matcha Tiramisu Creamy, Matcha Pink Strawberry, Lemon Tea, Lychee Tea. Deskripsi, bahan, dan tingkat rasa semua menu juga masih contoh.
+**Dihapus di v3.3**: Matcha Palm Sugar, Ice Matcha Mint Milk, Matcha Tiramisu Creamy, Matcha Pink Strawberry.
+
+**Menu baru v3.4**: Es Teh (5K) dan Le Minerale (5K, foto botol asli tanpa logo PW Coffee). Foto asli juga sudah dipasang untuk Matcha Cocoa Brown, Lemon Tea, dan Lychee Tea, jadi semua menu 3D sekarang memakai foto asli. Deskripsi, bahan, dan tingkat rasa semua menu juga masih contoh.
 
 ## Cara mengubah isi
 

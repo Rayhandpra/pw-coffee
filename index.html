@@ -396,7 +396,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 
   <aside class="spec" id="spec" aria-label="Bahan dan rasa">
     <h2>Bahan</h2><ul id="ings"></ul>
-    <h2>Rasa</h2><div id="meters"></div>
+    <h2 id="mh">Rasa</h2><div id="meters"></div>
   </aside>
 
   <div class="dock">
@@ -485,7 +485,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 </dialog>
 <script>
 /* Visual cup 3D per menu (warna latar, kata, bahan melayang). Foto asli menyusul. */
-const SCENE = {"Ice Matcha Latte": {"word": "MATCHA", "scene": ["#C3D27E", "#8DA24A", "#5E7634"], "fl": ["leaf", "drop", "leaf", "drop"], "drop": "#9DB84E", "pat": "zen"}, "Matcha Caramel Milk": {"word": "CARAMEL", "scene": ["#CDBF78", "#9C9248", "#6A5A33"], "fl": ["leaf", "caramel", "leaf", "caramel"], "drop": "#C98A3C", "pat": "strata"}, "Coconut Matcha Latte": {"word": "COCONUT", "scene": ["#CFD8A2", "#9FB06A", "#6A8044"], "fl": ["coconut", "leaf", "coconut", "leaf"], "drop": "#F6F4EA", "pat": "palm"}, "Matcha Honey Latte": {"word": "HONEY", "scene": ["#D2CC7A", "#A3A548", "#6F7A38"], "fl": ["honey", "leaf", "drop", "leaf"], "drop": "#E4B655", "pat": "hex"}, "Matcha Cocoa Brown": {"word": "COCOA", "scene": ["#B7B26A", "#8A8446", "#5C4A2E"], "fl": ["chunk", "leaf", "bean", "chunk"], "drop": "#6B4A33", "pat": "dots"}, "Matcha Palm Sugar": {"word": "PALM", "scene": ["#C2B56A", "#93834A", "#62492C"], "fl": ["sugar", "leaf", "caramel", "sugar"], "drop": "#A87A43", "pat": "palm"}, "Ice Matcha Mint Milk": {"word": "MINT", "scene": ["#B5DDA0", "#7FA866", "#4F7A47"], "fl": ["mint", "leaf", "mint", "drop"], "drop": "#86BE76", "pat": "frost"}, "Matcha Tiramisu Creamy": {"word": "TIRAMISU", "scene": ["#B9B077", "#8A7C4A", "#5E4630"], "fl": ["bean", "leaf", "cream", "chunk"], "drop": "#5A3A28", "pat": "strata"}, "Matcha Pink Strawberry": {"word": "BERRY", "scene": ["#C9CF9A", "#98A965", "#667E45"], "fl": ["strawberry", "leaf", "petal", "strawberry"], "drop": "#E98FA1", "pat": "petals"}, "Coffee Latte": {"word": "LATTE", "scene": ["#D9B48C", "#A87A52", "#6E4A33"], "fl": ["bean", "drop", "bean", "drop"], "drop": "#B07A4A", "pat": "rings"}, "Brown Sugar": {"word": "BROWN", "scene": ["#CFA36F", "#9A6A3F", "#5F3C25"], "fl": ["sugar", "bean", "caramel", "sugar"], "drop": "#8A5A38", "pat": "dots"}, "Butterscotch": {"word": "BUTTER", "scene": ["#DDB36F", "#B58446", "#7A5530"], "fl": ["caramel", "bean", "caramel", "bean"], "drop": "#C98A3C", "pat": "rays"}, "Americano": {"word": "AMERICANO", "scene": ["#B58F6E", "#7E5A41", "#4A3224"], "fl": ["bean", "drop", "bean", "bean"], "drop": "#3B2416", "pat": "beans"}, "Coconut Latte": {"word": "COCONUT", "scene": ["#DCC3A0", "#B0916C", "#7B5F46"], "fl": ["coconut", "bean", "coconut", "bean"], "drop": "#C9A27A", "pat": "palm"}, "Pandan Latte": {"word": "PANDAN", "scene": ["#BDB67A", "#8C8A4E", "#5F5233"], "fl": ["pandan", "bean", "pandan", "drop"], "drop": "#8DBA5E", "pat": "blades"}, "Sea Salt Caramel": {"word": "SALT", "scene": ["#E0BE86", "#BC8D52", "#80603A"], "fl": ["salt", "caramel", "bean", "cream"], "drop": "#C9894A", "pat": "waves"}, "Vanilla Cloud": {"word": "CLOUD", "scene": ["#E6D3B5", "#B99C78", "#7E6448"], "fl": ["cream", "bean", "petal", "cream"], "drop": "#F6EEDC", "pat": "clouds"}, "Creamy Aren": {"word": "AREN", "scene": ["#C99B6B", "#92623A", "#593A24"], "fl": ["sugar", "bean", "cream", "caramel"], "drop": "#6D4426", "pat": "palm"}, "Lemon Tea": {"word": "LEMON", "scene": ["#E3D285", "#B2A24A", "#76692F"], "fl": ["lemon", "mint", "drop", "lemon"], "drop": "#F2B536", "pat": "rays"}, "Lychee Tea": {"word": "LYCHEE", "scene": ["#E2BBB0", "#B58478", "#7C5148"], "fl": ["lychee", "petal", "mint", "lychee"], "drop": "#F2A9B6", "pat": "petals"}, "Ice Chocolate": {"word": "CHOCO", "scene": ["#B58B6C", "#7D5640", "#4A3024"], "fl": ["chunk", "drop", "chunk", "bean"], "drop": "#4A2C1C", "pat": "dots"}, "Ice Thai Tea": {"word": "THAI TEA", "scene": ["#E0A06A", "#B8703F", "#7A4527"], "fl": ["star", "orange", "leaf", "star"], "drop": "#D9662C", "pat": "sunset"}, "Vanilla Latte": {"word": "VANILLA", "scene": ["#E2C9A4", "#B48F66", "#765639"], "fl": ["cream", "bean", "petal", "bean"], "drop": "#E9D3B0", "pat": "petals"}};
+const SCENE = {"Ice Matcha Latte": {"word": "MATCHA", "scene": ["#C3D27E", "#8DA24A", "#5E7634"], "fl": ["leaf", "drop", "leaf", "drop"], "drop": "#9DB84E", "pat": "zen"}, "Matcha Caramel Milk": {"word": "CARAMEL", "scene": ["#CDBF78", "#9C9248", "#6A5A33"], "fl": ["leaf", "caramel", "leaf", "caramel"], "drop": "#C98A3C", "pat": "strata"}, "Coconut Matcha Latte": {"word": "COCONUT", "scene": ["#CFD8A2", "#9FB06A", "#6A8044"], "fl": ["coconut", "leaf", "coconut", "leaf"], "drop": "#F6F4EA", "pat": "palm"}, "Matcha Honey Latte": {"word": "HONEY", "scene": ["#D2CC7A", "#A3A548", "#6F7A38"], "fl": ["honey", "leaf", "drop", "leaf"], "drop": "#E4B655", "pat": "hex"}, "Matcha Cocoa Brown": {"word": "COCOA", "scene": ["#B7B26A", "#8A8446", "#5C4A2E"], "fl": ["chunk", "leaf", "bean", "chunk"], "drop": "#6B4A33", "pat": "dots"}, "Coffee Latte": {"word": "LATTE", "scene": ["#D9B48C", "#A87A52", "#6E4A33"], "fl": ["bean", "drop", "bean", "drop"], "drop": "#B07A4A", "pat": "rings"}, "Brown Sugar": {"word": "BROWN", "scene": ["#CFA36F", "#9A6A3F", "#5F3C25"], "fl": ["sugar", "bean", "caramel", "sugar"], "drop": "#8A5A38", "pat": "dots"}, "Butterscotch": {"word": "BUTTER", "scene": ["#DDB36F", "#B58446", "#7A5530"], "fl": ["caramel", "bean", "caramel", "bean"], "drop": "#C98A3C", "pat": "rays"}, "Americano": {"word": "AMERICANO", "scene": ["#B58F6E", "#7E5A41", "#4A3224"], "fl": ["bean", "drop", "bean", "bean"], "drop": "#3B2416", "pat": "beans"}, "Coconut Latte": {"word": "COCONUT", "scene": ["#DCC3A0", "#B0916C", "#7B5F46"], "fl": ["coconut", "bean", "coconut", "bean"], "drop": "#C9A27A", "pat": "palm"}, "Pandan Latte": {"word": "PANDAN", "scene": ["#BDB67A", "#8C8A4E", "#5F5233"], "fl": ["pandan", "bean", "pandan", "drop"], "drop": "#8DBA5E", "pat": "blades"}, "Sea Salt Caramel": {"word": "SALT", "scene": ["#E0BE86", "#BC8D52", "#80603A"], "fl": ["salt", "caramel", "bean", "cream"], "drop": "#C9894A", "pat": "waves"}, "Vanilla Cloud": {"word": "CLOUD", "scene": ["#E6D3B5", "#B99C78", "#7E6448"], "fl": ["cream", "bean", "petal", "cream"], "drop": "#F6EEDC", "pat": "clouds"}, "Creamy Aren": {"word": "AREN", "scene": ["#C99B6B", "#92623A", "#593A24"], "fl": ["sugar", "bean", "cream", "caramel"], "drop": "#6D4426", "pat": "palm"}, "Lemon Tea": {"word": "LEMON", "scene": ["#E3D285", "#B2A24A", "#76692F"], "fl": ["lemon", "mint", "drop", "lemon"], "drop": "#F2B536", "pat": "rays"}, "Lychee Tea": {"word": "LYCHEE", "scene": ["#E2BBB0", "#B58478", "#7C5148"], "fl": ["lychee", "petal", "mint", "lychee"], "drop": "#F2A9B6", "pat": "petals"}, "Ice Chocolate": {"word": "CHOCO", "scene": ["#B58B6C", "#7D5640", "#4A3024"], "fl": ["chunk", "drop", "chunk", "bean"], "drop": "#4A2C1C", "pat": "dots"}, "Es Teh": {"word": "ES TEH", "scene": ["#D9A35F", "#A8692F", "#6B3F1D"], "fl": ["leaf", "drop", "leaf", "drop"], "drop": "#D9772B", "pat": "blades"}, "Le Minerale": {"word": "MINERALE", "scene": ["#A9D4E6", "#5E9BB8", "#2F5F7A"], "fl": ["drop", "mint", "drop", "drop"], "drop": "#8CC8E6", "pat": "frost"}, "Ice Thai Tea": {"word": "THAI TEA", "scene": ["#E0A06A", "#B8703F", "#7A4527"], "fl": ["star", "orange", "leaf", "star"], "drop": "#D9662C", "pat": "sunset"}, "Vanilla Latte": {"word": "VANILLA", "scene": ["#E2C9A4", "#B48F66", "#765639"], "fl": ["cream", "bean", "petal", "bean"], "drop": "#E9D3B0", "pat": "petals"}};
 /* ============================================================
    DATA — ubah di sini saja. Harga dalam K (ribuan): 20 = Rp20.000
    Item: ['Nama', harga1, harga2?, 'x'?]   'x' = menu Habis
@@ -497,8 +497,7 @@ const OPEN = 10, CLOSE = 23;           // jam buka WIB
 const MENU = [
   { id:'matcha', t:'Matcha Series', short:'Matcha', grp:'minuman', tone:'matcha', ic:'leaf', cols:['Large'], note:'Cup Large only', items:[
     ['Ice Matcha Latte',17],['Matcha Caramel Milk',17],['Coconut Matcha Latte',17],['Matcha Honey Latte',17],
-    ['Matcha Cocoa Brown',18],['Matcha Palm Sugar',18],
-    ['Ice Matcha Mint Milk',17,'x'],['Matcha Tiramisu Creamy',18,'x'],['Matcha Pink Strawberry',17,'x'] ]},
+    ['Matcha Cocoa Brown',18] ]},
   { id:'icecoffee', t:'Ice Coffee', short:'Ice Coffee', grp:'minuman', tone:'coffee', ic:'iced', cols:['Reg','Large'], items:[
     ['Coffee Latte',13,16],['Brown Sugar',16,19],['Butterscotch',16,19],['Vanilla Latte',14,18],['Americano',14,null],
     ['Coconut Latte',16,19],['Pandan Latte',16,19],['Sea Salt Caramel',16,19],['Vanilla Cloud',16,19],['Creamy Aren',16,19] ]},
@@ -506,7 +505,7 @@ const MENU = [
     ['Kopi Tubruk',10],['Kopi Robusta',10],['Hot Americano',12],['Hot Caffe Latte',17],
     ['Hot Butterscotch',17,'x'],['Hot Vanilla Latte',17,'x'],['Hot Cappuccino',17,'x'],['Hot Mocaccino',17,'x'] ]},
   { id:'non', t:'Non Coffee', short:'Non Coffee', grp:'minuman', tone:'matcha', ic:'glass', cols:['Harga'], items:[
-    ['Lemon Tea',12],['Lychee Tea',15],['Ice Chocolate',17],['Ice Thai Tea',15] ]},
+    ['Lemon Tea',12],['Lychee Tea',15],['Ice Chocolate',17],['Ice Thai Tea',15],['Es Teh',5],['Le Minerale',5] ]},
   { id:'rempah', t:'Minuman Rempah', short:'Rempah', grp:'minuman', tone:'food', ic:'drop', cols:['Harga'], full:true, items:[
     ['Jahe Madu',15],['Wedang Uwuh',12],['Wedang Serai Lemon',15],['Jahe Susu',12],['Teh Rempah',15],['Kunyit Asam',12,'x'] ]},
   { id:'nasi', t:'Menu Nasi', short:'Nasi', grp:'makanan', tone:'food', ic:'bowl', cols:['Harga'], full:true, items:[
@@ -526,10 +525,6 @@ const DETAIL = {
   'Coconut Matcha Latte':['Matcha dingin dengan susu kelapa dan taburan serutan kelapa. Segar dan wangi tropis.','Matcha|Susu kelapa|Serutan kelapa|Es batu',[3,3,4]],
   'Matcha Honey Latte':['Matcha latte dengan madu murni. Manisnya ringan dan terasa natural.','Matcha|Susu segar|Madu|Es batu',[3,3,4]],
   'Matcha Cocoa Brown':['Matcha bertemu cokelat pekat, ditutup saus cokelat di atasnya.','Matcha|Susu segar|Saus cokelat|Bubuk kakao',[4,3,4]],
-  'Matcha Palm Sugar':['Matcha dengan gula aren cair. Manis legit beraroma karamel yang pas dengan pahit matcha.','Matcha|Susu segar|Gula aren|Es batu',[4,4,3]],
-  'Ice Matcha Mint Milk':['Matcha susu dengan sirup mint. Dingin, segar, dan ringan di tenggorokan.','Matcha|Susu segar|Sirup mint|Daun mint',[3,3,3]],
-  'Matcha Tiramisu Creamy':['Matcha berlapis krim lembut ala tiramisu dengan taburan kakao.','Matcha|Susu segar|Krim keju|Bubuk kakao',[4,3,5]],
-  'Matcha Pink Strawberry':['Matcha susu bertemu puree stroberi. Segar, manis, dan berwarna cantik.','Matcha|Susu segar|Puree stroberi|Es batu',[4,3,4]],
   /* Ice Coffee */
   'Coffee Latte':['Espresso dengan susu segar. Rasa kopi seimbang, lembut, dan creamy.','Espresso|Susu segar|Gula cair|Es batu',[3,3,4]],
   'Brown Sugar':['Kopi susu dengan sirup brown sugar yang meleleh di dinding gelas.','Espresso|Susu segar|Sirup brown sugar|Es batu',[4,3,4]],
@@ -554,6 +549,8 @@ const DETAIL = {
   'Lemon Tea':['Teh seduh dengan perasan lemon. Segar dengan asam manis yang pas.','Teh|Lemon|Gula|Es batu',[3,1,1]],
   'Lychee Tea':['Teh dingin dengan sirup dan buah leci. Manis segar dan wangi.','Teh|Sirup leci|Buah leci|Es batu',[4,1,1]],
   'Ice Chocolate':['Cokelat pekat dengan susu dingin. Manis dan creamy.','Cokelat|Susu segar|Es batu',[4,2,4]],
+  'Es Teh':['Teh seduh dingin yang segar dengan manis yang pas. Teman paling pas untuk makan.','Teh|Gula|Es batu',[3,2,1]],
+  'Le Minerale':['Air mineral dalam kemasan botol, disajikan dingin dan menyegarkan.','Air mineral',null],
   'Ice Thai Tea':['Teh Thai dengan susu. Manis, wangi rempah, dan dingin.','Teh Thai|Susu|Gula|Es batu',[4,3,4]],
   /* Minuman Rempah */
   'Jahe Madu':['Wedang jahe dengan madu. Hangat di tenggorokan dan manis alami.','Jahe|Madu|Air panas',[3,4,1]],
@@ -814,7 +811,7 @@ function paintScene(i) {
   stage.classList.toggle('gone', sc.it.out);
   cup.src = cupSrc(sc.name); cup.alt = `${sc.name} dalam cup PW Coffee`;
   const w = $('#word'); w.textContent = s.word; w.style.setProperty('--wl', Math.max(5, s.word.length)); w.classList.remove('out');
-  const sp = $('#splash'); sp.innerHTML = CROWN; sp.style.setProperty('--sp', mix(s.drop, '#ffffff', .32)); sp.classList.remove('go'); void sp.offsetWidth; sp.classList.add('go');
+  const sp = $('#splash'); sp.innerHTML = CROWN; sp.style.setProperty('--sp', mix(s.drop, '#ffffff', .32)); sp.classList.remove('go'); void sp.offsetWidth; sp.classList.add('go'); sp.style.display = sc.name === 'Le Minerale' ? 'none' : '';
   fls.innerHTML = floatsHTML(s); sizeFloats();
   $('#kick').innerHTML = `${sc.c.t} · ${pad2(k + 1)}/${pad2(tabIdx.length)}${sc.tab === 'matcha' ? ' <b>Baru</b>' : ''}`;
   $('#name').textContent = sc.name;
@@ -823,7 +820,7 @@ function paintScene(i) {
   $('#prices').innerHTML = priceText(sc.c, sc.it).map(x => { const [l, v] = x.split('|'); return `<div class="pr"><small>${l}</small><b>${v}</b><em>K</em></div>`; }).join('') + (sc.it.out ? '<span class="gone-tag">Sedang habis</span>' : '');
   const cta = $('#cta'); cta.dataset.go = sc.c.id; cta.dataset.item = sc.name;
   $('#ings').innerHTML = d[1].split('|').map(x => `<li>${esc(x)}</li>`).join('');
-  $('#meters').innerHTML = metersHTML(d[2]);
+  $('#meters').innerHTML = metersHTML(d[2]); $('#mh').style.display = d[2] ? '' : 'none';
   const info = $('#info'); info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
   const spec = $('#spec'); spec.classList.remove('swap'); void spec.offsetWidth; spec.classList.add('swap');
   $('#idx').textContent = `${pad2(i + 1)} / ${pad2(N)}`;
