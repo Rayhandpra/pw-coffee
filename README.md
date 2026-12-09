@@ -1,6 +1,16 @@
-# PW Coffee — Website Menu (v3, tampilan 3D)
+# PW Coffee — Website Menu (v3.2, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
+
+## Peran website ini
+
+Website ini adalah **etalase menu dan info kafe**, bukan tempat memesan.
+
+1. **Melihat menu** (3D + daftar lengkap) sebelum datang. Cocok untuk bio Instagram dan Google Maps.
+2. **Cara pesan**: pesanan dilakukan di kafe lewat **QR meja IDEKU**, lalu bayar QRIS. Nomor meja dan pembayaran ditangani IDEKU dan langsung masuk ke kasir.
+3. **Info kafe**: jam buka **10.00–23.00 WIB**, alamat, tombol Google Maps dan Instagram.
+
+Website tidak memproses pesanan atau pembayaran, jadi tidak perlu server atau database.
 
 ## Isi folder
 
@@ -8,53 +18,75 @@ Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanp
 pw-coffee-v3/
 ├── index.html      → seluruh halaman (CSS, JS, dan data menu ada di dalamnya)
 ├── README.md       → file ini
-└── img/            → gambar cup, thumbnail, dan logo
+└── img/            → foto cup, thumbnail, dan logo
 ```
 
 > Folder `img/` **wajib ikut di-upload**. Kalau tidak, gambar tidak muncul.
 
 ## Fitur
 
-- **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (23 rasa): satu layar penuh per minuman, tulisan besar di belakang cup, bahan melayang (daun, es batu 3D, biji kopi, dll.), warna latar berubah per rasa. Ganti rasa dengan tombol panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →.
+- **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (23 rasa): satu layar penuh per minuman dengan cup asli PW Coffee, tulisan besar di belakang cup, percikan cairan, bahan melayang yang besar dan berlapis (depan kabur, tengah tajam, belakang samar), es batu 3D, dan **latar berbeda sesuai karakter menu** (kebun zen untuk matcha, sarang madu untuk honey, daun palem untuk kelapa/aren, gelombang untuk sea salt, awan untuk vanilla cloud, matahari terbenam untuk thai tea, dan lainnya). Ganti rasa dengan panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →.
 - **Daftar menu lengkap** (57 item, 8 kategori): filter Semua/Minuman/Makanan, chip kategori, pencarian, tanda *Habis*.
-- **Detail menu**: ketuk baris menu mana pun untuk melihat deskripsi, bahan, dan tingkat rasa (Manis/Kuat/Creamy). Tombol *Lihat di 3D* muncul untuk minuman yang punya adegan 3D.
-- Status **Buka/Tutup** otomatis (WIB), jam buka 15.00–23.00.
-- Harga ditulis dalam **K**: angka `20` berarti Rp20.000 (ada penjelasannya di halaman).
-- Logo PW Coffee memakai versi **asli hitam putih** (`img/logo-pw-96.png`, `img/logo-pw-360.png`) dan tidak diubah warnanya.
+- **Detail menu**: ketuk baris menu untuk melihat deskripsi, bahan, dan tingkat rasa. Tombol *Lihat di 3D* muncul untuk minuman yang punya adegan 3D.
+- **Cara Pesan**: tiga langkah (scan QR di meja, pilih menu, bayar QRIS).
+- Status **Buka/Tutup** otomatis (WIB).
+- Semua harga dalam **K (000)**, ditulis kecil di daftar menu.
+- Logo PW Coffee memakai versi **asli hitam putih** (`img/logo-pw-96.png`, `img/logo-pw-360.png`), tidak diubah warnanya.
 
-## Data dummy (sementara)
+## Foto menu
 
-Karena belum ada foto, hal-hal ini **masih dummy**:
+**Sudah memakai foto asli** (dari folder *Menu PW Coffee* di Google Drive, background dihapus):
 
-- Gambar cup 23 minuman 3D dibuat dari foto cup **Vanilla Latte** yang diwarnai ulang sesuai nama dan bahannya.
-- Deskripsi, bahan, dan tingkat rasa di setiap menu adalah contoh yang dibuat serealistis mungkin.
-- Foto asli yang sudah ada: **Kopi Tubruk** dan **Nasi Goreng Special**. Menu lain memakai gambar/placeholder sementara.
+| Menu di website | Foto |
+|---|---|
+| Ice Matcha Latte | Matcha Latte Cup with PW Coffee Branding |
+| Matcha Caramel Milk | Iced Matcha Caramel Latte |
+| Coconut Matcha Latte | Coconut Matcha Latte by PW Coffee |
+| Matcha Honey Latte | PW Coffee Honey Matcha Latte |
+| Coffee Latte | PW Coffee Iced Latte Product Shot |
+| Brown Sugar | PW Coffee Brown Sugar Milk Delight |
+| Butterscotch | Iced Butterscotch PW Coffee Product Shot |
+| Vanilla Latte | Iced Vanilla Latte with PW Coffee Branding |
+| Americano | Iced Americano PW Coffee Cup |
+| Coconut Latte | Coconut Latte Product Showcase |
+| Pandan Latte | Iced Pandan Latte Product Shot |
+| Sea Salt Caramel | Caramel Iced Latte with PW Coffee Logo |
+| Vanilla Cloud | Iced Caramel Latte with PW Coffee Logo |
+| Creamy Aren | Creamy aren |
+| Ice Chocolate | PW Coffee Iced Chocolate |
+| Ice Thai Tea | Iced Thai Tea with PW Coffee Branding |
+
+Kopi Tubruk dan Nasi Goreng Special juga memakai foto asli. Pemasangan Sea Salt Caramel, Vanilla Cloud, dan Vanilla Latte memakai tebakan dari nama file, jadi tukar bila salah (lihat di bawah).
+
+**Masih dummy** (cup diwarnai dari template, belum ada fotonya): Matcha Cocoa Brown, Matcha Palm Sugar, Ice Matcha Mint Milk, Matcha Tiramisu Creamy, Matcha Pink Strawberry, Lemon Tea, Lychee Tea. Deskripsi, bahan, dan tingkat rasa semua menu juga masih contoh.
 
 ## Cara mengubah isi
 
-Semuanya ada di `index.html` (cari nama variabelnya dengan Ctrl+F):
+Semuanya ada di `index.html` (cari dengan Ctrl+F):
 
 | Yang diubah | Cari |
 |---|---|
 | Harga, nama menu, ketersediaan (habis) | `const MENU` |
 | Deskripsi, bahan, rasa | `const DETAIL` |
-| Warna/bahan melayang tiap rasa 3D | `const SCENE` |
+| Warna, kata raksasa, bahan melayang, gaya latar tiap rasa 3D | `const SCENE` |
 | Jam buka | `OPEN` dan `CLOSE` |
+| Teks Cara Pesan | `id="cara"` |
 
-### Mengganti dengan foto asli
+**Penting:** daftar menu dan harga di website dan di IDEKU harus sama. Setiap ada perubahan harga atau menu habis, ubah di keduanya.
 
-1. Siapkan foto cup **tanpa background** (PNG/WebP transparan).
-2. Ubah nama menjadi huruf kecil, spasi jadi `-`. Contoh: `Brown Sugar` → `brown-sugar`.
-3. Simpan sebagai `img/cup-brown-sugar.webp` (besar, ±560 px) dan `img/th-brown-sugar.webp` (thumbnail, ±120 px).
-4. Tambahkan nama menunya ke daftar `HAS_IMG` di `index.html`.
-5. Push ulang (langkah di bawah).
+### Mengganti / menukar foto
+
+1. Siapkan foto cup **tanpa background** (PNG/WebP transparan, tinggi ±900 px).
+2. Nama menu huruf kecil, spasi jadi `-`. Contoh: `Brown Sugar` → `brown-sugar`.
+3. Simpan sebagai `img/cup-brown-sugar.webp` (besar) dan `img/th-brown-sugar.webp` (thumbnail, tinggi ±150 px). Untuk menukar dua menu, tukar nama file keduanya.
+4. Push ulang.
 
 ## Deploy (sama seperti tugas CV)
 
 1. Buat repository GitHub **Public**, upload `index.html`, `README.md`, dan folder `img/`.
-2. Di Vercel: *Add New Project* → pilih repository tadi → *Deploy* (tanpa pengaturan tambahan, ini situs statis).
+2. Di Vercel: *Add New Project* → pilih repository tadi → *Deploy* (situs statis, tanpa pengaturan tambahan).
 
-### Update setelah ada perubahan
+Update setelah ada perubahan:
 
 ```
 git add .
@@ -62,9 +94,7 @@ git commit -m "update menu"
 git push
 ```
 
-Vercel akan otomatis deploy ulang.
-
 ## Catatan
 
-- Font (Google Fonts) butuh internet; kalau gagal dimuat, tampilan memakai font cadangan.
-- Animasi otomatis berkurang bila perangkat memakai pengaturan *reduce motion*.
+- Font (Google Fonts) butuh internet; kalau gagal, tampilan memakai font cadangan.
+- Animasi berkurang otomatis bila perangkat memakai pengaturan *reduce motion*.
