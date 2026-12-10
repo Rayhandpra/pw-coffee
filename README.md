@@ -1,4 +1,4 @@
-# PW Coffee — Website Menu (v3.2, tampilan 3D)
+# PW Coffee — Website Menu (v3.5, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
 
@@ -25,8 +25,10 @@ pw-coffee-v3/
 
 ## Fitur
 
-- **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (21 rasa): satu layar penuh per minuman dengan cup asli PW Coffee, tulisan besar di belakang cup, percikan cairan, bahan melayang yang besar dan berlapis (depan kabur, tengah tajam, belakang samar), es batu 3D, dan **latar berbeda sesuai karakter menu** (kebun zen untuk matcha, sarang madu untuk honey, daun palem untuk kelapa/aren, gelombang untuk sea salt, awan untuk vanilla cloud, matahari terbenam untuk thai tea, dan lainnya). Ganti rasa dengan panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →.
-- **Daftar menu lengkap** (57 item, 8 kategori): filter Semua/Minuman/Makanan, chip kategori, pencarian, tanda *Habis*.
+- **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (21 rasa): satu layar penuh per minuman dengan cup asli PW Coffee, tulisan besar di belakang cup, bahan melayang berupa gambar realistis yang besar dan berlapis (depan kabur, tengah tajam, belakang samar: biji kopi, daun, cokelat, karamel, lemon, leci, krim, cipratan cairan, dan lainnya), es batu 3D, warna latar pekat, dan **latar berbeda sesuai karakter menu** (kebun zen untuk matcha, sarang madu untuk honey, daun palem untuk kelapa/aren, gelombang untuk sea salt, awan untuk vanilla cloud, matahari terbenam untuk thai tea, dan lainnya). Ganti rasa dengan panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →.
+- **Intro logo PW Coffee** saat web pertama kali dibuka (misalnya setelah scan QR): logo asli hitam putih, lalu layar terbuka menuju menu 3D. Muncul sekali per sesi; bisa dilewati dengan mengetuk layar. Untuk melihatnya lagi, tambahkan `?intro` di akhir alamat web.
+- **Jam buka** di bagian Kunjungi Kami dibuat sederhana: lencana Sedang buka/tutup, jam buka dan tutup besar, bilah satu hari penuh, hitung mundur, dan tanda buka setiap hari.
+- **Daftar menu lengkap** (53 item, 8 kategori): filter Semua/Minuman/Makanan, chip kategori, pencarian, tanda *Habis*.
 - **Detail menu**: ketuk baris menu untuk melihat deskripsi, bahan, dan tingkat rasa. Tombol *Lihat di 3D* muncul untuk minuman yang punya adegan 3D.
 - **Cara Pesan**: tiga langkah (scan QR di meja, pilih menu, bayar QRIS).
 - Status **Buka/Tutup** otomatis (WIB).
@@ -56,9 +58,11 @@ pw-coffee-v3/
 | Ice Chocolate | PW Coffee Iced Chocolate |
 | Ice Thai Tea | Iced Thai Tea with PW Coffee Branding |
 
-Kopi Tubruk dan Nasi Goreng Special juga memakai foto asli. Pemasangan Sea Salt Caramel, Vanilla Cloud, dan Vanilla Latte memakai tebakan dari nama file, jadi tukar bila salah (lihat di bawah).
+Kopi Tubruk dan Nasi Goreng Special juga memakai foto asli. Mulai v3.5, semua foto cup memakai foto yang sudah kamu hapus latarnya sendiri di Drive (file berawalan angka 1 sampai 20), dipasang apa adanya sesuai namanya, jadi tidak ada lagi tebakan.
 
 **Dihapus di v3.3**: Matcha Palm Sugar, Ice Matcha Mint Milk, Matcha Tiramisu Creamy, Matcha Pink Strawberry.
+
+**Dihapus di v3.5**: Beef Black Pepper Rice dan Beef BBQ Rice (tidak ada menu sapi). Mahkota cipratan di belakang cup juga dihapus.
 
 **Menu baru v3.4**: Es Teh (5K) dan Le Minerale (5K, foto botol asli tanpa logo PW Coffee). Foto asli juga sudah dipasang untuk Matcha Cocoa Brown, Lemon Tea, dan Lychee Tea, jadi semua menu 3D sekarang memakai foto asli. Deskripsi, bahan, dan tingkat rasa semua menu juga masih contoh.
 
