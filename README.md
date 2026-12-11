@@ -1,4 +1,4 @@
-# PW Coffee — Website Menu (v3.6, tampilan 3D)
+# PW Coffee — Website Menu (v3.7, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
 
@@ -25,7 +25,7 @@ pw-coffee-v3/
 
 ## Fitur
 
-- **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (21 rasa): satu layar penuh per minuman dengan cup asli PW Coffee, tulisan besar di belakang cup, bahan melayang berupa gambar realistis yang besar dan berlapis (depan kabur, tengah tajam, belakang samar: biji kopi, daun, cokelat, karamel, lemon, leci, krim, cipratan cairan, dan lainnya), es batu 3D, warna latar pekat, dan **latar berbeda sesuai karakter menu** (kebun zen untuk matcha, sarang madu untuk honey, daun palem untuk kelapa/aren, gelombang untuk sea salt, awan untuk vanilla cloud, matahari terbenam untuk thai tea, dan lainnya). Ganti rasa dengan panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →.
+- **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (21 rasa): satu layar penuh per minuman dengan cup asli PW Coffee, tulisan besar di belakang cup, bahan melayang berupa gambar realistis yang besar dan berlapis (depan kabur, tengah tajam, belakang samar: biji kopi, daun, cokelat, karamel, lemon, leci, krim, cipratan cairan, dan lainnya), warna latar pekat, dan **latar berbeda sesuai karakter menu** (kebun zen untuk matcha, sarang madu untuk honey, daun palem untuk kelapa/aren, gelombang untuk sea salt, awan untuk vanilla cloud, matahari terbenam untuk thai tea, dan lainnya). Ganti rasa dengan panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →. **Transisi antar menu pelan dan halus (sekitar 1,8 detik)**: cup dan bahan keluar bertahap, latar berganti tanpa kedip, lalu cup dan bahan baru masuk satu per satu. Kalau pengunjung menekan berkali-kali dengan cepat, kliknya diantrekan, jadi gerakan tidak patah-patah.
 - **Intro logo PW Coffee** saat web pertama kali dibuka (misalnya setelah scan QR): logo asli hitam putih, lalu layar terbuka menuju menu 3D. **Intro tidak menutup sendiri**: pengunjung harus menekan tombol "Lihat Menu". Muncul sekali per sesi. Untuk melihatnya lagi, tambahkan `?intro` di akhir alamat web.
 - **Jam buka** di bagian Kunjungi Kami dibuat sederhana: lencana Sedang buka/tutup, jam buka dan tutup besar, bilah satu hari penuh, hitung mundur, dan tanda buka setiap hari.
 - **Daftar menu lengkap** (53 item, 8 kategori): filter Semua/Minuman/Makanan, chip kategori, pencarian, tanda *Habis*.
@@ -66,7 +66,7 @@ Kopi Tubruk dan Nasi Goreng Special juga memakai foto asli. Mulai v3.5, semua fo
 
 **Elemen melayang (v3.6)**: semua bahan di sekitar cup (biji kopi, daun matcha, lemon, leci, kelapa, karamel, madu, cokelat, vanila, dan lainnya) memakai foto asli dari Drive-mu. Latar putihnya dipotong otomatis jadi transparan dan hasilnya ada di `img/el/` (44 file). Mau ganti salah satu? Taruh PNG transparan dengan nama file yang sama di folder itu.
 
-**Menu baru v3.4**: Es Teh (5K) dan Le Minerale (5K, foto botol asli tanpa logo PW Coffee). Foto asli juga sudah dipasang untuk Matcha Cocoa Brown, Lemon Tea, dan Lychee Tea, jadi semua menu 3D sekarang memakai foto asli. Deskripsi, bahan, dan tingkat rasa semua menu juga masih contoh.
+**Menu baru v3.4**: Iced Tea (5K, sebelumnya bernama Es Teh) dan Le Minerale (5K, foto botol asli tanpa logo PW Coffee). Foto asli juga sudah dipasang untuk Matcha Cocoa Brown, Lemon Tea, dan Lychee Tea, jadi semua menu 3D sekarang memakai foto asli. Deskripsi, bahan, dan tingkat rasa semua menu juga masih contoh.
 
 ## Cara mengubah isi
 
@@ -106,3 +106,9 @@ git push
 
 - Font (Google Fonts) butuh internet; kalau gagal, tampilan memakai font cadangan.
 - Animasi berkurang otomatis bila perangkat memakai pengaturan *reduce motion*.
+
+**Perubahan v3.7**
+- Es batu 3D dihapus dari semua menu.
+- "Es Teh" diganti nama menjadi **Iced Tea** (harga tetap 5K). File fotonya sekarang `cup-iced-tea.webp` dan `th-iced-tea.webp`. File lama `cup-es-teh.webp` dan `th-es-teh.webp` boleh dihapus di GitHub.
+- Le Minerale tidak lagi memakai irisan lemon. Bahan di sekitarnya hanya daun mint dan daun berembun.
+- Transisi saat ganti menu diperlambat dan dibuat sangat halus. Kalau terasa terlalu lambat atau terlalu cepat, atur `T_OUT` (waktu keluar) dan `T_IN` (waktu masuk) di bagian skrip pada `index.html`, satuannya milidetik.

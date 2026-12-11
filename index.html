@@ -66,13 +66,13 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- stage 3D ---------- */
 .stage{position:relative;z-index:1;min-height:max(100svh,700px);overflow:hidden;color:var(--txt);border-radius:0 0 48px 48px;isolation:isolate;background:#6f8a3d;touch-action:pan-y}
-.bg{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity .9s ease;
+.bg{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity 1.3s cubic-bezier(.4,0,.2,1);
   background:radial-gradient(125% 105% at 50% 52%,transparent 52%,rgba(0,0,0,.42) 100%),radial-gradient(46% 58% at 50% 54%,var(--g) 0%,transparent 74%),linear-gradient(100deg,var(--d) 0%,var(--m) 58%,var(--m) 100%)}
 .bg.on{opacity:1}
 .grain{position:absolute;inset:0;z-index:-2;opacity:.5;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%20%200%200%200%200%20.2%20%200%200%200%200%20.1%20%200%200%200%20.5%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E")}
 .stage::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:-1;background:linear-gradient(to top,rgba(36,24,16,.38),transparent);pointer-events:none}
 .word{position:absolute;left:50%;top:44%;z-index:-1;translate:calc(-50% + var(--mx,0)*-26px) -50%;white-space:nowrap;font-weight:800;letter-spacing:-.025em;line-height:.9;
-  font-size:min(23vw,calc(155vw / var(--wl,6)),340px);color:rgba(255,248,230,.06);-webkit-text-stroke:2px rgba(255,248,230,.3);user-select:none;pointer-events:none;transition:opacity .4s}
+  font-size:min(23vw,calc(155vw / var(--wl,6)),340px);color:rgba(255,248,230,.06);-webkit-text-stroke:2px rgba(255,248,230,.3);user-select:none;pointer-events:none;transition:opacity .7s ease}
 .word.out{opacity:0}
 .center{position:absolute;inset:0;display:grid;place-items:center;perspective:1100px;pointer-events:none;padding:76px 0 196px}
 .rig{position:relative;height:100%;max-height:580px;aspect-ratio:.82;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));touch-action:pan-y}
@@ -82,7 +82,7 @@ a{color:inherit;text-decoration:none}
 .ripple i:nth-child(2){animation-delay:1.2s}.ripple i:nth-child(3){animation-delay:2.4s}
 @keyframes ripple{from{transform:scale(.55);opacity:.7}to{transform:scale(1.35);opacity:0}}
 /* latar kreatif */
-.pat{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity 1s ease;pointer-events:none;overflow:hidden;
+.pat{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity 1.4s cubic-bezier(.4,0,.2,1);pointer-events:none;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.85) 42%,#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.85) 42%,#000 70%)}
 .pat.on{opacity:1}
 .pat svg{position:absolute;inset:-3% -3%;width:106%;height:106%}
@@ -95,18 +95,12 @@ a{color:inherit;text-decoration:none}
 @keyframes sway{from{transform:translateY(0) rotateY(-5deg)}to{transform:translateY(-14px) rotateY(5deg)}}
 #fls{position:absolute;inset:0;transform-style:preserve-3d}
 .fl{position:absolute;left:calc(50% + var(--x)*1%);top:calc(50% + var(--y)*1%);width:var(--s);aspect-ratio:1;transform:translate3d(-50%,-50%,var(--z));transform-style:preserve-3d;
-  animation:fin .8s var(--ease) both;animation-delay:calc(var(--i)*80ms + 180ms)}
-@keyframes fin{from{scale:.15;opacity:0}to{scale:1;opacity:1}}
+  animation:fin 1.4s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*90ms + 330ms)}
+@keyframes fin{from{scale:.45;rotate:calc(var(--dir,1)*16deg);translate:calc(var(--dir,1)*90px) 26px;opacity:0}to{scale:1;rotate:0deg;translate:0 0;opacity:1}}
 .fl .in{position:absolute;inset:0;transform-style:preserve-3d;animation:flt var(--d) ease-in-out infinite alternate;animation-delay:var(--dl);filter:drop-shadow(0 14px 12px rgba(30,18,10,.32)) blur(var(--b,0px));opacity:var(--o,1)}
 @keyframes flt{from{transform:translateY(-12px) rotate3d(1,1,0,-16deg) rotateZ(var(--r0))}to{transform:translateY(14px) rotate3d(1,.4,0,20deg) rotateZ(var(--r1))}}
 .fl img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
 .fl img.fx{transform:scaleX(-1)}
-.cube{position:absolute;inset:14%;transform-style:preserve-3d;animation:cube 16s linear infinite;--h:calc(var(--s)*.36)}
-.cube i{position:absolute;inset:0;border-radius:12%;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(214,236,244,.16) 60%,rgba(255,255,255,.3))}
-.cube i:nth-child(1){transform:translateZ(var(--h))}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(var(--h))}
-.cube i:nth-child(3){transform:rotateY(90deg) translateZ(var(--h))}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(var(--h))}
-.cube i:nth-child(5){transform:rotateX(90deg) translateZ(var(--h))}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(var(--h))}
-@keyframes cube{to{transform:rotateX(360deg) rotateY(360deg)}}
 
 /* info kiri */
 .info{position:absolute;left:max(20px,calc((100% - 1180px)/2));top:50%;translate:0 -46%;width:min(36vw,440px);z-index:3}
@@ -123,9 +117,9 @@ a{color:inherit;text-decoration:none}
 .cta{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;background:var(--txt);color:var(--ink);font-weight:700;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s}
 .cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,18,10,.28)}
 .cta svg,.arrow{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.info.swap>*{animation:rise .6s var(--ease) both}
-.info.swap>*:nth-child(2){animation-delay:.05s}.info.swap>*:nth-child(3){animation-delay:.1s}.info.swap>*:nth-child(4){animation-delay:.15s}.info.swap>*:nth-child(5){animation-delay:.2s}
-@keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.info.swap>*{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:.28s}
+.info.swap>*:nth-child(2){animation-delay:.36s}.info.swap>*:nth-child(3){animation-delay:.44s}.info.swap>*:nth-child(4){animation-delay:.52s}.info.swap>*:nth-child(5){animation-delay:.6s}
+@keyframes rise{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
 
 /* panel kanan */
 .spec{position:absolute;right:max(20px,calc((100% - 1180px)/2));top:50%;translate:0 -46%;width:250px;z-index:3;padding:20px;border-radius:24px;background:rgba(255,248,230,.13);border:1px solid rgba(255,248,230,.28);backdrop-filter:blur(12px)}
@@ -135,7 +129,7 @@ a{color:inherit;text-decoration:none}
 .meter{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:600;margin-top:9px}
 .dots5{display:flex;gap:5px}.dots5 i{width:11px;height:11px;border-radius:50%;background:rgba(255,248,230,.25);transition:background .4s}
 .dots5 i.on{background:var(--txt)}
-.spec.swap{animation:rise .6s var(--ease) both}
+.spec.swap{animation:rise 1s cubic-bezier(.16,1,.3,1) .45s both}
 
 /* dock */
 .dock{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:4;padding:0 20px}
@@ -545,7 +539,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 </dialog>
 <script>
 /* Visual cup 3D per menu (warna latar, kata, bahan melayang). Foto asli menyusul. */
-const SCENE = {"Ice Matcha Latte": {"word": "MATCHA", "scene": ["#C3D27E", "#8DA24A", "#5E7634"], "fl": ["matchasprig", "matchaleaf", "matchapowder", "dewleaf", "matchaleaf2", "tealeaf", "matchaleaf2", "matchaleaf"], "drop": "#9DB84E", "pat": "zen"}, "Matcha Caramel Milk": {"word": "CARAMEL", "scene": ["#CDBF78", "#9C9248", "#6A5A33"], "fl": ["matchasprig", "caramelswirl", "matchapowder", "matchaleaf", "caramelsalt", "matchaleaf2", "honeydrop3", "matchaleaf2"], "drop": "#C98A3C", "pat": "strata"}, "Coconut Matcha Latte": {"word": "COCONUT", "scene": ["#CFD8A2", "#9FB06A", "#6A8044"], "fl": ["coconut", "matchaleaf", "matchapowder", "matchasprig", "matchaleaf2", "dewleaf", "matchaleaf2", "matchaleaf"], "drop": "#F6F4EA", "pat": "palm"}, "Matcha Honey Latte": {"word": "HONEY", "scene": ["#D2CC7A", "#A3A548", "#6F7A38"], "fl": ["honeycomb", "matchaleaf", "matchasprig", "dipper", "matchaleaf2", "dewleaf", "honeydrop", "honeydrop2"], "drop": "#E4B655", "pat": "hex"}, "Matcha Cocoa Brown": {"word": "COCOA", "scene": ["#B7B26A", "#8A8446", "#5C4A2E"], "fl": ["cocoa", "matchaleaf", "matchasprig", "choco", "matchaleaf2", "chocopiece", "chocopiece", "dewleaf"], "drop": "#6B4A33", "pat": "dots"}, "Coffee Latte": {"word": "LATTE", "scene": ["#D9B48C", "#A87A52", "#6E4A33"], "fl": ["beans", "bean1", "bean3", "cream", "bean4", "bean2", "bean1", "bean2"], "drop": "#B07A4A", "pat": "rings"}, "Brown Sugar": {"word": "BROWN", "scene": ["#CFA36F", "#9A6A3F", "#5F3C25"], "fl": ["browncubes", "bean2", "bean1", "aren", "bean4", "bean3", "bean1", "bean3"], "drop": "#8A5A38", "pat": "dots"}, "Butterscotch": {"word": "BUTTER", "scene": ["#DDB36F", "#B58446", "#7A5530"], "fl": ["caramelswirl", "bean1", "butterscotch", "bean3", "bean4", "caramelsalt", "bean2", "bean1"], "drop": "#C98A3C", "pat": "rays"}, "Americano": {"word": "AMERICANO", "scene": ["#B58F6E", "#7E5A41", "#4A3224"], "fl": ["beans", "bean3", "bean1", "bean2", "bean4", "bean1", "bean2", "bean3"], "drop": "#3B2416", "pat": "beans"}, "Coconut Latte": {"word": "COCONUT", "scene": ["#DCC3A0", "#B0916C", "#7B5F46"], "fl": ["coconut", "bean1", "beans", "cream", "bean3", "bean4", "bean2", "bean1"], "drop": "#C9A27A", "pat": "palm"}, "Pandan Latte": {"word": "PANDAN", "scene": ["#BDB67A", "#8C8A4E", "#5F5233"], "fl": ["pandan", "bean2", "pandan2", "bean1", "pandan", "bean3", "bean4", "bean1"], "drop": "#8DBA5E", "pat": "blades"}, "Sea Salt Caramel": {"word": "SALT", "scene": ["#E0BE86", "#BC8D52", "#80603A"], "fl": ["caramelsalt", "bean1", "caramelswirl", "bean3", "bean2", "honeydrop3", "bean4", "bean1"], "drop": "#C9894A", "pat": "waves"}, "Vanilla Cloud": {"word": "CLOUD", "scene": ["#E6D3B5", "#B99C78", "#7E6448"], "fl": ["cream", "vanilla", "vanillaflower", "bean1", "vanillapod", "bean3", "bean2", "bean4"], "drop": "#F6EEDC", "pat": "clouds"}, "Creamy Aren": {"word": "AREN", "scene": ["#C99B6B", "#92623A", "#593A24"], "fl": ["aren", "bean1", "arenfruit", "cream", "honeydrop", "bean3", "bean2", "bean4"], "drop": "#6D4426", "pat": "palm"}, "Lemon Tea": {"word": "LEMON", "scene": ["#E3D285", "#B2A24A", "#76692F"], "fl": ["lemonslice", "lemon", "mint", "tealeaf", "lemonslice", "blacktea", "mint", "tealeaf"], "drop": "#F2B536", "pat": "rays"}, "Lychee Tea": {"word": "LYCHEE", "scene": ["#E2BBB0", "#B58478", "#7C5148"], "fl": ["lychee", "lycheepeeled", "mint", "lycheehalf", "lychee", "tealeaf", "lycheehalf2", "mint"], "drop": "#F2A9B6", "pat": "petals"}, "Ice Chocolate": {"word": "CHOCO", "scene": ["#B58B6C", "#7D5640", "#4A3024"], "fl": ["choco", "cocoa", "chocswirl", "chocopiece", "cream", "chocopiece", "chocopiece", "cocoa"], "drop": "#4A2C1C", "pat": "dots"}, "Es Teh": {"word": "ES TEH", "scene": ["#D9A35F", "#A8692F", "#6B3F1D"], "fl": ["tealeaf", "blacktea", "lemonslice", "mint", "tealeaf", "lemon", "mint", "blacktea"], "drop": "#D9772B", "pat": "blades"}, "Le Minerale": {"word": "MINERALE", "scene": ["#A9D4E6", "#5E9BB8", "#2F5F7A"], "fl": ["mint", "lemonslice", "dewleaf", "mint", "dewleaf", "lemonslice", "mint", "dewleaf"], "drop": "#8CC8E6", "pat": "frost"}, "Ice Thai Tea": {"word": "THAI TEA", "scene": ["#E0A06A", "#B8703F", "#7A4527"], "fl": ["star", "orange", "cinnamon", "blacktea", "star", "orange", "cinnamon", "tealeaf"], "drop": "#D9662C", "pat": "sunset"}, "Vanilla Latte": {"word": "VANILLA", "scene": ["#E2C9A4", "#B48F66", "#765639"], "fl": ["vanilla", "cream", "vanillaflower", "bean1", "vanillapod", "bean2", "bean3", "bean4"], "drop": "#E9D3B0", "pat": "petals"}};
+const SCENE = {"Ice Matcha Latte": {"word": "MATCHA", "scene": ["#C3D27E", "#8DA24A", "#5E7634"], "fl": ["matchasprig", "matchaleaf", "matchapowder", "dewleaf", "matchaleaf2", "tealeaf", "matchaleaf2", "matchaleaf"], "drop": "#9DB84E", "pat": "zen"}, "Matcha Caramel Milk": {"word": "CARAMEL", "scene": ["#CDBF78", "#9C9248", "#6A5A33"], "fl": ["matchasprig", "caramelswirl", "matchapowder", "matchaleaf", "caramelsalt", "matchaleaf2", "honeydrop3", "matchaleaf2"], "drop": "#C98A3C", "pat": "strata"}, "Coconut Matcha Latte": {"word": "COCONUT", "scene": ["#CFD8A2", "#9FB06A", "#6A8044"], "fl": ["coconut", "matchaleaf", "matchapowder", "matchasprig", "matchaleaf2", "dewleaf", "matchaleaf2", "matchaleaf"], "drop": "#F6F4EA", "pat": "palm"}, "Matcha Honey Latte": {"word": "HONEY", "scene": ["#D2CC7A", "#A3A548", "#6F7A38"], "fl": ["honeycomb", "matchaleaf", "matchasprig", "dipper", "matchaleaf2", "dewleaf", "honeydrop", "honeydrop2"], "drop": "#E4B655", "pat": "hex"}, "Matcha Cocoa Brown": {"word": "COCOA", "scene": ["#B7B26A", "#8A8446", "#5C4A2E"], "fl": ["cocoa", "matchaleaf", "matchasprig", "choco", "matchaleaf2", "chocopiece", "chocopiece", "dewleaf"], "drop": "#6B4A33", "pat": "dots"}, "Coffee Latte": {"word": "LATTE", "scene": ["#D9B48C", "#A87A52", "#6E4A33"], "fl": ["beans", "bean1", "bean3", "cream", "bean4", "bean2", "bean1", "bean2"], "drop": "#B07A4A", "pat": "rings"}, "Brown Sugar": {"word": "BROWN", "scene": ["#CFA36F", "#9A6A3F", "#5F3C25"], "fl": ["browncubes", "bean2", "bean1", "aren", "bean4", "bean3", "bean1", "bean3"], "drop": "#8A5A38", "pat": "dots"}, "Butterscotch": {"word": "BUTTER", "scene": ["#DDB36F", "#B58446", "#7A5530"], "fl": ["caramelswirl", "bean1", "butterscotch", "bean3", "bean4", "caramelsalt", "bean2", "bean1"], "drop": "#C98A3C", "pat": "rays"}, "Americano": {"word": "AMERICANO", "scene": ["#B58F6E", "#7E5A41", "#4A3224"], "fl": ["beans", "bean3", "bean1", "bean2", "bean4", "bean1", "bean2", "bean3"], "drop": "#3B2416", "pat": "beans"}, "Coconut Latte": {"word": "COCONUT", "scene": ["#DCC3A0", "#B0916C", "#7B5F46"], "fl": ["coconut", "bean1", "beans", "cream", "bean3", "bean4", "bean2", "bean1"], "drop": "#C9A27A", "pat": "palm"}, "Pandan Latte": {"word": "PANDAN", "scene": ["#BDB67A", "#8C8A4E", "#5F5233"], "fl": ["pandan", "bean2", "pandan2", "bean1", "pandan", "bean3", "bean4", "bean1"], "drop": "#8DBA5E", "pat": "blades"}, "Sea Salt Caramel": {"word": "SALT", "scene": ["#E0BE86", "#BC8D52", "#80603A"], "fl": ["caramelsalt", "bean1", "caramelswirl", "bean3", "bean2", "honeydrop3", "bean4", "bean1"], "drop": "#C9894A", "pat": "waves"}, "Vanilla Cloud": {"word": "CLOUD", "scene": ["#E6D3B5", "#B99C78", "#7E6448"], "fl": ["cream", "vanilla", "vanillaflower", "bean1", "vanillapod", "bean3", "bean2", "bean4"], "drop": "#F6EEDC", "pat": "clouds"}, "Creamy Aren": {"word": "AREN", "scene": ["#C99B6B", "#92623A", "#593A24"], "fl": ["aren", "bean1", "arenfruit", "cream", "honeydrop", "bean3", "bean2", "bean4"], "drop": "#6D4426", "pat": "palm"}, "Lemon Tea": {"word": "LEMON", "scene": ["#E3D285", "#B2A24A", "#76692F"], "fl": ["lemonslice", "lemon", "mint", "tealeaf", "lemonslice", "blacktea", "mint", "tealeaf"], "drop": "#F2B536", "pat": "rays"}, "Lychee Tea": {"word": "LYCHEE", "scene": ["#E2BBB0", "#B58478", "#7C5148"], "fl": ["lychee", "lycheepeeled", "mint", "lycheehalf", "lychee", "tealeaf", "lycheehalf2", "mint"], "drop": "#F2A9B6", "pat": "petals"}, "Ice Chocolate": {"word": "CHOCO", "scene": ["#B58B6C", "#7D5640", "#4A3024"], "fl": ["choco", "cocoa", "chocswirl", "chocopiece", "cream", "chocopiece", "chocopiece", "cocoa"], "drop": "#4A2C1C", "pat": "dots"}, "Iced Tea": {"word": "ICED TEA", "scene": ["#D9A35F", "#A8692F", "#6B3F1D"], "fl": ["tealeaf", "blacktea", "lemonslice", "mint", "tealeaf", "lemon", "mint", "blacktea"], "drop": "#D9772B", "pat": "blades"}, "Le Minerale": {"word": "MINERALE", "scene": ["#A9D4E6", "#5E9BB8", "#2F5F7A"], "fl": ["mint", "dewleaf", "matchaleaf", "mint", "dewleaf", "tealeaf", "mint", "dewleaf"], "drop": "#8CC8E6", "pat": "frost"}, "Ice Thai Tea": {"word": "THAI TEA", "scene": ["#E0A06A", "#B8703F", "#7A4527"], "fl": ["star", "orange", "cinnamon", "blacktea", "star", "orange", "cinnamon", "tealeaf"], "drop": "#D9662C", "pat": "sunset"}, "Vanilla Latte": {"word": "VANILLA", "scene": ["#E2C9A4", "#B48F66", "#765639"], "fl": ["vanilla", "cream", "vanillaflower", "bean1", "vanillapod", "bean2", "bean3", "bean4"], "drop": "#E9D3B0", "pat": "petals"}};
 /* ============================================================
    DATA — ubah di sini saja. Harga dalam K (ribuan): 20 = Rp20.000
    Item: ['Nama', harga1, harga2?, 'x'?]   'x' = menu Habis
@@ -565,7 +559,7 @@ const MENU = [
     ['Kopi Tubruk',10],['Kopi Robusta',10],['Hot Americano',12],['Hot Caffe Latte',17],
     ['Hot Butterscotch',17,'x'],['Hot Vanilla Latte',17,'x'],['Hot Cappuccino',17,'x'],['Hot Mocaccino',17,'x'] ]},
   { id:'non', t:'Non Coffee', short:'Non Coffee', grp:'minuman', tone:'matcha', ic:'glass', cols:['Harga'], items:[
-    ['Lemon Tea',12],['Lychee Tea',15],['Ice Chocolate',17],['Ice Thai Tea',15],['Es Teh',5],['Le Minerale',5] ]},
+    ['Lemon Tea',12],['Lychee Tea',15],['Ice Chocolate',17],['Ice Thai Tea',15],['Iced Tea',5],['Le Minerale',5] ]},
   { id:'rempah', t:'Minuman Rempah', short:'Rempah', grp:'minuman', tone:'food', ic:'drop', cols:['Harga'], full:true, items:[
     ['Jahe Madu',15],['Wedang Uwuh',12],['Wedang Serai Lemon',15],['Jahe Susu',12],['Teh Rempah',15],['Kunyit Asam',12,'x'] ]},
   { id:'nasi', t:'Menu Nasi', short:'Nasi', grp:'makanan', tone:'food', ic:'bowl', cols:['Harga'], full:true, items:[
@@ -609,7 +603,7 @@ const DETAIL = {
   'Lemon Tea':['Teh seduh dengan perasan lemon. Segar dengan asam manis yang pas.','Teh|Lemon|Gula|Es batu',[3,1,1]],
   'Lychee Tea':['Teh dingin dengan sirup dan buah leci. Manis segar dan wangi.','Teh|Sirup leci|Buah leci|Es batu',[4,1,1]],
   'Ice Chocolate':['Cokelat pekat dengan susu dingin. Manis dan creamy.','Cokelat|Susu segar|Es batu',[4,2,4]],
-  'Es Teh':['Teh seduh dingin yang segar dengan manis yang pas. Teman paling pas untuk makan.','Teh|Gula|Es batu',[3,2,1]],
+  'Iced Tea':['Teh seduh dingin yang segar dengan manis yang pas. Teman paling pas untuk makan.','Teh|Gula|Es batu',[3,2,1]],
   'Le Minerale':['Air mineral dalam kemasan botol, disajikan dingin dan menyegarkan.','Air mineral',null],
   'Ice Thai Tea':['Teh Thai dengan susu. Manis, wangi rempah, dan dingin.','Teh Thai|Susu|Gula|Es batu',[4,3,4]],
   /* Minuman Rempah */
@@ -819,22 +813,17 @@ const LAYOUT = [
   { k: 4,     x: -32, y: -46, z: 150,  p: 22, b: .6,  d: 6.2, r: [25, -20] },
   { k: 5,     x: 68,  y: 30,  z: -110, p: 24, b: 2.2, o: .85, d: 9,   r: [-30, 12] },
   { k: 6,     x: 30,  y: -54, z: 170,  p: 15, b: 0,   d: 5.5, r: [10, -12] },
-  { k: 7,     x: -16, y: 54,  z: 120,  p: 13, b: 0,   d: 6.8, r: [-14, 10] },
-  { k: 'ice', x: 44,  y: -4,  z: 110,  p: 19, b: 0,   d: 8,   r: [0, 40] },
-  { k: 'ice', x: -24, y: 52,  z: 110,  p: 15, b: 0,   d: 7,   r: [0, -50] }
+  { k: 7,     x: -16, y: 54,  z: 120,  p: 13, b: 0,   d: 6.8, r: [-14, 10] }
 ];
-let cur = -1, busy = false, bgFlip = false, patFlip = false;
+let cur = -1, tgt = 0, busy = false, pending = null, bgFlip = false, patFlip = false;
+const T_OUT = 500, T_IN = 1300;   /* ms: keluar, lalu masuk — total sekitar 1,8 detik */
 
 
 
 function floatsHTML(s) {
-  const cols = mix(s.drop || '#fff', '#ffffff', .3);
   return LAYOUT.map((sl, i) => {
-    const k = sl.k === 'ice' ? 'ice' : (s.fl[sl.k] || s.fl[0]);
-    const inner = k === 'ice'
-      ? `<div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>`
-      : `<img src="img/el/${k}.webp" alt="" decoding="async">`;
-    return `<div class="fl" data-p="${sl.p}" style="--x:${sl.x};--y:${sl.y};--z:${sl.z}px;--i:${i};--d:${sl.d}s;--dl:${-i * 1.3}s;--r0:${sl.r[0]}deg;--r1:${sl.r[1]}deg;--c:${cols};--b:${sl.b}px;--o:${sl.o || 1}"><div class="in">${inner}</div></div>`;
+    const k = s.fl[sl.k] || s.fl[0];
+    return `<div class="fl" data-p="${sl.p}" style="--x:${sl.x};--y:${sl.y};--z:${sl.z}px;--i:${i};--d:${sl.d}s;--dl:${-i * 1.3}s;--r0:${sl.r[0]}deg;--r1:${sl.r[1]}deg;--b:${sl.b}px;--o:${sl.o || 1}"><div class="in"><img src="img/el/${k}.webp" alt="" decoding="async"></div></div>`;
   }).join('');
 }
 function sizeFloats() {
@@ -851,7 +840,9 @@ function pekat(sc) {
 function setBg(sc) {
   const el = $(bgFlip ? '#bg1' : '#bg2'), old = $(bgFlip ? '#bg2' : '#bg1');
   el.style.setProperty('--g', sc[0]); el.style.setProperty('--m', sc[1]); el.style.setProperty('--d', sc[2]);
-  el.classList.add('on'); old.classList.remove('on'); bgFlip = !bgFlip;
+  clearTimeout(el._t); el.style.zIndex = -3; old.style.zIndex = -4;
+  el.classList.add('on'); bgFlip = !bgFlip;
+  clearTimeout(old._t); old._t = setTimeout(() => old.classList.remove('on'), REDUCED ? 60 : 1500);
 }
 function setPat(s, name) {
   const el = $(patFlip ? '#pa' : '#pb'), old = $(patFlip ? '#pb' : '#pa');
@@ -884,23 +875,48 @@ function paintScene(i) {
   }
   $$('#thumbs .tb').forEach(b => { const on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on) th.scrollTo({ left: b.offsetLeft - th.clientWidth / 2 + b.clientWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' }); });
 }
+/* ganti rasa: keluar (cup, bahan, teks) -> tukar isi -> masuk dengan lambat dan mengalir.
+   Permintaan yang datang saat transisi berjalan diantre (hanya yang terakhir dipakai), jadi tidak pernah patah. */
 function show(i, dir = 1) {
   i = (i + N) % N;
-  if (i === cur || busy) return;
+  if (busy) { pending = { i, dir }; tgt = i; return; }
+  if (i === cur) { tgt = cur; return; }
+  tgt = i;
   if (cur < 0 || REDUCED) { cur = i; paintScene(i); return; }
-  busy = true; $('#word').classList.add('out');
-  const out = cup.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 90}px) rotateY(${dir * 40}deg) scale(.92)` }], { duration: 220, easing: 'ease-in' });
-  out.onfinish = () => {
-    cur = i; paintScene(i);
-    cup.animate([{ opacity: 0, transform: `translateX(${dir * 120}px) rotateY(${-dir * 55}deg) scale(.88)` }, { opacity: 1, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    busy = false;
-  };
+  busy = true; pending = null;
+  const sc = SCENES[i];
+  /* siapkan gambar tujuan lebih dulu supaya tidak ada kedipan saat ditukar */
+  const pre = new Image(); pre.src = cupSrc(sc.name);
+  const ready = pre.decode ? pre.decode().catch(() => {}) : Promise.resolve();
+  sc.s.fl.forEach(k => { new Image().src = `img/el/${k}.webp`; });
+  const ease = 'cubic-bezier(.45,0,.2,1)';
+  $('#word').classList.add('out');
+  const outs = [];
+  outs.push(cup.animate([{ transform: 'none' }, { transform: `translateX(${-dir * 150}px) rotateY(${dir * 38}deg) scale(.9)` }], { duration: T_OUT, easing: ease, fill: 'forwards' }));
+  outs.push(cup.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T_OUT, easing: 'cubic-bezier(.4,0,.7,.7)', fill: 'forwards' }));
+  $$('.fl', fls).forEach((f, n) => outs.push(f.animate(
+    [{ opacity: 1, scale: 1, translate: '0 0' }, { opacity: 0, scale: .6, translate: `${-dir * 60}px 18px` }],
+    { duration: 480, delay: n * 30, easing: ease, fill: 'forwards' })));
+  [...$('#info').children].forEach((c, n) => outs.push(c.animate(
+    [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -12px' }], { duration: 380, delay: n * 35, easing: 'ease-in', fill: 'forwards' })));
+  outs.push($('#spec').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease-in', fill: 'forwards' }));
+  const wait = new Promise(r => setTimeout(r, T_OUT));
+  Promise.all([wait, ready]).then(() => {
+    outs.forEach(a => a.cancel());
+    cur = i; fls.style.setProperty('--dir', dir); paintScene(i);
+    cup.animate([{ transform: `translateX(${dir * 170}px) rotateY(${-dir * 48}deg) scale(.9)` }, { transform: 'none' }], { duration: T_IN, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    cup.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-out', fill: 'backwards' });
+    setTimeout(() => {
+      busy = false;
+      if (pending) { const p = pending; pending = null; show(p.i, p.dir); }
+    }, T_IN - 200);
+  });
 }
 TABS.forEach(tb => $('#tabs').insertAdjacentHTML('beforeend', `<button class="tab" role="tab" data-tab="${tb.id}">${tb.t}</button>`));
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; const j = SCENES.findIndex(x => x.tab === b.dataset.tab); show(j, j > cur ? 1 : -1); });
-$('#thumbs').addEventListener('click', e => { const b = e.target.closest('.tb'); if (!b) return; const j = +b.dataset.i; show(j, j > cur ? 1 : -1); });
-$('#prev').addEventListener('click', () => show(cur - 1, -1));
-$('#next').addEventListener('click', () => show(cur + 1, 1));
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; const j = SCENES.findIndex(x => x.tab === b.dataset.tab); show(j, j > tgt ? 1 : -1); });
+$('#thumbs').addEventListener('click', e => { const b = e.target.closest('.tb'); if (!b) return; const j = +b.dataset.i; show(j, j > tgt ? 1 : -1); });
+$('#prev').addEventListener('click', () => show(tgt - 1, -1));
+$('#next').addEventListener('click', () => show(tgt + 1, 1));
 addEventListener('resize', sizeFloats);
 show(0);
 
@@ -923,12 +939,12 @@ if (!REDUCED) {
 stage.addEventListener('pointerdown', e => { if (e.target.closest('button,a,.spec,.thumbs')) return; down = { x: e.clientX }; });
 const endDrag = e => {
   if (!down) return; const dx = e.clientX - down.x; down = null; tx = ty = 0;
-  if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  if (Math.abs(dx) > 60) show(tgt + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
 };
 stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', () => { down = null; tx = ty = 0; });
 addEventListener('keydown', e => {
   if (!vis || /INPUT|TEXTAREA/.test(document.activeElement.tagName) || $('#detail').open) return;
-  if (e.key === 'ArrowRight') show(cur + 1, 1); else if (e.key === 'ArrowLeft') show(cur - 1, -1);
+  if (e.key === 'ArrowRight') show(tgt + 1, 1); else if (e.key === 'ArrowLeft') show(tgt - 1, -1);
 });
 
 /* ---------- daftar menu ---------- */
@@ -1025,7 +1041,7 @@ document.addEventListener('click', e => { const r = e.target.closest('.row'); if
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('row')) { e.preventDefault(); openDetail(e.target.dataset.name); } });
 $('#d3d').addEventListener('click', e => {
   e.preventDefault(); const j = +e.currentTarget.dataset.scene; dl.close();
-  $('#beranda').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); show(j, j > cur ? 1 : -1);
+  $('#beranda').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); show(j, j > tgt ? 1 : -1);
 });
 $('#dx').addEventListener('click', () => dl.close());
 dl.addEventListener('click', e => { if (e.target === dl) dl.close(); });
