@@ -110,5 +110,5 @@ git push
 **Perubahan v3.7**
 - Es batu 3D dihapus dari semua menu.
 - "Es Teh" diganti nama menjadi **Iced Tea** (harga tetap 5K). File fotonya sekarang `cup-iced-tea.webp` dan `th-iced-tea.webp`. File lama `cup-es-teh.webp` dan `th-es-teh.webp` boleh dihapus di GitHub.
-- Le Minerale tidak lagi memakai irisan lemon. Bahan di sekitarnya hanya daun mint dan daun berembun.
+- Le Minerale dan Iced Tea tidak lagi memakai lemon. Di sekitar Le Minerale hanya ada daun mint dan daun berembun. Di sekitar Iced Tea ada daun teh, mint, dan gula batu cokelat. Lemon tetap dipakai di menu Lemon Tea.
 - Transisi saat ganti menu diperlambat dan dibuat sangat halus. Kalau terasa terlalu lambat atau terlalu cepat, atur `T_OUT` (waktu keluar) dan `T_IN` (waktu masuk) di bagian skrip pada `index.html`, satuannya milidetik.
