@@ -1,4 +1,4 @@
-# PW Coffee — Website Menu (v3.8, tampilan 3D)
+# PW Coffee — Website Menu (v3.9, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
 
@@ -119,3 +119,9 @@ git push
 - **Bahan** semua menu Matcha Series dan Ice Coffee (termasuk Lemon Tea, Lychee Tea, Thai Tea, Ice Chocolate, Jahe Susu, Jahe Madu, Wedang Uwuh) diganti sesuai daftar dari pemilik kafe. Deskripsi singkat yang bertentangan dengan bahan ikut disesuaikan. Menu yang belum ada di daftar (Matcha Cocoa Brown, Coconut Latte, Pandan Latte, Iced Tea, Le Minerale) masih memakai data contoh. Tingkat rasa (manis, kuat, creamy) semua menu juga masih contoh.
 - Potongan gambar bahan di tampilan 3D dirapikan ulang: sisa bayangan putih/abu di tepi gula batu, butterscotch, caramel, cokelat, kakao, tongkat madu, teh hitam, dan vanila dibuang. Bayangan di bawah lemon, irisan lemon, dan krim dibuang. Polong vanila sekarang utuh bersama bunganya. Hasilnya diperiksa di latar gelap, hijau, dan terang.
 - Teks di footer disederhanakan: di pojok kanan bawah sekarang tertulis "Harga dalam ribuan (K)".
+
+**Perubahan v3.9**
+- Urutan halaman: Menu 3D → Minuman (daftar + harga) → **PW Chicken** → Makanan & Cemilan → Cara Pesan → Kunjungi Kami. Menu navigasi dan footer ikut diperbarui.
+- Bagian baru **PW Chicken**: foto Paket Jumbo (piring tetap ada, tanpa latar), 4 paket (Original 20, Promo 20, Special 27, Jumbo 34), pilihan saus (Blackpaper, Keju, Hot Lava, Sambal Matah, Mentai; tambah saus +3), dan ala carte. Isinya ada di `body.html` (cari `id="pwchicken"`).
+- Foto: `img/pwc-jumbo.webp`. Paket lain belum punya foto.
+- Daftar Minuman dan Makanan sekarang terpisah, masing-masing dengan pencarian dan filter kategori sendiri.
