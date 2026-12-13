@@ -264,7 +264,6 @@ html.introing{overflow:hidden}
 .in-name .sp{width:.36em}
 @keyframes inup{to{opacity:1;transform:none}}
 .in-tag{font-size:12.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--avo-d);margin-top:14px;opacity:0;animation:infade .7s 1.5s forwards}
-.in-hi{max-width:31ch;margin-top:20px;font-size:15px;color:var(--ink2);opacity:0;animation:infade .7s 1.8s forwards}
 .in-go{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:15px 30px;border:0;border-radius:99px;background:var(--ink);color:var(--paper);font:700 16px var(--sans);cursor:pointer;opacity:0;box-shadow:0 10px 26px -8px rgba(51,36,26,.55);animation:infade .5s 2.2s forwards,ingo 2.2s 2.9s ease-in-out infinite}
 .in-go:hover{background:#4a3524}.in-go:focus-visible{outline:3px solid var(--avo);outline-offset:3px}
 .in-go svg{animation:inarrow 1.4s 2.9s ease-in-out infinite}
@@ -413,7 +412,6 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
     </div>
     <h2 class="in-name" aria-label="PW Coffee"><span style="--n:0">P</span><span style="--n:1">W</span><span class="sp" style="--n:2"></span><span style="--n:3">C</span><span style="--n:4">O</span><span style="--n:5">F</span><span style="--n:6">F</span><span style="--n:7">E</span><span style="--n:8">E</span></h2>
     <p class="in-tag">Coffee • Food &amp; Chill</p>
-    <p class="in-hi">Selamat datang! Lihat menu kami dulu, lalu pesan lewat QR di mejamu.</p>
     <button class="in-go" id="introGo" type="button" autofocus>Lihat Menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
 </div>
@@ -469,7 +467,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
   <div class="wrap">
     <div class="mh rv"><span class="eyebrow">Daftar Menu</span><h2>Semua menu PW Coffee</h2>
       <p>Pilih kategori, cari nama menu, atau ketuk sebuah menu untuk melihat bahan dan rasanya.</p>
-      <a class="onote" href="#cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v6h-6"/></svg><span>Mau pesan? Scan <b>QR di meja</b> kamu, lalu bayar pakai QRIS.</span></a></div>
+      <a class="onote" href="#cara"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M10.5 18h3"/></svg><span>Mau pesan? Sebutkan pilihanmu langsung ke <b>kasir</b>.</span></a></div>
     <div class="legend rv" aria-label="Cara membaca menu">
       <div><b class="sm">R · L</b><p><strong>Reg dan Large</strong>Dua ukuran gelas. Harganya berjajar dalam satu baris.</p></div>
       <div><b class="sm">LRG</b><p><strong>Large only</strong>Matcha Series hanya tersedia ukuran Large.</p></div>
@@ -487,14 +485,14 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 
 <section id="cara" class="cara">
   <div class="wrap">
-    <div class="mh rv"><span class="eyebrow">Cara Pesan</span><h2>Pesan dari meja, tanpa antre</h2>
-      <p>Menu di website ini untuk dilihat-lihat. Pemesanan dilakukan langsung di kafe lewat QR di setiap meja.</p></div>
+    <div class="mh rv"><span class="eyebrow">Cara Pesan</span><h2>Pilih di tablet, pesan ke kasir</h2>
+      <p>Tablet di depan kasir menampilkan website ini. Lihat dan pilih menu favoritmu, lalu sebutkan pesananmu langsung ke kasir.</p></div>
     <ol class="steps rv">
-      <li><span class="sn">1</span><div class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v6h-6"/></svg></div><b>Scan QR di meja</b><p>Cari kartu QR di mejamu, lalu scan pakai kamera HP. Nomor meja terisi otomatis.</p></li>
-      <li><span class="sn">2</span><div class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l-1 16H8z"/><path d="M6 8h12"/></svg></div><b>Pilih menu</b><p>Pilih minuman dan makanan yang kamu mau, atur jumlahnya, lalu kirim pesanan.</p></li>
-      <li><span class="sn">3</span><div class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><b>Bayar pakai QRIS</b><p>Bayar lewat e-wallet atau m-banking. Pesananmu langsung masuk ke kasir dan dapur.</p></li>
+      <li><span class="sn">1</span><div class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M10.5 18h3"/></svg></div><b>Lihat menu di tablet</b><p>Geser dan ketuk menu di tablet depan kasir. Ada foto, bahan, rasa, dan harganya.</p></li>
+      <li><span class="sn">2</span><div class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l-1 16H8z"/><path d="M6 8h12"/></svg></div><b>Pilih menu favoritmu</b><p>Tentukan minuman dan makanan yang kamu mau, termasuk ukuran dan jumlahnya.</p></li>
+      <li><span class="sn">3</span><div class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div><b>Pesan ke kasir</b><p>Sebutkan pesananmu langsung ke kasir, lalu kasir yang memprosesnya.</p></li>
     </ol>
-    <p class="cnote rv">Belum sempat ke kafe? Lihat dulu menunya di sini, lalu pesan saat sudah duduk di meja.</p>
+    <p class="cnote rv">Membuka web ini dari HP? Lihat dulu menunya di sini, lalu pesan langsung ke kasir saat sudah sampai di kafe.</p>
   </div>
 </section>
 
@@ -533,7 +531,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
   <div class="dgrid">
     <div class="dimg" id="dimg"></div>
     <div class="dtx"><span class="catpill" id="dcat"></span><h3 id="dname"></h3><div class="dpr" id="dpr"></div>
-      <p id="ddesc"></p><h4>Bahan</h4><ul id="dings"></ul><div id="dmeters"></div><p class="dnote">Pesan lewat QR di mejamu, ya.</p>
+      <p id="ddesc"></p><h4>Bahan</h4><ul id="dings"></ul><div id="dmeters"></div><p class="dnote">Pesan langsung ke kasir, ya.</p>
       <a class="cta" id="d3d" href="#beranda" hidden>Lihat di 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></a></div>
   </div>
 </dialog>
@@ -574,22 +572,22 @@ const MENU = [
 
 const DETAIL = {
   /* Matcha Series */
-  'Ice Matcha Latte':['Matcha premium dikocok dingin bersama susu segar. Lembut, sedikit pahit, dan manis secukupnya.','Matcha|Susu segar|Gula cair|Es batu',[3,4,4]],
-  'Matcha Caramel Milk':['Matcha susu dengan lapisan saus karamel di dinding gelas. Manis legit dengan aroma teh hijau.','Matcha|Susu segar|Saus karamel|Es batu',[4,3,4]],
-  'Coconut Matcha Latte':['Matcha dingin dengan susu kelapa dan taburan serutan kelapa. Segar dan wangi tropis.','Matcha|Susu kelapa|Serutan kelapa|Es batu',[3,3,4]],
-  'Matcha Honey Latte':['Matcha latte dengan madu murni. Manisnya ringan dan terasa natural.','Matcha|Susu segar|Madu|Es batu',[3,3,4]],
+  'Ice Matcha Latte':['Matcha premium dikocok dingin bersama susu. Lembut, sedikit pahit, dan manis secukupnya.','Gula|Es batu|Susu|Matcha',[3,4,4]],
+  'Matcha Caramel Milk':['Matcha susu dengan sirup caramel. Manis legit dengan aroma teh hijau.','Sirup caramel|Es batu|Susu|Matcha',[4,3,4]],
+  'Coconut Matcha Latte':['Matcha dingin dengan sirup dan susu coconut. Segar dan wangi tropis.','Sirup coconut|Es batu|Susu coconut|Matcha',[3,3,4]],
+  'Matcha Honey Latte':['Matcha latte dengan madu murni. Manisnya ringan dan terasa natural.','Madu|Es batu|Susu|Matcha',[3,3,4]],
   'Matcha Cocoa Brown':['Matcha bertemu cokelat pekat, ditutup saus cokelat di atasnya.','Matcha|Susu segar|Saus cokelat|Bubuk kakao',[4,3,4]],
   /* Ice Coffee */
-  'Coffee Latte':['Espresso dengan susu segar. Rasa kopi seimbang, lembut, dan creamy.','Espresso|Susu segar|Gula cair|Es batu',[3,3,4]],
-  'Brown Sugar':['Kopi susu dengan sirup brown sugar yang meleleh di dinding gelas.','Espresso|Susu segar|Sirup brown sugar|Es batu',[4,3,4]],
-  'Butterscotch':['Kopi susu dengan saus butterscotch. Beraroma mentega karamel yang hangat.','Espresso|Susu segar|Saus butterscotch|Es batu',[4,3,4]],
-  'Vanilla Latte':['Kopi susu dengan sirup vanila. Lembut, wangi, dan tidak terlalu manis.','Espresso|Susu segar|Sirup vanila|Es batu',[3,3,4]],
-  'Americano':['Espresso dan air dingin tanpa susu. Pilihan untuk pencinta kopi murni.','Espresso|Air dingin|Es batu',[1,5,1]],
+  'Coffee Latte':['Kopi dengan susu. Rasa kopi seimbang, lembut, dan creamy.','Gula|Es batu|Susu|Kopi',[3,3,4]],
+  'Brown Sugar':['Kopi susu dengan brown sugar yang meleleh di dinding gelas.','Brown sugar|Es batu|Susu|Kopi',[4,3,4]],
+  'Butterscotch':['Kopi susu dengan sirup butterscotch. Beraroma mentega karamel yang hangat.','Sirup butterscotch|Es batu|Susu|Kopi',[4,3,4]],
+  'Vanilla Latte':['Kopi susu dengan sirup vanila. Lembut, wangi, dan tidak terlalu manis.','Sirup vanila|Es batu|Susu|Kopi',[3,3,4]],
+  'Americano':['Kopi dan air dingin tanpa susu. Pilihan untuk pencinta kopi murni.','Kopi|Air|Es batu',[1,5,1]],
   'Coconut Latte':['Kopi susu dengan susu kelapa. Gurih manis dengan wangi tropis.','Espresso|Susu kelapa|Gula cair|Serutan kelapa',[3,3,4]],
   'Pandan Latte':['Kopi susu dengan sirup pandan. Wangi khas jajanan Nusantara.','Espresso|Susu segar|Sirup pandan|Es batu',[3,3,4]],
-  'Sea Salt Caramel':['Kopi karamel dengan krim asin di atasnya. Perpaduan manis dan gurih.','Espresso|Susu segar|Saus karamel|Krim sea salt',[4,3,4]],
-  'Vanilla Cloud':['Kopi susu vanila dengan busa krim tebal selembut awan.','Espresso|Susu segar|Sirup vanila|Cold foam',[3,3,5]],
-  'Creamy Aren':['Kopi susu gula aren. Legit, creamy, dan favorit untuk nongkrong.','Espresso|Susu segar|Gula aren|Es batu',[4,3,5]],
+  'Sea Salt Caramel':['Kopi susu dengan sirup salted dan whipped cream di atasnya. Perpaduan manis dan gurih.','Sirup salted|Es batu|Susu|Kopi|Whipped cream',[4,3,4]],
+  'Vanilla Cloud':['Kopi susu vanila dengan whipped cream tebal selembut awan.','Sirup vanila|Es batu|Susu|Kopi|Whipped cream',[3,3,5]],
+  'Creamy Aren':['Kopi susu gula aren. Legit, creamy, dan favorit untuk nongkrong.','Gula aren|Es batu|Susu|Kopi|Creamy aren',[4,3,5]],
   /* Hot Coffee */
   'Kopi Tubruk':['Kopi hitam seduh tradisional dengan ampas yang mengendap. Pekat dan hangat.','Kopi bubuk|Air panas|Gula (opsional)',[2,5,1]],
   'Kopi Robusta':['Biji robusta diseduh panas. Pahit tegas dengan aroma kuat.','Kopi robusta|Air panas',[1,5,1]],
@@ -600,17 +598,17 @@ const DETAIL = {
   'Hot Cappuccino':['Espresso dengan susu steam dan foam tebal. Kopi lebih terasa.','Espresso|Susu steam|Foam tebal',[2,4,4]],
   'Hot Mocaccino':['Kopi, cokelat, dan susu steam dalam satu cangkir hangat.','Espresso|Cokelat|Susu steam|Foam',[4,3,4]],
   /* Non Coffee */
-  'Lemon Tea':['Teh seduh dengan perasan lemon. Segar dengan asam manis yang pas.','Teh|Lemon|Gula|Es batu',[3,1,1]],
-  'Lychee Tea':['Teh dingin dengan sirup dan buah leci. Manis segar dan wangi.','Teh|Sirup leci|Buah leci|Es batu',[4,1,1]],
-  'Ice Chocolate':['Cokelat pekat dengan susu dingin. Manis dan creamy.','Cokelat|Susu segar|Es batu',[4,2,4]],
+  'Lemon Tea':['Teh dingin dengan sirup lemon dan lemon. Segar dengan asam manis yang pas.','Sirup lemon|Gula|Teh|Es batu|Lemon',[3,1,1]],
+  'Lychee Tea':['Teh dingin dengan sirup lychee dan buah lychee. Manis segar dan wangi.','Sirup lychee|Gula|Teh|Es batu|Lychee',[4,1,1]],
+  'Ice Chocolate':['Cokelat pekat dengan susu dingin. Manis dan creamy.','Gula|Cokelat|Susu|Es batu',[4,2,4]],
   'Iced Tea':['Teh seduh dingin yang segar dengan manis yang pas. Teman paling pas untuk makan.','Teh|Gula|Es batu',[3,2,1]],
   'Le Minerale':['Air mineral dalam kemasan botol, disajikan dingin dan menyegarkan.','Air mineral',null],
-  'Ice Thai Tea':['Teh Thai dengan susu. Manis, wangi rempah, dan dingin.','Teh Thai|Susu|Gula|Es batu',[4,3,4]],
+  'Ice Thai Tea':['Teh Thai dengan susu. Manis, wangi rempah, dan dingin.','Gula|Thai tea|Es batu|Susu',[4,3,4]],
   /* Minuman Rempah */
-  'Jahe Madu':['Wedang jahe dengan madu. Hangat di tenggorokan dan manis alami.','Jahe|Madu|Air panas',[3,4,1]],
-  'Wedang Uwuh':['Minuman tradisional rempah dengan secang dan jahe, disajikan hangat.','Secang|Jahe|Cengkeh|Serai|Gula batu',[3,3,1]],
+  'Jahe Madu':['Wedang jahe dengan madu. Hangat di tenggorokan dan manis alami.','Jahe|Madu|Air',[3,4,1]],
+  'Wedang Uwuh':['Minuman tradisional rempah dengan secang dan jahe, disajikan hangat.','Wedang uwuh',[3,3,1]],
   'Wedang Serai Lemon':['Seduhan serai dan lemon yang segar dan menenangkan.','Serai|Lemon|Jahe|Gula',[3,3,1]],
-  'Jahe Susu':['Jahe hangat dengan susu. Lembut dan menghangatkan badan.','Jahe|Susu|Gula',[3,3,4]],
+  'Jahe Susu':['Jahe hangat dengan susu. Lembut dan menghangatkan badan.','Jahe|Susu|Gula|Air',[3,3,4]],
   'Teh Rempah':['Teh dengan kayu manis, cengkeh, dan jahe. Wangi dan hangat.','Teh|Kayu manis|Cengkeh|Jahe',[2,3,1]],
   'Kunyit Asam':['Jamu kunyit asam yang segar dengan rasa manis asam.','Kunyit|Asam jawa|Gula aren',[3,2,1]],
   /* Menu Nasi */
@@ -1091,7 +1089,7 @@ links.addEventListener('click', e => { if (e.target.closest('a')) { links.classL
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.rv').forEach(el => io.observe(el));
 
-/* ---------- intro logo (muncul saat pertama membuka lewat QR) ---------- */
+/* ---------- intro logo (muncul sekali per sesi) ---------- */
 (function intro() {
   const el = $('#intro'); if (!el) return;
   let seen = false; try { seen = sessionStorage.getItem('pw-intro') === '1'; } catch (e) {}

@@ -1,4 +1,4 @@
-# PW Coffee — Website Menu (v3.7, tampilan 3D)
+# PW Coffee — Website Menu (v3.8, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
 
@@ -6,8 +6,8 @@ Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanp
 
 Website ini adalah **etalase menu dan info kafe**, bukan tempat memesan.
 
-1. **Melihat menu** (3D + daftar lengkap) sebelum datang. Cocok untuk bio Instagram dan Google Maps.
-2. **Cara pesan**: pesanan dilakukan di kafe lewat **QR meja IDEKU**, lalu bayar QRIS. Nomor meja dan pembayaran ditangani IDEKU dan langsung masuk ke kasir.
+1. **Melihat menu** (3D + daftar lengkap), di **tablet depan kasir** maupun dari HP sebelum datang. Cocok untuk bio Instagram dan Google Maps.
+2. **Cara pesan**: tablet di depan kasir menampilkan website ini. Pelanggan melihat dan memilih menu di tablet, lalu menyebutkan pesanannya langsung ke kasir. Tidak ada QR meja.
 3. **Info kafe**: jam buka **10.00–23.00 WIB**, alamat, tombol Google Maps dan Instagram.
 
 Website tidak memproses pesanan atau pembayaran, jadi tidak perlu server atau database.
@@ -26,11 +26,11 @@ pw-coffee-v3/
 ## Fitur
 
 - **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (21 rasa): satu layar penuh per minuman dengan cup asli PW Coffee, tulisan besar di belakang cup, bahan melayang berupa gambar realistis yang besar dan berlapis (depan kabur, tengah tajam, belakang samar: biji kopi, daun, cokelat, karamel, lemon, leci, krim, cipratan cairan, dan lainnya), warna latar pekat, dan **latar berbeda sesuai karakter menu** (kebun zen untuk matcha, sarang madu untuk honey, daun palem untuk kelapa/aren, gelombang untuk sea salt, awan untuk vanilla cloud, matahari terbenam untuk thai tea, dan lainnya). Ganti rasa dengan panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →. **Transisi antar menu pelan dan halus (sekitar 1,8 detik)**: cup dan bahan keluar bertahap, latar berganti tanpa kedip, lalu cup dan bahan baru masuk satu per satu. Kalau pengunjung menekan berkali-kali dengan cepat, kliknya diantrekan, jadi gerakan tidak patah-patah.
-- **Intro logo PW Coffee** saat web pertama kali dibuka (misalnya setelah scan QR): logo asli hitam putih, lalu layar terbuka menuju menu 3D. **Intro tidak menutup sendiri**: pengunjung harus menekan tombol "Lihat Menu". Muncul sekali per sesi. Untuk melihatnya lagi, tambahkan `?intro` di akhir alamat web.
+- **Intro logo PW Coffee** saat web pertama kali dibuka (misalnya saat tablet kasir pertama dibuka): logo asli hitam putih, lalu layar terbuka menuju menu 3D. **Intro tidak menutup sendiri**: pengunjung harus menekan tombol "Lihat Menu". Muncul sekali per sesi. Untuk melihatnya lagi, tambahkan `?intro` di akhir alamat web.
 - **Jam buka** di bagian Kunjungi Kami dibuat sederhana: lencana Sedang buka/tutup, jam buka dan tutup besar, bilah satu hari penuh, hitung mundur, dan tanda buka setiap hari.
 - **Daftar menu lengkap** (53 item, 8 kategori): filter Semua/Minuman/Makanan, chip kategori, pencarian, tanda *Habis*.
 - **Detail menu**: ketuk baris menu untuk melihat deskripsi, bahan, dan tingkat rasa. Tombol *Lihat di 3D* muncul untuk minuman yang punya adegan 3D.
-- **Cara Pesan**: tiga langkah (scan QR di meja, pilih menu, bayar QRIS).
+- **Cara Pesan**: tiga langkah (lihat menu di tablet, pilih menu favorit, pesan ke kasir).
 - Status **Buka/Tutup** otomatis (WIB).
 - Semua harga dalam **K (000)**, ditulis kecil di daftar menu.
 - Logo PW Coffee memakai versi **asli hitam putih** (`img/logo-pw-96.png`, `img/logo-pw-360.png`), tidak diubah warnanya.
@@ -80,7 +80,7 @@ Semuanya ada di `index.html` (cari dengan Ctrl+F):
 | Jam buka | `OPEN` dan `CLOSE` |
 | Teks Cara Pesan | `id="cara"` |
 
-**Penting:** daftar menu dan harga di website dan di IDEKU harus sama. Setiap ada perubahan harga atau menu habis, ubah di keduanya.
+**Penting:** daftar menu dan harga di website dan di sistem kasir harus sama. Setiap ada perubahan harga atau menu habis, ubah di keduanya.
 
 ### Mengganti / menukar foto
 
@@ -112,3 +112,9 @@ git push
 - "Es Teh" diganti nama menjadi **Iced Tea** (harga tetap 5K). File fotonya sekarang `cup-iced-tea.webp` dan `th-iced-tea.webp`. File lama `cup-es-teh.webp` dan `th-es-teh.webp` boleh dihapus di GitHub.
 - Le Minerale dan Iced Tea tidak lagi memakai lemon. Di sekitar Le Minerale hanya ada daun mint dan daun berembun. Di sekitar Iced Tea ada daun teh, mint, dan gula batu cokelat. Lemon tetap dipakai di menu Lemon Tea.
 - Transisi saat ganti menu diperlambat dan dibuat sangat halus. Kalau terasa terlalu lambat atau terlalu cepat, atur `T_OUT` (waktu keluar) dan `T_IN` (waktu masuk) di bagian skrip pada `index.html`, satuannya milidetik.
+
+**Perubahan v3.8**
+- Kalimat "Selamat datang! Lihat menu kami dulu, lalu pesan lewat QR di mejamu." di intro dihapus. Intro sekarang hanya logo, nama, dan tombol "Lihat Menu".
+- Semua tulisan soal QR meja dan QRIS dihapus. Bagian **Cara Pesan**, catatan di atas Daftar Menu, dan catatan di jendela detail menu sekarang menjelaskan alur baru: lihat dan pilih di tablet depan kasir, lalu pesan langsung ke kasir.
+- **Bahan** semua menu Matcha Series dan Ice Coffee (termasuk Lemon Tea, Lychee Tea, Thai Tea, Ice Chocolate, Jahe Susu, Jahe Madu, Wedang Uwuh) diganti sesuai daftar dari pemilik kafe. Deskripsi singkat yang bertentangan dengan bahan ikut disesuaikan. Menu yang belum ada di daftar (Matcha Cocoa Brown, Coconut Latte, Pandan Latte, Iced Tea, Le Minerale) masih memakai data contoh. Tingkat rasa (manis, kuat, creamy) semua menu juga masih contoh.
+- Potongan gambar bahan di tampilan 3D dirapikan ulang: sisa bayangan putih/abu di tepi gula batu, butterscotch, caramel, cokelat, kakao, tongkat madu, teh hitam, dan vanila dibuang. Bayangan di bawah lemon, irisan lemon, dan krim dibuang. Polong vanila sekarang utuh bersama bunganya. Hasilnya diperiksa di latar gelap, hijau, dan terang.
