@@ -285,7 +285,7 @@ html.introing{overflow:hidden}
 .fin h3{font-family:var(--serif);font-size:24px;color:#fff}
 .fin p{font-size:14px;opacity:.8}
 .fin nav{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:14px}
-.copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;opacity:.65}
+.copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;opacity:.65;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* ---------- detail dialog ---------- */
 dialog.detail{border:0;padding:0;margin:auto;width:min(820px,calc(100vw - 28px));max-height:calc(100svh - 28px);overflow:auto;border-radius:30px;background:var(--paper);color:var(--ink);box-shadow:0 40px 100px rgba(20,12,6,.5)}
@@ -523,7 +523,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
   <div class="fin"><img src="img/logo-pw-360.png" alt="Logo PW Coffee" width="84" height="84">
     <div><h3>PW Coffee</h3><p>Coffee • Food &amp; Chill · Est. 2021</p></div>
     <nav aria-label="Footer"><a href="#beranda">Menu 3D</a><a href="#menu">Daftar Menu</a><a href="#cara">Cara Pesan</a><a href="#kunjungi">Kunjungi Kami</a></nav></div>
-  <p class="copy">© 2026 PW Coffee, Semarang. Semua harga dalam K (000) dan dapat berubah sewaktu-waktu.</p>
+  <p class="copy"><span>© 2026 PW Coffee, Semarang</span><span>Harga dalam ribuan (K)</span></p>
 </div></footer>
 
 <dialog id="detail" class="detail" aria-label="Detail menu">
