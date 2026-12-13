@@ -1,4 +1,4 @@
-# PW Coffee — Website Menu (v3.9, tampilan 3D)
+# PW Coffee — Website Menu (v3.10, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
 
@@ -8,7 +8,7 @@ Website ini adalah **etalase menu dan info kafe**, bukan tempat memesan.
 
 1. **Melihat menu** (3D + daftar lengkap), di **tablet depan kasir** maupun dari HP sebelum datang. Cocok untuk bio Instagram dan Google Maps.
 2. **Cara pesan**: tablet di depan kasir menampilkan website ini. Pelanggan melihat dan memilih menu di tablet, lalu menyebutkan pesanannya langsung ke kasir. Tidak ada QR meja.
-3. **Info kafe**: jam buka **10.00–23.00 WIB**, alamat, tombol Google Maps dan Instagram.
+3. **Info kafe**: jam buka **Selasa–Minggu 10.00–23.00 WIB (Senin tutup)**, alamat, tombol Google Maps dan Instagram.
 
 Website tidak memproses pesanan atau pembayaran, jadi tidak perlu server atau database.
 
@@ -125,3 +125,9 @@ git push
 - Bagian baru **PW Chicken**: foto Paket Jumbo (piring tetap ada, tanpa latar), 4 paket (Original 20, Promo 20, Special 27, Jumbo 34), pilihan saus (Blackpaper, Keju, Hot Lava, Sambal Matah, Mentai; tambah saus +3), dan ala carte. Isinya ada di `body.html` (cari `id="pwchicken"`).
 - Foto: `img/pwc-jumbo.webp`. Paket lain belum punya foto.
 - Daftar Minuman dan Makanan sekarang terpisah, masing-masing dengan pencarian dan filter kategori sendiri.
+
+**Perubahan v3.10**
+- Jam buka: **Selasa–Minggu 10.00–23.00 WIB, Senin tutup.** Lencana di atas, kartu jam, dan judul Kunjungi Kami ikut berubah. Pada hari Senin lencana menjadi "Libur hari ini · buka Selasa 10.00". Hari libur diatur di `app.js` (`CLOSED_DAY`, 1 = Senin).
+- Latar bagian PW Chicken diganti ke hijau alpukat–cokelat dengan aksen karamel, senada dengan bagian lain.
+- Huruf K di harga PW Chicken dihapus. Keterangan "Harga dalam ribuan (K)" tetap ada di daftar dan footer.
+- Foto Paket Jumbo diganti dengan versi tanpa latar buatan sendiri (`img/pwc-jumbo.webp`).

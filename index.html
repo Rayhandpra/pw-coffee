@@ -384,23 +384,23 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 
 /* ---------- PW Chicken ---------- */
 .menu-food{margin-top:0;padding:88px 0 72px}
-.pwc{position:relative;overflow:hidden;color:#fff1de;padding:96px 0 88px;
-  background:radial-gradient(120% 80% at 80% 0%,#4a1c14 0%,#2c120d 55%,#1d0c08 100%);--o:#f0922d;--g:#f6c445}
-.pwc::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,214,150,.07) 1px,transparent 1.4px);background-size:22px 22px;pointer-events:none;mask-image:linear-gradient(#000,transparent 80%)}
-.pwc-glow{position:absolute;right:-8%;top:6%;width:min(680px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(240,146,45,.34),rgba(240,146,45,0) 66%);pointer-events:none}
+.pwc{position:relative;overflow:hidden;color:var(--txt);padding:96px 0 88px;
+  background:radial-gradient(120% 85% at 80% 0%,#5e7634 0%,#3d4b24 48%,#2a3319 100%);--o:#c58f52;--g:#e6c58f}
+.pwc::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(228,235,201,.08) 1px,transparent 1.4px);background-size:22px 22px;pointer-events:none;mask-image:linear-gradient(#000,transparent 80%)}
+.pwc-glow{position:absolute;right:-8%;top:6%;width:min(680px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(197,143,82,.30),rgba(197,143,82,0) 66%);pointer-events:none}
 .pwc .wrap{position:relative}
 .pwc-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center}
 .pwc-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
 .pwc-eyebrow i{width:26px;height:2px;background:var(--o);border-radius:2px}
 .pwc h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.1;letter-spacing:-.015em;margin:14px 0 14px}
 .pwc h2 em{font-style:italic;color:var(--g)}
-.pwc-copy>p{color:rgba(255,241,222,.78);max-width:54ch}
+.pwc-copy>p{color:rgba(255,248,230,.78);max-width:54ch}
 .pwc-feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:22px 0 26px;max-width:520px}
 .pwc-feat li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
-.pwc-feat span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(240,146,45,.16);border:1px solid rgba(246,196,69,.35)}
+.pwc-feat span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(197,143,82,.16);border:1px solid rgba(230,197,143,.35)}
 .pwc svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .pwc-feat svg{width:17px;height:17px;color:var(--g)}
-.pwc-main{background:linear-gradient(160deg,rgba(255,241,222,.10),rgba(255,241,222,.04));border:1px solid rgba(246,196,69,.35);border-radius:22px;padding:20px 22px;max-width:520px;backdrop-filter:blur(4px)}
+.pwc-main{background:linear-gradient(160deg,rgba(255,248,230,.10),rgba(255,248,230,.04));border:1px solid rgba(230,197,143,.35);border-radius:22px;padding:20px 22px;max-width:520px;backdrop-filter:blur(4px)}
 .pwc-mh{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pwc-tag{font-family:var(--serif);font-weight:700;font-size:22px}
 .pwc-price,.pkp{display:inline-flex;align-items:baseline;gap:3px;color:var(--g)}
@@ -409,37 +409,37 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 .pwc-ck{list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 12px}
 .pwc-ck li,.pk li{display:flex;align-items:center;gap:7px;font-size:14px}
 .pwc-ck svg,.pk li svg{flex:none;width:15px;height:15px;color:var(--o);stroke-width:2.6}
-.pwc-add{font-size:13.5px;color:rgba(255,241,222,.7)}
+.pwc-add{font-size:13.5px;color:rgba(255,248,230,.7)}
 .pwc-add b{color:var(--g)}
 .pwc-photo{position:relative;display:grid;place-items:center;margin:0}
-.pwc-ring{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(246,196,69,.38);animation:pwcspin 60s linear infinite}
-.pwc-photo img{position:relative;width:min(100%,520px);height:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));animation:pwcfloat 6s ease-in-out infinite}
-.pwc-photo figcaption{position:absolute;left:2%;bottom:4%;display:flex;flex-direction:column;background:rgba(29,12,8,.78);border:1px solid rgba(246,196,69,.4);border-radius:14px;padding:8px 14px;font-size:12.5px;color:rgba(255,241,222,.75);backdrop-filter:blur(6px)}
-.pwc-photo figcaption b{font-family:var(--serif);font-size:16px;color:#fff1de}
+.pwc-ring{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(230,197,143,.38);animation:pwcspin 60s linear infinite}
+.pwc-photo img{position:relative;width:min(100%,520px);height:auto;filter:drop-shadow(0 26px 30px rgba(20,24,10,.55));animation:pwcfloat 6s ease-in-out infinite}
+.pwc-photo figcaption{position:absolute;left:2%;bottom:4%;display:flex;flex-direction:column;background:rgba(34,42,20,.82);border:1px solid rgba(230,197,143,.4);border-radius:14px;padding:8px 14px;font-size:12.5px;color:rgba(255,248,230,.75);backdrop-filter:blur(6px)}
+.pwc-photo figcaption b{font-family:var(--serif);font-size:16px;color:var(--txt)}
 @keyframes pwcfloat{50%{transform:translateY(-10px)}}
 @keyframes pwcspin{to{transform:rotate(360deg)}}
 .pwc-sec{margin-top:64px}
 .pwc-sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
 .pwc-sh h3{font-family:var(--serif);font-size:26px;font-weight:700}
-.pwc-sh .knote{color:#fff1de;margin:0}
+.pwc-sh .knote{color:var(--txt);margin:0}
 .pwc-sm{font-size:12.5px;color:var(--g);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
 .pwc-pk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.pk{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:20px;background:rgba(255,241,222,.06);border:1px solid rgba(255,241,222,.16);transition:transform .4s var(--ease),border-color .3s}
-.pk:hover{transform:translateY(-4px);border-color:rgba(246,196,69,.55)}
-.pk.on{background:linear-gradient(160deg,rgba(240,146,45,.28),rgba(240,146,45,.08));border-color:var(--g)}
+.pk{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:20px;background:rgba(255,248,230,.06);border:1px solid rgba(255,248,230,.16);transition:transform .4s var(--ease),border-color .3s}
+.pk:hover{transform:translateY(-4px);border-color:rgba(230,197,143,.55)}
+.pk.on{background:linear-gradient(160deg,rgba(197,143,82,.28),rgba(197,143,82,.08));border-color:var(--g)}
 .pk header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .pk h4{font-family:var(--serif);font-size:19px}
 .pkp b{font-family:var(--serif);font-size:30px;line-height:1}
 .pk-note{font-size:12px;color:var(--g);font-weight:600;letter-spacing:.03em}
 .pk ul{list-style:none;display:grid;gap:7px;margin-top:8px}
 .pwc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
-.pwc-box{padding:22px;border-radius:20px;background:rgba(255,241,222,.06);border:1px solid rgba(255,241,222,.16)}
+.pwc-box{padding:22px;border-radius:20px;background:rgba(255,248,230,.06);border:1px solid rgba(255,248,230,.16)}
 .pwc-sauce{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-.pwc-sauce li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,241,222,.09);border:1px solid rgba(255,241,222,.2)}
-.pwc-sauce i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,241,222,.35)}
+.pwc-sauce li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,248,230,.09);border:1px solid rgba(255,248,230,.2)}
+.pwc-sauce i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,248,230,.35)}
 .pwc-alc{list-style:none;display:grid;gap:12px}
 .pwc-alc li{display:flex;align-items:baseline;gap:10px;font-size:15.5px}
-.pwc-alc i{flex:1;border-bottom:2px dotted rgba(255,241,222,.28);transform:translateY(-4px)}
+.pwc-alc i{flex:1;border-bottom:2px dotted rgba(255,248,230,.28);transform:translateY(-4px)}
 .pwc-alc b{font-family:var(--serif);font-size:20px;color:var(--g)}
 @media(max-width:980px){.pwc-pk{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
@@ -454,6 +454,10 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){.pwc-photo img,.pwc-ring{animation:none}}
 @media(max-width:1180px) and (min-width:861px){.links{gap:12px;font-size:13px}.nav .brand small,.nav .brand .tag{display:none}}
 @media(max-width:1180px) and (min-width:861px){.status{display:none}}
+
+.hrs-days span.off{background:rgba(51,36,26,.09);color:var(--ink2);text-decoration:line-through;opacity:.8}
+.hrs-days span.today{box-shadow:0 0 0 2px var(--avo-d)}
+.hrs-all b{color:#a4412b}
 
 </style>
 </head>
@@ -569,25 +573,25 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
           <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 01-16 0z"/><path d="M8 9c0-2 2-2 2-4M13 9c0-2 2-2 2-4"/></svg></span>Nasi daun jeruk spesial</li>
         </ul>
         <div class="pwc-main">
-          <div class="pwc-mh"><span class="pwc-tag">Paket Jumbo</span><span class="pwc-price"><b>34</b><small>K</small></span></div>
+          <div class="pwc-mh"><span class="pwc-tag">Paket Jumbo</span><span class="pwc-price"><b>34</b></span></div>
           <ul class="pwc-ck"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy double</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur ceplok</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus pilihan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li></ul>
-          <p class="pwc-add">Mau saus tambahan? <b>+3 K</b> per saus.</p>
+          <p class="pwc-add">Mau saus tambahan? <b>+3</b> per saus.</p>
         </div>
       </div>
       <figure class="pwc-photo rv">
         <span class="pwc-ring" aria-hidden="true"></span>
-        <img src="img/pwc-jumbo.webp" alt="Paket Jumbo PW Chicken: dua potong ayam crispy bersaus, nasi daun jeruk, telur ceplok, dan kerupuk di atas piring" width="1500" height="1643" loading="lazy">
+        <img src="img/pwc-jumbo.webp" alt="Paket Jumbo PW Chicken: dua potong ayam crispy bersaus, nasi daun jeruk, telur ceplok, dan kerupuk di atas piring" width="1200" height="1191" loading="lazy">
         <figcaption><b>Paket Jumbo</b><span>Ayam crispy double</span></figcaption>
       </figure>
     </div>
 
     <div class="pwc-sec rv">
-      <div class="pwc-sh"><h3>Pilih paket</h3><p class="knote">Harga dalam ribuan (K)</p></div>
+      <div class="pwc-sh"><h3>Pilih paket</h3></div>
       <div class="pwc-pk">
-        <article class="pk"><header><h4>Paket Original</h4><span class="pkp"><b>20</b><small>K</small></span></header><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus cabai</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li></ul></article>
-        <article class="pk"><header><h4>Paket Promo</h4><span class="pkp"><b>20</b><small>K</small></span></header><span class="pk-note">Paket + Es Teh</span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy fillet</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Es teh</li></ul></article>
-        <article class="pk"><header><h4>Paket Special</h4><span class="pkp"><b>27</b><small>K</small></span></header><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus pilihan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Es teh</li></ul></article>
-        <article class="pk on"><header><h4>Paket Jumbo</h4><span class="pkp"><b>34</b><small>K</small></span></header><span class="pk-note">Ayam double · foto di atas</span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy double</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus pilihan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li></ul></article>
+        <article class="pk"><header><h4>Paket Original</h4><span class="pkp"><b>20</b></span></header><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus cabai</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li></ul></article>
+        <article class="pk"><header><h4>Paket Promo</h4><span class="pkp"><b>20</b></span></header><span class="pk-note">Paket + Es Teh</span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy fillet</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Es teh</li></ul></article>
+        <article class="pk"><header><h4>Paket Special</h4><span class="pkp"><b>27</b></span></header><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus pilihan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Es teh</li></ul></article>
+        <article class="pk on"><header><h4>Paket Jumbo</h4><span class="pkp"><b>34</b></span></header><span class="pk-note">Ayam double · foto di atas</span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy double</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus pilihan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li></ul></article>
       </div>
     </div>
 
@@ -601,7 +605,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
           <li><i style="--c:#e2552b"></i>Sambal Matah</li>
           <li><i style="--c:#f08a24"></i>Mentai</li>
         </ul>
-        <p class="pwc-add">Tambah saus <b>+3 K</b></p>
+        <p class="pwc-add">Tambah saus <b>+3</b></p>
       </div>
       <div class="pwc-box">
         <div class="pwc-sh"><h3>Ala carte</h3><span class="pwc-sm">tanpa nasi</span></div>
@@ -653,7 +657,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
       <div class="hrs-wrap"><div id="dial" class="hrs" aria-live="polite"></div></div>
       <div class="vtx">
         <span class="eyebrow">Kunjungi Kami</span>
-        <h2>Buka setiap hari, dari siang sampai malam.</h2>
+        <h2>Buka Selasa sampai Minggu, 10.00 – 23.00 WIB.</h2>
         <address>Jl. Puspowarno Selatan III No.63, Salamanmloyo, Semarang Barat, Semarang 50149</address>
         <div class="vbtn">
           <a class="cta" href="https://www.google.com/maps/search/?api=1&query=PW+Coffee+Jl.+Puspowarno+Selatan+III+No.63+Semarang" target="_blank" rel="noopener">Buka di Google Maps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1197,32 +1201,36 @@ $('#dx').addEventListener('click', () => dl.close());
 dl.addEventListener('click', e => { if (e.target === dl) dl.close(); });
 
 /* ---------- status buka + jam melingkar ---------- */
+const DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'], CLOSED_DAY = 1; // 1 = Senin tutup
 function wib() {
-  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
-  return (+p.find(x => x.type === 'hour').value % 24) + (+p.find(x => x.type === 'minute').value) / 60;
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.find(x => x.type === 'weekday').value);
+  return { t: (+p.find(x => x.type === 'hour').value % 24) + (+p.find(x => x.type === 'minute').value) / 60, d: wd };
 }
 function statusNow() {
-  const t = wib();
-  if (t >= OPEN && t < CLOSE) return { open: true, t, txt: `Buka · sampai ${CLOSE}.00 WIB` };
-  return { open: false, t, txt: t < OPEN ? `Tutup · buka ${OPEN}.00 WIB` : `Tutup · buka besok ${OPEN}.00` };
+  const { t, d } = wib(), nextD = (d + 1) % 7, skip = nextD === CLOSED_DAY;
+  const base = { t, d };
+  if (d === CLOSED_DAY) return { ...base, open: false, off: true, txt: 'Libur hari ini · buka Selasa 10.00', sub: `Hari Senin kami libur. Buka lagi besok, Selasa pukul ${OPEN}.00` };
+  if (t >= OPEN && t < CLOSE) return { ...base, open: true, txt: `Buka · sampai ${CLOSE}.00 WIB`, sub: CLOSE - t < 1 ? `Hampir tutup, tinggal ${fmtDur(CLOSE - t)} lagi` : `Tutup ${fmtDur(CLOSE - t)} lagi, pukul ${CLOSE}.00` };
+  if (t < OPEN) return { ...base, open: false, txt: `Tutup · buka ${OPEN}.00 WIB`, sub: `Buka ${fmtDur(OPEN - t)} lagi, pukul ${OPEN}.00` };
+  return { ...base, open: false, txt: skip ? `Tutup · buka Selasa ${OPEN}.00` : `Tutup · buka besok ${OPEN}.00`,
+    sub: skip ? `Besok (Senin) kami libur. Buka lagi Selasa pukul ${OPEN}.00` : `Buka besok pukul ${OPEN}.00 (${fmtDur(24 - t + OPEN)} lagi)` };
 }
-const dayNames = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 function fmtDur(h) { const m = Math.max(1, Math.round(h * 60)), hh = Math.floor(m / 60), mm = m % 60; return hh ? (mm ? `${hh} jam ${mm} menit` : `${hh} jam`) : `${mm} menit`; }
 function clock(t) { const h = Math.floor(t), m = Math.floor((t - h) * 60); return `${pad2(h)}.${pad2(m)}`; }
 function drawDial(s) {
   const t = s.t, left = OPEN / 24 * 100, wid = (CLOSE - OPEN) / 24 * 100, pos = Math.min(99, Math.max(1, t / 24 * 100));
-  const sub = s.open ? (CLOSE - t < 1 ? `Hampir tutup, tinggal ${fmtDur(CLOSE - t)} lagi` : `Tutup ${fmtDur(CLOSE - t)} lagi, pukul ${CLOSE}.00`)
-    : (t < OPEN ? `Buka ${fmtDur(OPEN - t)} lagi, pukul ${OPEN}.00` : `Buka besok pukul ${OPEN}.00 (${fmtDur(24 - t + OPEN)} lagi)`);
+  const order = [1, 2, 3, 4, 5, 6, 0];
   $('#dial').innerHTML = `
-    <div class="hrs-top"><span class="hpill ${s.open ? 'open' : 'closed'}"><i></i>${s.open ? 'Sedang buka' : 'Sedang tutup'}</span><small>Waktu Semarang (WIB)</small></div>
+    <div class="hrs-top"><span class="hpill ${s.open ? 'open' : 'closed'}"><i></i>${s.open ? 'Sedang buka' : s.off ? 'Libur hari ini' : 'Sedang tutup'}</span><small>Waktu Semarang (WIB)</small></div>
     <div class="hrs-time"><div><small>Buka</small><b>${OPEN}.00</b></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><div><small>Tutup</small><b>${CLOSE}.00</b></div></div>
     <div class="hrs-bar" aria-hidden="true">
       <div class="hrs-track"><i class="seg" style="left:${left}%;width:${wid}%"></i><span class="now" style="left:${pos}%"><em>Sekarang</em></span></div>
       <div class="hrs-tk"><span style="left:0">00</span><span style="left:25%">06</span><span style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div>
     </div>
-    <p class="hrs-now"><b>Sekarang ${clock(t)}.</b> ${sub}.</p>
-    <div class="hrs-days" aria-label="Buka setiap hari">${dayNames.map(d => `<span>${d}</span>`).join('')}</div>
-    <p class="hrs-all">Buka setiap hari, tanpa libur.</p>`;
+    <p class="hrs-now"><b>Sekarang ${clock(t)}.</b> ${s.sub}.</p>
+    <div class="hrs-days" aria-label="Buka Selasa sampai Minggu, Senin tutup">${order.map(k => `<span class="${k === CLOSED_DAY ? 'off' : ''}${k === s.d ? ' today' : ''}">${DAYS[k]}</span>`).join('')}</div>
+    <p class="hrs-all">Selasa – Minggu, 10.00 – 23.00 WIB. <b>Senin tutup.</b></p>`;
 }
 function paintStatus() { const s = statusNow(); $('#status').classList.toggle('open', s.open); $('#statusTxt').textContent = s.txt; drawDial(s); }
 paintStatus(); setInterval(paintStatus, 60000);
