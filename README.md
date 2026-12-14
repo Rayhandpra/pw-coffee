@@ -132,7 +132,9 @@ git push
 - Huruf K di harga PW Chicken dihapus. Keterangan "Harga dalam ribuan (K)" tetap ada di daftar dan footer.
 - Foto Paket Jumbo diganti dengan versi tanpa latar buatan sendiri (`img/pwc-jumbo.webp`).
 
-**Perubahan v3.11 — PW Chicken versi slide**
-- Bagian PW Chicken sekarang berupa slide layar penuh per paket (Original, Promo, Special, Jumbo): kata raksasa di belakang, foto piring dari atas (drone view), warna latar tiap paket, harga, dan isi paket. Ganti paket lewat tombol harga di bawah, panah, geser jari, atau tombol panah keyboard.
-- Foto Paket Jumbo memakai foto drone view tanpa latar (`img/pwc-jumbo.webp`).
-- **Menambah foto paket lain:** kirim foto drone view tanpa latar (PNG transparan, persegi, piring memenuhi bingkai seperti foto Jumbo) ke Claude, nanti dipasang ke slide-nya. Selama belum ada, slide menampilkan "Foto segera hadir".
+**Perubahan v3.11 — PW Chicken versi slide + poster**
+- Slide layar penuh: **Paket Original dengan tiap saus** (Saus Cabai bawaan, Blackpaper, Keju, Hot Lava, Sambal Matah, Mentai). Setiap slide punya warna latar dan kata raksasa sendiri. Harga Original 20, dan saus selain Saus Cabai ditandai **+3**. Ganti slide lewat tombol nama saus, panah, geser jari, atau tombol panah keyboard.
+- Di bawahnya ada **poster per paket** (Original, Promo, Special, Jumbo) yang masuk bergantian dari kiri dan kanan saat discroll. Kartunya miring 3D mengikuti kursor atau jari, dan fotonya bergeser sedikit saat discroll.
+- Foto Paket Jumbo (drone view tanpa latar) ada di poster Jumbo: `img/pwc-jumbo.webp`. Slide lain menampilkan "Foto segera hadir" sampai fotonya dikirim ke Claude untuk dipasang.
+- Deskripsi singkat tiap saus di slide (mis. "Gurih lada hitam yang harum") masih contoh, silakan koreksi.
+

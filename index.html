@@ -469,6 +469,58 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 }
 @media(max-width:520px){.pwc-feat{grid-template-columns:1fr}.pd{min-width:58px;padding:6px 8px}.pd b{font-size:16px}.pwc-arr{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.ps,.ps *{transition-duration:.01s!important;animation:none!important}}
+
+/* slide per saus */
+.ps-price{display:flex;align-items:baseline;gap:14px}
+.ps-plus{display:inline-flex;flex-direction:column;line-height:1.05;padding:6px 12px;border-radius:14px;border:1px dashed rgba(230,197,143,.6);color:var(--g);font-family:var(--serif);font-weight:800;font-size:24px}
+.ps-plus small{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;opacity:.85}
+.pwc-dots{overflow-x:auto;scrollbar-width:none;max-width:min(80vw,640px)}
+.pwc-dots::-webkit-scrollbar{display:none}
+.pd{flex:none;min-width:0;padding:10px 16px}
+.pd span{font-size:12px}
+/* poster per paket */
+.pwc .wrap{padding-top:64px}
+.pwc-pos{margin-bottom:72px}
+.pwc-posters{display:grid;gap:34px;perspective:1400px}
+.pp{width:min(900px,92%)}
+.pp.l{justify-self:start}.pp.r{justify-self:end}
+.pp.rv{transform:translateX(-70px) translateY(20px);opacity:0}
+.pp.r.rv{transform:translateX(70px) translateY(20px)}
+.pp.rv{transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.pp.rv.in{transform:none;opacity:1}
+.pp-card{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:360px;border-radius:30px;overflow:visible;isolation:isolate;transform-style:preserve-3d;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .5s var(--ease),box-shadow .5s;box-shadow:0 26px 50px -22px rgba(8,12,3,.65);will-change:transform}
+.pp-card:hover{box-shadow:0 36px 64px -22px rgba(8,12,3,.75)}
+.pp-bg{position:absolute;inset:0;border-radius:30px;z-index:-2;background:radial-gradient(80% 90% at 70% 40%,color-mix(in srgb,var(--bg) 76%,#fff 24%),var(--bg) 55%,color-mix(in srgb,var(--bg) 68%,#000 32%));border:1px solid rgba(230,197,143,.25);overflow:hidden}
+.pp-word{position:absolute;left:68%;top:46%;translate:-50% -50%;font-family:var(--serif);font-weight:900;font-size:min(calc(42vw / var(--n)),150px);line-height:1;white-space:nowrap;color:rgba(255,248,230,.06);-webkit-text-stroke:1.5px rgba(255,248,230,.2);pointer-events:none;z-index:-1;transform:translate(calc(var(--mx,0px) * -.6),var(--py,0px));transition:transform .5s var(--ease)}
+.pp-txt{padding:34px 8px 96px 38px;transform:translateZ(30px)}
+.pp.r .pp-word{left:32%}
+.pp.r .pp-txt{order:2;padding:34px 38px 96px 30px}
+.pp.r .pp-ph{order:1}
+.pp-no{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--g);font-weight:700}
+.pp-txt h3{font-family:var(--serif);font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:6px 0 6px}
+.pp-tag{font-style:italic;font-family:var(--serif);color:var(--g);margin-bottom:12px}
+.pp-ck{list-style:none;display:grid;gap:6px}
+.pp-ck li{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.pp-ck svg{flex:none;width:15px;height:15px;color:var(--o);stroke-width:2.6}
+.pp-price{position:absolute;bottom:22px;left:38px;transform:translateZ(60px);font-family:var(--serif);font-weight:800;font-size:clamp(44px,6vw,70px);line-height:1;color:var(--g)}
+.pp.r .pp-price{left:auto;right:38px}
+.pp-ph{position:relative;aspect-ratio:1100/1153;width:104%;margin:-20px 0 -20px -2%;display:grid;place-items:center;transform:translate3d(var(--mx,0px),calc(var(--my,0px) + var(--py,0px) * .5),90px)}
+.pp.r .pp-ph{margin:-20px -2% -20px 0}
+.pp-ph img{width:100%;height:auto;filter:drop-shadow(0 26px 28px rgba(8,12,3,.55))}
+.pp-ph .ps-ring{inset:8%}
+.pp-ph .ps-soon{inset:12%}
+@media(max-width:860px){
+  .pwc-dots{max-width:62vw}
+  .pwc-posters{gap:26px}
+  .pp,.pp.l,.pp.r{width:100%;justify-self:stretch}
+  .pp-card{grid-template-columns:1fr;min-height:0;padding-bottom:6px}
+  .pp-txt,.pp.r .pp-txt{order:2;padding:6px 24px 28px}
+  .pp-ph,.pp.r .pp-ph{order:1;width:82%;margin:10px auto 0}
+  .pp-price,.pp.r .pp-price{bottom:24px;right:24px;left:auto;font-size:56px}
+  .pp-word,.pp.r .pp-word{left:50%;top:30%;font-size:min(calc(80vw / var(--n)),120px)}
+  .pp.rv,.pp.r.rv{transform:translateY(28px)}
+}
+@media(prefers-reduced-motion:reduce){.pp.rv,.pp.r.rv{transform:none;opacity:1}.pp-card{transform:none!important}}
 .hrs-days span.off{background:rgba(51,36,26,.09);color:var(--ink2);text-decoration:line-through;opacity:.8}
 .hrs-days span.today{box-shadow:0 0 0 2px var(--avo-d)}
 .hrs-all b{color:#a4412b}
@@ -573,7 +625,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 </section>
 
 <section id="pwchicken" class="pwc" aria-label="PW Chicken">
-  <div class="pwc-stage" id="pwcStage" tabindex="0" aria-roledescription="carousel" aria-label="Paket PW Chicken">
+  <div class="pwc-stage" id="pwcStage" tabindex="0" aria-roledescription="carousel" aria-label="Paket Original dengan pilihan saus">
     <div id="pwcSlides"></div>
     <div class="pwc-head"><span class="pwc-eyebrow"><i></i>PW Chicken · Crispy Chicken &amp; Rice</span></div>
     <div class="pwc-ctl">
@@ -583,6 +635,10 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
     </div>
   </div>
   <div class="wrap">
+    <div class="pwc-pos">
+      <div class="pwc-sh rv"><h3>Pilih paket</h3></div>
+      <div id="pwcPosters" class="pwc-posters"></div>
+    </div>
     <div class="pwc-about rv">
       <div>
         <h2>Ayam crispy yang renyah, <em>nasi daun jeruk</em> yang harum</h2>
@@ -802,7 +858,18 @@ const IC = {
   left:  '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>'
 };
 
-/* PW Chicken — paket. img: nama file di folder img/ (foto drone view, tanpa latar). Kosongkan bila belum ada foto. */
+/* PW Chicken
+   PWS = slide layar penuh: Paket Original dengan tiap saus. img = nama file di folder img/ (foto drone view tanpa latar), kosongkan bila belum ada.
+   PWC = poster per paket. */
+const PWS = [
+  { id:'cabai',      sauce:'Saus Cabai',   word:'CABAI',      bg:'#5e2f20', extra:0, tag:'Saus bawaan Paket Original', img:'' },
+  { id:'blackpaper', sauce:'Blackpaper',   word:'BLACKPAPER', bg:'#2f2a25', extra:3, tag:'Gurih lada hitam yang harum', img:'' },
+  { id:'keju',       sauce:'Keju',         word:'KEJU',       bg:'#6b5420', extra:3, tag:'Gurih dan creamy', img:'' },
+  { id:'hotlava',    sauce:'Hot Lava',     word:'HOT LAVA',   bg:'#6a2a1c', extra:3, tag:'Pedas yang meleleh', img:'' },
+  { id:'matah',      sauce:'Sambal Matah', word:'MATAH',      bg:'#4d5a24', extra:3, tag:'Segar, pedas, dan harum', img:'' },
+  { id:'mentai',     sauce:'Mentai',       word:'MENTAI',     bg:'#70491f', extra:3, tag:'Creamy gurih khas mentai', img:'' }
+];
+const PWBASE = ['Ayam crispy','Nasi daun jeruk','Telur','Kerupuk'];
 const PWC = [
   { id:'original', n:'Paket Original', word:'ORIGINAL', p:20, bg:'#46592a', tag:'Klasik, sederhana, kenyang', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus cabai','Kerupuk'], img:'' },
   { id:'promo',    n:'Paket Promo',    word:'PROMO',    p:20, bg:'#5c3b27', tag:'Paket + Es Teh', items:['Ayam crispy fillet','Nasi daun jeruk','Kerupuk','Es teh'], img:'' },
@@ -1183,34 +1250,37 @@ document.addEventListener('click', e => {
   e.preventDefault(); goMenu(a.dataset.go, a.dataset.item);
 });
 
-/* ---------- PW Chicken: slide per paket (foto drone view) ---------- */
+/* ---------- PW Chicken: slide per saus (Paket Original) + poster per paket ---------- */
 (function () {
   const stage = $('#pwcStage'), box = $('#pwcSlides'), dots = $('#pwcDots');
   const CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  box.innerHTML = PWC.map((p, i) => `
+  const plate = (p, alt, eager) => p.img
+    ? `<span class="ps-ring"></span><img src="img/${p.img}" alt="${esc(alt)}" width="1100" height="1153" ${eager ? '' : 'loading="lazy"'} draggable="false">`
+    : `<span class="ps-ring"></span><div class="ps-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/></svg><small>Foto segera hadir</small></div>`;
+  const pad = n => String(n).padStart(2, '0');
+  box.innerHTML = PWS.map((p, i) => `
     <article class="ps" data-i="${i}" aria-hidden="true" style="--bg:${p.bg}">
       <div class="ps-bg"></div>
       <div class="ps-word" aria-hidden="true" style="--n:${p.word.length}">${p.word}</div>
-      <div class="ps-plate">${p.img
-        ? `<span class="ps-ring"></span><img src="img/${p.img}" alt="${esc(p.n)}: ${esc(p.items.join(', '))}" width="1100" height="1153" ${i === 3 ? '' : 'loading="lazy"'} draggable="false">`
-        : `<span class="ps-ring"></span><div class="ps-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/></svg><small>Foto segera hadir</small></div>`}</div>
+      <div class="ps-plate">${plate(p, 'Paket Original dengan ' + p.sauce, i === 0)}</div>
       <div class="ps-info">
-        <span class="ps-no"><b>${String(i + 1).padStart(2, '0')}</b> / ${String(PWC.length).padStart(2, '0')}</span>
-        <h3>${p.n}</h3>
+        <span class="ps-no"><b>${pad(i + 1)}</b> / ${pad(PWS.length)}</span>
+        <h3>${p.sauce}</h3>
         <p class="ps-tag">${p.tag}</p>
-        <div class="ps-price"><b>${p.p}</b></div>
-        <ul class="ps-ck">${p.items.map(t => `<li>${CK}${t}</li>`).join('')}</ul>
-        <p class="ps-sauce">Pilih saus di bawah · tambah saus <b>+3</b></p>
+        <div class="ps-price"><b>20</b>${p.extra ? `<span class="ps-plus">+${p.extra}<small>saus ini</small></span>` : ''}</div>
+        <ul class="ps-ck">${[...PWBASE, p.sauce].map(t => `<li>${CK}${t}</li>`).join('')}</ul>
+        <p class="ps-sauce">Paket Original${p.extra ? ` · tambah <b>+${p.extra}</b> untuk saus ${p.sauce}` : ' · saus cabai sudah termasuk'}</p>
       </div>
     </article>`).join('');
-  dots.innerHTML = PWC.map((p, i) => `<button class="pd" role="tab" data-i="${i}" aria-label="${p.n}"><b>${p.p}</b><span>${p.word.charAt(0) + p.word.slice(1).toLowerCase()}</span></button>`).join('');
+  dots.innerHTML = PWS.map((p, i) => `<button class="pd" role="tab" data-i="${i}" aria-label="Saus ${p.sauce}"><span>${p.sauce.replace('Sambal ', '')}</span></button>`).join('');
   const slides = $$('.ps', box), pds = $$('.pd', dots);
   let cur = -1;
   function go(i) {
-    i = (i + PWC.length) % PWC.length; if (i === cur) return;
+    i = (i + PWS.length) % PWS.length; if (i === cur) return;
     const dir = cur < 0 ? 1 : (i > cur ? 1 : -1);
-    slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k === cur); s.dataset.dir = dir; s.setAttribute('aria-hidden', k !== i); });
+    slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.dataset.dir = dir; s.setAttribute('aria-hidden', k !== i); });
     pds.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-selected', k === i); });
+    const on = pds[i]; dots.scrollTo({ left: on.offsetLeft - dots.clientWidth / 2 + on.clientWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' });
     cur = i;
   }
   dots.addEventListener('click', e => { const b = e.target.closest('.pd'); if (b) go(+b.dataset.i); });
@@ -1221,7 +1291,38 @@ document.addEventListener('click', e => {
   stage.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; sx = e.clientX; sy = e.clientY; });
   stage.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1)); });
   stage.addEventListener('pointercancel', () => { sx = null; });
-  go(PWC.length - 1);
+  go(0);
+
+  /* poster per paket: kiri-kanan bergantian, miring 3D mengikuti kursor/jari, foto bergeser saat scroll */
+  const wrap = $('#pwcPosters');
+  wrap.innerHTML = PWC.map((p, i) => `
+    <article class="pp ${i % 2 ? 'r' : 'l'} rv" style="--bg:${p.bg}">
+      <div class="pp-card">
+        <div class="pp-bg"></div>
+        <div class="pp-word" aria-hidden="true" style="--n:${p.word.length}">${p.word}</div>
+        <div class="pp-txt">
+          <span class="pp-no">${pad(i + 1)}</span>
+          <h3>${p.n}</h3>
+          <p class="pp-tag">${p.tag}</p>
+          <ul class="pp-ck">${p.items.map(t => `<li>${CK}${t}</li>`).join('')}</ul>
+        </div>
+        <div class="pp-price"><b>${p.p}</b></div>
+        <div class="pp-ph">${plate(p, p.n + ': ' + p.items.join(', '), false)}</div>
+      </div>
+    </article>`).join('');
+  const pps = $$('.pp', wrap);
+  const fine = matchMedia('(hover:hover)').matches;
+  pps.forEach(el => {
+    const card = $('.pp-card', el);
+    const tilt = e => { const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); card.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg'); card.style.setProperty('--mx', (x * 22).toFixed(1) + 'px'); card.style.setProperty('--my', (y * 16).toFixed(1) + 'px'); };
+    const rest = () => { ['--ry', '--rx', '--mx', '--my'].forEach(k => card.style.removeProperty(k)); };
+    if (!REDUCED) { card.addEventListener('pointermove', tilt); card.addEventListener('pointerleave', rest); card.addEventListener('pointerup', () => { if (!fine) rest(); }); card.addEventListener('pointercancel', rest); }
+  });
+  if (!REDUCED) {
+    let tick = false;
+    const par = () => { tick = false; pps.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; el.style.setProperty('--py', (((r.top + r.height / 2) / innerHeight - .5) * -46).toFixed(1) + 'px'); }); };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(par); } }, { passive: true }); par();
+  }
 })();
 
 /* ---------- detail menu ---------- */
