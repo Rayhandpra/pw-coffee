@@ -1,4 +1,4 @@
-# PW Coffee — Website Menu (v3.10, tampilan 3D)
+# PW Coffee — Website Menu (v3.11, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
 
@@ -131,3 +131,8 @@ git push
 - Latar bagian PW Chicken diganti ke hijau alpukat–cokelat dengan aksen karamel, senada dengan bagian lain.
 - Huruf K di harga PW Chicken dihapus. Keterangan "Harga dalam ribuan (K)" tetap ada di daftar dan footer.
 - Foto Paket Jumbo diganti dengan versi tanpa latar buatan sendiri (`img/pwc-jumbo.webp`).
+
+**Perubahan v3.11 — PW Chicken versi slide**
+- Bagian PW Chicken sekarang berupa slide layar penuh per paket (Original, Promo, Special, Jumbo): kata raksasa di belakang, foto piring dari atas (drone view), warna latar tiap paket, harga, dan isi paket. Ganti paket lewat tombol harga di bawah, panah, geser jari, atau tombol panah keyboard.
+- Foto Paket Jumbo memakai foto drone view tanpa latar (`img/pwc-jumbo.webp`).
+- **Menambah foto paket lain:** kirim foto drone view tanpa latar (PNG transparan, persegi, piring memenuhi bingkai seperti foto Jumbo) ke Claude, nanti dipasang ke slide-nya. Selama belum ada, slide menampilkan "Foto segera hadir".

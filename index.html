@@ -384,55 +384,66 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 
 /* ---------- PW Chicken ---------- */
 .menu-food{margin-top:0;padding:88px 0 72px}
-.pwc{position:relative;overflow:hidden;color:var(--txt);padding:96px 0 88px;
-  background:radial-gradient(120% 85% at 80% 0%,#5e7634 0%,#3d4b24 48%,#2a3319 100%);--o:#c58f52;--g:#e6c58f}
-.pwc::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(228,235,201,.08) 1px,transparent 1.4px);background-size:22px 22px;pointer-events:none;mask-image:linear-gradient(#000,transparent 80%)}
-.pwc-glow{position:absolute;right:-8%;top:6%;width:min(680px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(197,143,82,.30),rgba(197,143,82,0) 66%);pointer-events:none}
-.pwc .wrap{position:relative}
-.pwc-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center}
+.pwc{position:relative;overflow:hidden;color:var(--txt);background:#2a3319;--o:#c58f52;--g:#e6c58f}
+.pwc svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pwc-stage{position:relative;min-height:clamp(660px,94svh,880px);overflow:hidden;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
+.ps{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s var(--ease),visibility 0s 1s}
+.ps.on{opacity:1;visibility:visible;transition:opacity 1s var(--ease)}
+.ps-bg{position:absolute;inset:0;background:radial-gradient(90% 80% at 72% 48%,color-mix(in srgb,var(--bg) 78%,#fff 22%) 0%,var(--bg) 52%,color-mix(in srgb,var(--bg) 70%,#000 30%) 100%)}
+.ps-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(228,235,201,.08) 1px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 85%)}
+.ps-word{position:absolute;left:62%;top:27%;translate:-50% -50%;font-family:var(--serif);font-weight:900;font-size:min(calc(88vw / var(--n)),290px);line-height:.9;letter-spacing:-.02em;white-space:nowrap;color:rgba(255,248,230,.07);-webkit-text-stroke:2px rgba(255,248,230,.22);pointer-events:none;transform:translateX(0);transition:transform 1.4s var(--ease)}
+.ps:not(.on) .ps-word{transform:translateX(calc(var(--d,1) * 7%))}
+.ps[data-dir="-1"]:not(.on) .ps-word{--d:-1}
+.ps-plate{position:absolute;right:max(3vw,calc((100% - 1180px)/2 - 20px));top:50%;width:min(58vh,560px,46vw);aspect-ratio:1100/1153;translate:0 -46%;display:grid;place-items:center}
+.ps-plate img{position:relative;width:100%;height:auto;filter:drop-shadow(0 30px 34px rgba(10,14,4,.55));transform:scale(.86) rotate(-14deg);opacity:0;transition:transform 1.5s var(--ease),opacity 1s var(--ease)}
+.ps.on .ps-plate img{transform:none;opacity:1;animation:psSway 9s ease-in-out 1.5s infinite}
+.ps[data-dir="-1"]:not(.on) .ps-plate img{transform:scale(.86) rotate(14deg)}
+@keyframes psSway{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.025)}}
+.ps-ring{position:absolute;inset:-6%;border-radius:50%;border:1.5px dashed rgba(230,197,143,.42);animation:pwcspin 70s linear infinite}
+.ps-soon{position:absolute;inset:7%;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:10px;background:rgba(255,248,230,.07);border:1.5px solid rgba(255,248,230,.2);color:rgba(255,248,230,.7)}
+.ps-soon svg{width:64px;height:64px;opacity:.6}
+.ps-soon small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.ps-info{position:absolute;left:max(20px,calc((100% - 1180px)/2));top:50%;translate:0 -46%;width:min(440px,42vw)}
+.ps-info>*{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.ps.on .ps-info>*{opacity:1;transform:none}
+.ps.on .ps-info>:nth-child(2){transition-delay:.12s}.ps.on .ps-info>:nth-child(3){transition-delay:.2s}.ps.on .ps-info>:nth-child(4){transition-delay:.28s}.ps.on .ps-info>:nth-child(5){transition-delay:.36s}.ps.on .ps-info>:nth-child(6){transition-delay:.44s}
+.ps-no{font-size:13px;letter-spacing:.14em;color:var(--g);font-weight:700}
+.ps-no b{font-family:var(--serif);font-size:34px;letter-spacing:0;color:var(--txt);margin-right:2px}
+.ps-info h3{font-family:var(--serif);font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-.015em;margin:8px 0 6px}
+.ps-tag{font-style:italic;font-family:var(--serif);color:var(--g);font-size:18px}
+.ps-price{margin:14px 0 16px}
+.ps-price b{font-family:var(--serif);font-weight:800;font-size:clamp(56px,7vw,84px);line-height:1;color:var(--g)}
+.ps-ck{list-style:none;display:grid;gap:8px;margin-bottom:16px}
+.ps-ck li{display:flex;align-items:center;gap:9px;font-size:15px}
+.ps-ck svg{flex:none;width:16px;height:16px;color:var(--o);stroke-width:2.6}
+.ps-sauce{font-size:13px;color:rgba(255,248,230,.7)}
+.ps-sauce b{color:var(--g)}
+.pwc-head{position:absolute;left:max(20px,calc((100% - 1180px)/2));top:96px;z-index:3}
 .pwc-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
 .pwc-eyebrow i{width:26px;height:2px;background:var(--o);border-radius:2px}
-.pwc h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.1;letter-spacing:-.015em;margin:14px 0 14px}
-.pwc h2 em{font-style:italic;color:var(--g)}
-.pwc-copy>p{color:rgba(255,248,230,.78);max-width:54ch}
-.pwc-feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:22px 0 26px;max-width:520px}
+.pwc-ctl{position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:3;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px)}
+.pwc-arr{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(230,197,143,.45);background:rgba(34,42,20,.55);color:var(--txt);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:background .25s,transform .25s}
+.pwc-arr:hover{background:rgba(197,143,82,.4);transform:scale(1.06)}
+.pwc-arr svg{width:20px;height:20px}
+.pwc-dots{display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(34,42,20,.55);border:1px solid rgba(230,197,143,.3);backdrop-filter:blur(6px)}
+.pd{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:70px;padding:7px 14px;border-radius:999px;border:0;background:transparent;color:rgba(255,248,230,.75);cursor:pointer;font:inherit;transition:background .3s,color .3s}
+.pd b{font-family:var(--serif);font-size:18px;line-height:1.1}
+.pd span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.pd.on{background:var(--g);color:#2a3319}
+.pwc .wrap{position:relative;padding:72px 0 88px}
+.pwc-about{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,5vw,64px);align-items:center}
+.pwc-about h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;margin-bottom:12px}
+.pwc-about h2 em{font-style:italic;color:var(--g)}
+.pwc-about p{color:rgba(255,248,230,.78);max-width:54ch}
+.pwc-feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
 .pwc-feat li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
-.pwc-feat span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(197,143,82,.16);border:1px solid rgba(230,197,143,.35)}
-.pwc svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pwc-feat span{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(197,143,82,.16);border:1px solid rgba(230,197,143,.35)}
 .pwc-feat svg{width:17px;height:17px;color:var(--g)}
-.pwc-main{background:linear-gradient(160deg,rgba(255,248,230,.10),rgba(255,248,230,.04));border:1px solid rgba(230,197,143,.35);border-radius:22px;padding:20px 22px;max-width:520px;backdrop-filter:blur(4px)}
-.pwc-mh{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.pwc-tag{font-family:var(--serif);font-weight:700;font-size:22px}
-.pwc-price,.pkp{display:inline-flex;align-items:baseline;gap:3px;color:var(--g)}
-.pwc-price b{font-family:var(--serif);font-size:44px;line-height:1}
-.pwc-price small,.pkp small{font-size:14px;font-weight:700;opacity:.85}
-.pwc-ck{list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 12px}
-.pwc-ck li,.pk li{display:flex;align-items:center;gap:7px;font-size:14px}
-.pwc-ck svg,.pk li svg{flex:none;width:15px;height:15px;color:var(--o);stroke-width:2.6}
-.pwc-add{font-size:13.5px;color:rgba(255,248,230,.7)}
-.pwc-add b{color:var(--g)}
-.pwc-photo{position:relative;display:grid;place-items:center;margin:0}
-.pwc-ring{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(230,197,143,.38);animation:pwcspin 60s linear infinite}
-.pwc-photo img{position:relative;width:min(100%,520px);height:auto;filter:drop-shadow(0 26px 30px rgba(20,24,10,.55));animation:pwcfloat 6s ease-in-out infinite}
-.pwc-photo figcaption{position:absolute;left:2%;bottom:4%;display:flex;flex-direction:column;background:rgba(34,42,20,.82);border:1px solid rgba(230,197,143,.4);border-radius:14px;padding:8px 14px;font-size:12.5px;color:rgba(255,248,230,.75);backdrop-filter:blur(6px)}
-.pwc-photo figcaption b{font-family:var(--serif);font-size:16px;color:var(--txt)}
-@keyframes pwcfloat{50%{transform:translateY(-10px)}}
-@keyframes pwcspin{to{transform:rotate(360deg)}}
-.pwc-sec{margin-top:64px}
 .pwc-sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
 .pwc-sh h3{font-family:var(--serif);font-size:26px;font-weight:700}
-.pwc-sh .knote{color:var(--txt);margin:0}
 .pwc-sm{font-size:12.5px;color:var(--g);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
-.pwc-pk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.pk{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:20px;background:rgba(255,248,230,.06);border:1px solid rgba(255,248,230,.16);transition:transform .4s var(--ease),border-color .3s}
-.pk:hover{transform:translateY(-4px);border-color:rgba(230,197,143,.55)}
-.pk.on{background:linear-gradient(160deg,rgba(197,143,82,.28),rgba(197,143,82,.08));border-color:var(--g)}
-.pk header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.pk h4{font-family:var(--serif);font-size:19px}
-.pkp b{font-family:var(--serif);font-size:30px;line-height:1}
-.pk-note{font-size:12px;color:var(--g);font-weight:600;letter-spacing:.03em}
-.pk ul{list-style:none;display:grid;gap:7px;margin-top:8px}
-.pwc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.pwc-add{font-size:13.5px;color:rgba(255,248,230,.7)}.pwc-add b{color:var(--g)}
+.pwc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
 .pwc-box{padding:22px;border-radius:20px;background:rgba(255,248,230,.06);border:1px solid rgba(255,248,230,.16)}
 .pwc-sauce{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .pwc-sauce li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,248,230,.09);border:1px solid rgba(255,248,230,.2)}
@@ -441,20 +452,23 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 .pwc-alc li{display:flex;align-items:baseline;gap:10px;font-size:15.5px}
 .pwc-alc i{flex:1;border-bottom:2px dotted rgba(255,248,230,.28);transform:translateY(-4px)}
 .pwc-alc b{font-family:var(--serif);font-size:20px;color:var(--g)}
-@media(max-width:980px){.pwc-pk{grid-template-columns:1fr 1fr}}
+@keyframes pwcspin{to{transform:rotate(360deg)}}
 @media(max-width:860px){
-  .pwc{padding:72px 0 64px}
-  .pwc-hero{grid-template-columns:1fr}
-  .pwc-photo{order:-1;max-width:420px;margin:0 auto}
-  .pwc-two{grid-template-columns:1fr}
-  .pwc-sec{margin-top:48px}
   .menu-food{padding:64px 0 56px}
+  .pwc-stage{min-height:0;height:auto}
+  #pwcSlides{display:grid}
+  .ps{position:relative;grid-area:1/1;display:flex;flex-direction:column;align-items:center;padding:88px 20px 96px}
+  .ps-word{left:50%;top:116px;translate:-50% 0;font-size:min(calc(92vw / var(--n)),130px)}
+  .ps-plate{position:relative;right:auto;top:auto;translate:none;width:min(78vw,340px);margin:36px auto 18px}
+  .ps-info{position:relative;left:auto;top:auto;translate:none;width:100%;max-width:440px}
+  .ps-info h3{font-size:36px}.ps-price b{font-size:60px}
+  .ps-price{position:absolute;right:0;top:44px;margin:0}
+  .pwc-head{top:78px;left:20px}
+  .pwc-about{grid-template-columns:1fr}.pwc-two{grid-template-columns:1fr}
+  .pwc .wrap{padding:56px 0 64px}
 }
-@media(max-width:520px){.pwc-pk{grid-template-columns:1fr}.pwc-feat{grid-template-columns:1fr}.pwc-price b{font-size:38px}}
-@media(prefers-reduced-motion:reduce){.pwc-photo img,.pwc-ring{animation:none}}
-@media(max-width:1180px) and (min-width:861px){.links{gap:12px;font-size:13px}.nav .brand small,.nav .brand .tag{display:none}}
-@media(max-width:1180px) and (min-width:861px){.status{display:none}}
-
+@media(max-width:520px){.pwc-feat{grid-template-columns:1fr}.pd{min-width:58px;padding:6px 8px}.pd b{font-size:16px}.pwc-arr{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.ps,.ps *{transition-duration:.01s!important;animation:none!important}}
 .hrs-days span.off{background:rgba(51,36,26,.09);color:var(--ink2);text-decoration:line-through;opacity:.8}
 .hrs-days span.today{box-shadow:0 0 0 2px var(--avo-d)}
 .hrs-all b{color:#a4412b}
@@ -559,42 +573,28 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 </section>
 
 <section id="pwchicken" class="pwc" aria-label="PW Chicken">
-  <div class="pwc-glow" aria-hidden="true"></div>
+  <div class="pwc-stage" id="pwcStage" tabindex="0" aria-roledescription="carousel" aria-label="Paket PW Chicken">
+    <div id="pwcSlides"></div>
+    <div class="pwc-head"><span class="pwc-eyebrow"><i></i>PW Chicken · Crispy Chicken &amp; Rice</span></div>
+    <div class="pwc-ctl">
+      <button class="pwc-arr" id="pwcPrev" aria-label="Paket sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="pwc-dots" id="pwcDots" role="tablist" aria-label="Pilih paket"></div>
+      <button class="pwc-arr" id="pwcNext" aria-label="Paket berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="pwc-hero">
-      <div class="pwc-copy rv">
-        <span class="pwc-eyebrow"><i></i>PW Chicken · Crispy Chicken &amp; Rice</span>
+    <div class="pwc-about rv">
+      <div>
         <h2>Ayam crispy yang renyah, <em>nasi daun jeruk</em> yang harum</h2>
         <p>Menu andalan dengan ayam crispy yang renyah dan lezat, dipadukan dengan Nasi Daun Jeruk yang aromatik serta pilihan saus spesial yang menggugah selera.</p>
-        <ul class="pwc-feat">
-          <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></svg></span>Bahan berkualitas</li>
-          <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.5 4.5 0 007 0M9 9.5h.01M15 9.5h.01"/></svg></span>Rasa lezat</li>
-          <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l9-11.5h-6z"/></svg></span>Kriuk tahan lama</li>
-          <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 01-16 0z"/><path d="M8 9c0-2 2-2 2-4M13 9c0-2 2-2 2-4"/></svg></span>Nasi daun jeruk spesial</li>
-        </ul>
-        <div class="pwc-main">
-          <div class="pwc-mh"><span class="pwc-tag">Paket Jumbo</span><span class="pwc-price"><b>34</b></span></div>
-          <ul class="pwc-ck"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy double</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur ceplok</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus pilihan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li></ul>
-          <p class="pwc-add">Mau saus tambahan? <b>+3</b> per saus.</p>
-        </div>
       </div>
-      <figure class="pwc-photo rv">
-        <span class="pwc-ring" aria-hidden="true"></span>
-        <img src="img/pwc-jumbo.webp" alt="Paket Jumbo PW Chicken: dua potong ayam crispy bersaus, nasi daun jeruk, telur ceplok, dan kerupuk di atas piring" width="1200" height="1191" loading="lazy">
-        <figcaption><b>Paket Jumbo</b><span>Ayam crispy double</span></figcaption>
-      </figure>
+      <ul class="pwc-feat">
+        <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></svg></span>Bahan berkualitas</li>
+        <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.5 4.5 0 007 0M9 9.5h.01M15 9.5h.01"/></svg></span>Rasa lezat</li>
+        <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l9-11.5h-6z"/></svg></span>Kriuk tahan lama</li>
+        <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 01-16 0z"/><path d="M8 9c0-2 2-2 2-4M13 9c0-2 2-2 2-4"/></svg></span>Nasi daun jeruk spesial</li>
+      </ul>
     </div>
-
-    <div class="pwc-sec rv">
-      <div class="pwc-sh"><h3>Pilih paket</h3></div>
-      <div class="pwc-pk">
-        <article class="pk"><header><h4>Paket Original</h4><span class="pkp"><b>20</b></span></header><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus cabai</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li></ul></article>
-        <article class="pk"><header><h4>Paket Promo</h4><span class="pkp"><b>20</b></span></header><span class="pk-note">Paket + Es Teh</span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy fillet</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Es teh</li></ul></article>
-        <article class="pk"><header><h4>Paket Special</h4><span class="pkp"><b>27</b></span></header><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus pilihan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Es teh</li></ul></article>
-        <article class="pk on"><header><h4>Paket Jumbo</h4><span class="pkp"><b>34</b></span></header><span class="pk-note">Ayam double · foto di atas</span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ayam crispy double</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nasi daun jeruk</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Telur</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saus pilihan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kerupuk</li></ul></article>
-      </div>
-    </div>
-
     <div class="pwc-two rv">
       <div class="pwc-box">
         <div class="pwc-sh"><h3>Pilihan saus</h3></div>
@@ -801,6 +801,14 @@ const IC = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   left:  '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>'
 };
+
+/* PW Chicken — paket. img: nama file di folder img/ (foto drone view, tanpa latar). Kosongkan bila belum ada foto. */
+const PWC = [
+  { id:'original', n:'Paket Original', word:'ORIGINAL', p:20, bg:'#46592a', tag:'Klasik, sederhana, kenyang', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus cabai','Kerupuk'], img:'' },
+  { id:'promo',    n:'Paket Promo',    word:'PROMO',    p:20, bg:'#5c3b27', tag:'Paket + Es Teh', items:['Ayam crispy fillet','Nasi daun jeruk','Kerupuk','Es teh'], img:'' },
+  { id:'special',  n:'Paket Special',  word:'SPECIAL',  p:27, bg:'#665022', tag:'Saus pilihan + Es Teh', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus pilihan','Kerupuk','Es teh'], img:'' },
+  { id:'jumbo',    n:'Paket Jumbo',    word:'JUMBO',    p:34, bg:'#33411f', tag:'Ayam crispy double', items:['Ayam crispy double','Nasi daun jeruk','Telur ceplok','Saus pilihan','Kerupuk'], img:'pwc-jumbo.webp' }
+];
 
 /* ---------- latar kreatif per karakter menu (SVG prosedural, ringan) ---------- */
 const PAT = (() => {
@@ -1174,6 +1182,47 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-go]'); if (!a) return;
   e.preventDefault(); goMenu(a.dataset.go, a.dataset.item);
 });
+
+/* ---------- PW Chicken: slide per paket (foto drone view) ---------- */
+(function () {
+  const stage = $('#pwcStage'), box = $('#pwcSlides'), dots = $('#pwcDots');
+  const CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  box.innerHTML = PWC.map((p, i) => `
+    <article class="ps" data-i="${i}" aria-hidden="true" style="--bg:${p.bg}">
+      <div class="ps-bg"></div>
+      <div class="ps-word" aria-hidden="true" style="--n:${p.word.length}">${p.word}</div>
+      <div class="ps-plate">${p.img
+        ? `<span class="ps-ring"></span><img src="img/${p.img}" alt="${esc(p.n)}: ${esc(p.items.join(', '))}" width="1100" height="1153" ${i === 3 ? '' : 'loading="lazy"'} draggable="false">`
+        : `<span class="ps-ring"></span><div class="ps-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/></svg><small>Foto segera hadir</small></div>`}</div>
+      <div class="ps-info">
+        <span class="ps-no"><b>${String(i + 1).padStart(2, '0')}</b> / ${String(PWC.length).padStart(2, '0')}</span>
+        <h3>${p.n}</h3>
+        <p class="ps-tag">${p.tag}</p>
+        <div class="ps-price"><b>${p.p}</b></div>
+        <ul class="ps-ck">${p.items.map(t => `<li>${CK}${t}</li>`).join('')}</ul>
+        <p class="ps-sauce">Pilih saus di bawah · tambah saus <b>+3</b></p>
+      </div>
+    </article>`).join('');
+  dots.innerHTML = PWC.map((p, i) => `<button class="pd" role="tab" data-i="${i}" aria-label="${p.n}"><b>${p.p}</b><span>${p.word.charAt(0) + p.word.slice(1).toLowerCase()}</span></button>`).join('');
+  const slides = $$('.ps', box), pds = $$('.pd', dots);
+  let cur = -1;
+  function go(i) {
+    i = (i + PWC.length) % PWC.length; if (i === cur) return;
+    const dir = cur < 0 ? 1 : (i > cur ? 1 : -1);
+    slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k === cur); s.dataset.dir = dir; s.setAttribute('aria-hidden', k !== i); });
+    pds.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-selected', k === i); });
+    cur = i;
+  }
+  dots.addEventListener('click', e => { const b = e.target.closest('.pd'); if (b) go(+b.dataset.i); });
+  $('#pwcPrev').addEventListener('click', () => go(cur - 1));
+  $('#pwcNext').addEventListener('click', () => go(cur + 1));
+  stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1); });
+  let sx = null, sy = 0;
+  stage.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1)); });
+  stage.addEventListener('pointercancel', () => { sx = null; });
+  go(PWC.length - 1);
+})();
 
 /* ---------- detail menu ---------- */
 const dl = $('#detail');
