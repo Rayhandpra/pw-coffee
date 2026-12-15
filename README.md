@@ -1,4 +1,4 @@
-# PW Coffee — Website Menu (v3.11, tampilan 3D)
+# PW Coffee — Website Menu (v3.12, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
 
@@ -28,6 +28,7 @@ pw-coffee-v3/
 - **Menu 3D** untuk Matcha Series, Ice Coffee, dan Non Coffee (21 rasa): satu layar penuh per minuman dengan cup asli PW Coffee, tulisan besar di belakang cup, bahan melayang berupa gambar realistis yang besar dan berlapis (depan kabur, tengah tajam, belakang samar: biji kopi, daun, cokelat, karamel, lemon, leci, krim, cipratan cairan, dan lainnya), warna latar pekat, dan **latar berbeda sesuai karakter menu** (kebun zen untuk matcha, sarang madu untuk honey, daun palem untuk kelapa/aren, gelombang untuk sea salt, awan untuk vanilla cloud, matahari terbenam untuk thai tea, dan lainnya). Ganti rasa dengan panah, thumbnail, geser/tarik layar, atau tombol keyboard ← →. **Transisi antar menu pelan dan halus (sekitar 1,8 detik)**: cup dan bahan keluar bertahap, latar berganti tanpa kedip, lalu cup dan bahan baru masuk satu per satu. Kalau pengunjung menekan berkali-kali dengan cepat, kliknya diantrekan, jadi gerakan tidak patah-patah.
 - **Intro logo PW Coffee** saat web pertama kali dibuka (misalnya saat tablet kasir pertama dibuka): logo asli hitam putih, lalu layar terbuka menuju menu 3D. **Intro tidak menutup sendiri**: pengunjung harus menekan tombol "Lihat Menu". Muncul sekali per sesi. Untuk melihatnya lagi, tambahkan `?intro` di akhir alamat web.
 - **Jam buka** di bagian Kunjungi Kami dibuat sederhana: lencana Sedang buka/tutup, jam buka dan tutup besar, bilah satu hari penuh, hitung mundur, dan tanda buka setiap hari.
+- **PW Chicken** (v3.12): bagian khusus dengan warna cerah dan menggugah selera. Slide layar penuh per saus (Paket Original), lalu poster per paket yang miring 3D, kartu pilihan saus, dan daftar ala carte. Detail di bagian *Perubahan v3.12*.
 - **Daftar menu lengkap** (53 item, 8 kategori): filter Semua/Minuman/Makanan, chip kategori, pencarian, tanda *Habis*.
 - **Detail menu**: ketuk baris menu untuk melihat deskripsi, bahan, dan tingkat rasa. Tombol *Lihat di 3D* muncul untuk minuman yang punya adegan 3D.
 - **Cara Pesan**: tiga langkah (lihat menu di tablet, pilih menu favorit, pesan ke kasir).
@@ -78,6 +79,8 @@ Semuanya ada di `index.html` (cari dengan Ctrl+F):
 | Deskripsi, bahan, rasa | `const DETAIL` |
 | Warna, kata raksasa, bahan melayang, gaya latar tiap rasa 3D | `const SCENE` |
 | Jam buka | `OPEN` dan `CLOSE` |
+| PW Chicken: slide saus (warna, kata raksasa, bahan melayang, foto) | `const PWS` |
+| PW Chicken: poster paket (harga, isi paket, warna, foto) | `const PWC` |
 | Teks Cara Pesan | `id="cara"` |
 
 **Penting:** daftar menu dan harga di website dan di sistem kasir harus sama. Setiap ada perubahan harga atau menu habis, ubah di keduanya.
@@ -133,8 +136,24 @@ git push
 - Foto Paket Jumbo diganti dengan versi tanpa latar buatan sendiri (`img/pwc-jumbo.webp`).
 
 **Perubahan v3.11 — PW Chicken versi slide + poster**
-- Slide layar penuh: **Paket Original dengan tiap saus** (Saus Cabai bawaan, Blackpaper, Keju, Hot Lava, Sambal Matah, Mentai). Setiap slide punya warna latar dan kata raksasa sendiri. Harga Original 20, dan saus selain Saus Cabai ditandai **+3**. Ganti slide lewat tombol nama saus, panah, geser jari, atau tombol panah keyboard.
+- Slide layar penuh: **Paket Original dengan tiap saus** (Saus Cabai bawaan, Blackpaper, Keju, Hot Lava, Sambal Matah, Mentai). Setiap slide punya warna latar dan kata raksasa sendiri. Harga tiap slide langsung ditulis total: Saus Cabai **20**, saus lain **23** (keterangan kecil "20 + 3, paket + saus"). Ganti slide lewat tombol nama saus, panah, geser jari, atau tombol panah keyboard.
 - Di bawahnya ada **poster per paket** (Original, Promo, Special, Jumbo) yang masuk bergantian dari kiri dan kanan saat discroll. Kartunya miring 3D mengikuti kursor atau jari, dan fotonya bergeser sedikit saat discroll.
 - Foto Paket Jumbo (drone view tanpa latar) ada di poster Jumbo: `img/pwc-jumbo.webp`. Slide lain menampilkan "Foto segera hadir" sampai fotonya dikirim ke Claude untuk dipasang.
 - Deskripsi singkat tiap saus di slide (mis. "Gurih lada hitam yang harum") masih contoh, silakan koreksi.
+- Ala carte ditambah **Nasi Putih 5**.
 
+**Perubahan v3.12 — PW Chicken dibuat jauh lebih menarik (gaya video referensi)**
+- **Warna PW Chicken kini cerah dan menggugah selera**, berbeda dari bagian lain yang tetap hijau alpukat–cokelat. Ini menggantikan latar hijau–cokelat dari v3.10. Tiap saus punya warna sendiri: Saus Cabai merah, Blackpaper cokelat gelap, Keju kuning, Hot Lava merah api, Sambal Matah hijau, Mentai oranye.
+- **Slide per saus**: latar penuh satu warna, kata raksasa bergaya 3D di belakang piring (piring menutupi bagian bawah hurufnya), bahan melayang yang ikut bergeser pelan (cabai, daun jeruk, lada hitam, keju, irisan bawang, serai, telur ikan), nomor besar, daftar isi paket, dan harga besar di kanan bawah (20 untuk Saus Cabai, 23 untuk saus lain, dengan keterangan kecil "20 paket + 3 saus"). Gerakkan kursor atau miringkan layar untuk melihat efek kedalamannya.
+- **Poster per paket** ditata ulang: kata raksasa terlihat di atas piring, stiker harga menempel di piring, angka besar bergaris di sisi kosong, dan kartu miring 3D mengikuti kursor. Tampilannya otomatis menyesuaikan lebar layar (desktop, tablet, HP).
+- Pita berjalan hitam bertuliskan keunggulan PW Chicken, lalu bagian gelap berisi **Tentang PW Chicken**, **Pilihan saus** (6 kartu; ketuk kartu untuk melompat ke slide saus itu), dan **Ala carte** (Ayam Crispy 15, Nasi Daun Jeruk 7, Nasi Putih 5, Telur Ceplok 5, Kerupuk 3).
+- Bagian Makanan & Cemilan kini menyambung dari bagian gelap PW Chicken dengan sudut membulat.
+- Huruf K tetap tidak dipakai di semua harga PW Chicken.
+- **Font Anton** (Google Fonts) dipakai untuk huruf raksasa PW Chicken. Butuh internet; kalau gagal dimuat, tampilan memakai font tebal cadangan dan ukuran hurufnya tetap menyesuaikan lebar.
+- Perbaikan teknis: nama kelas bahan melayang PW Chicken tidak lagi bentrok dengan bahan melayang di Menu 3D.
+
+**Cara memasang foto PW Chicken**
+1. Foto drone view, tanpa latar, PNG transparan, persegi, piring memenuhi bingkai. Pakai sudut dan jarak yang sama untuk semua saus.
+2. Simpan di folder `img/`, misalnya `pwc-saus-blackpaper.webp`.
+3. Di `index.html` cari `const PWS`, lalu isi `img:'pwc-saus-blackpaper.webp'` pada saus yang sesuai. Untuk poster, cari `const PWC`.
+4. Selama `img` masih kosong, slide menampilkan "Foto segera hadir". Saat ini hanya poster Paket Jumbo yang sudah memakai foto (`img/pwc-jumbo.webp`).
