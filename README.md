@@ -1,4 +1,4 @@
-# PW Coffee — Website Menu (v3.14, tampilan 3D)
+# PW Coffee — Website Menu (v3.15, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
 
@@ -170,6 +170,9 @@ git push
 - **Slide PW Chicken (bagian pertama): semua daun jeruk dihapus** dari keenam slide.
 - **Slide Mentai: bulatan oranye (telur ikan) dihapus.** Sebagai gantinya ada dua mangkuk saus krim di kiri dan kanan atas, ditambah satu di kanan bawah.
 - **Poster "4 paket. Semuanya kriuk." kembali memakai bahan lama** (cabai, keju, daun, bawang, lada gambar vektor). Foto bahan baru (cabai, telur, daun, dan lainnya) tidak dipakai di poster. Foto bahan baru hanya dipakai di slide saus dan kartu Pilihan saus.
+
+**Perubahan v3.15**
+- Poster paket tidak lagi memakai elemen cabai, daun, dan bawang. Yang tersisa hanya keju (Promo) dan lada (Jumbo). Poster Original dan Special kini tanpa bahan melayang.
 
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
