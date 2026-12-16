@@ -1,4 +1,4 @@
-# PW Coffee — Website Menu (v3.13, tampilan 3D)
+# PW Coffee — Website Menu (v3.14, tampilan 3D)
 
 Website menu untuk **PW COFFEE** (Semarang): HTML + CSS + JavaScript biasa, tanpa framework dan tanpa build.
 
@@ -160,11 +160,16 @@ git push
   - Keju: `keju-parut`, `keju-leleh`, `keju-saus`
   - Sambal Matah: `bawang-iris` (bawang merah), `serai`, `jeruk-nipis`
   - Mentai: `saus-krim` (saus krim kuning)
-  - Semua slide dan poster: `daun-kari` (daun jeruk) dan `telur` (poster yang berisi telur)
+  - `daun-kari` dan `telur` tidak dipakai lagi sejak v3.14 (filenya masih ada kalau mau dipakai lagi)
 - Foto yang **tidak dipakai** karena tidak ada di daftar saus: *barbecue sauce*, *bbq sauce*, *smoked paprika*, *golden butter sauce*. Foto *garlic fried* (hasil potongnya kurang rapi), *sambel matah* (mirip semangkuk sup), dan *sliced shallot lemongrass* (ada cipratan cat di latarnya) juga belum dipasang. Kalau mau saus BBQ, golden butter, atau salted egg ditambahkan ke menu, kabari saja.
 - Kartu **Pilihan saus** juga memakai foto bahan: botol lada (Blackpepper), keju leleh (Keju), cabai + sambal (Hot Lava), bawang + serai + jeruk nipis (Sambal Matah), saus krim (Mentai).
 - **Penjelasan ayam boneless crispy** ditambahkan di beberapa tempat: tulisan kecil di atas slide ("PW Chicken · Ayam Boneless Crispy"), kalimat di bawah judul poster, pita berjalan ("Ayam boneless crispy", "Tanpa tulang"), dan bagian **Tentang PW Chicken** (judul "Ayam boneless crispy yang renyah, nasi daun jeruk yang harum", penjelasan bahwa boneless berarti tanpa tulang, dan kartu "Boneless, tanpa tulang"). Nama menu di daftar isi paket dan ala carte tetap "Ayam crispy" supaya sama dengan menu di kasir.
 - Posisi bahan melayang digeser sedikit ke bawah supaya tidak tertutup menu atas, dan daun di depan piring dikecilkan di tablet dan HP supaya tidak menutupi ayam.
+
+**Perubahan v3.14**
+- **Slide PW Chicken (bagian pertama): semua daun jeruk dihapus** dari keenam slide.
+- **Slide Mentai: bulatan oranye (telur ikan) dihapus.** Sebagai gantinya ada dua mangkuk saus krim di kiri dan kanan atas, ditambah satu di kanan bawah.
+- **Poster "4 paket. Semuanya kriuk." kembali memakai bahan lama** (cabai, keju, daun, bawang, lada gambar vektor). Foto bahan baru (cabai, telur, daun, dan lainnya) tidak dipakai di poster. Foto bahan baru hanya dipakai di slide saus dan kartu Pilihan saus.
 
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.

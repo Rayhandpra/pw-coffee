@@ -1083,42 +1083,42 @@ const IC = {
 /* foto bahan dari Drive (latar sudah dipotong transparan): nama -> [lebar, tinggi] px */
 const PWIMG = {'keju-parut':[427,404],'keju-leleh':[370,520],'keju-saus':[492,562],'bawang-iris':[534,214],'lada-giling':[428,379],'lada-botol':[479,513],'lada-mill':[451,457],'daun-kari':[408,442],'telur':[534,451],'saus-krim':[404,314],'cabai-minyak':[435,465],'cabai-pasta':[420,512],'cabai-merah':[547,323],'jeruk-nipis':[467,418],'serai':[452,513]};
 /* dua daun di depan piring (dipakai semua slide) */
-const LF = [['daun-kari',28.5,38.5,6.2,-42,0,1.5,1],['daun-kari',66.5,43,5.4,36,0,1.3,1]];
+const LF = [];   /* daun jeruk di depan piring dihapus (permintaan pemilik, Dec 16) */
 
 const PWS = [
   { id:'cabai', sauce:'Saus Cabai', word:'CABAI', tag:'Saus bawaan Paket Original', extra:0, img:'', sc:[],
     t:{c1:'#f0502e',c2:'#6c0f06',w1:'#fff3e0',w2:'#ffc79a',wd:'#8c2412',ink:'#fff4e4',ac:'#ffd23f',ai:'#3a1406',sw:'#e8341c'},
-    fl:[['cabai-merah',.5,13,14,-14,0,1.1,0],['cabai-pasta',83,11,10.5,10,0,.8,0],['daun-kari',3.5,31,8,26,0,1.2,0],['daun-kari',90,35,7.5,-34,0,.9,0],...LF,['cabai-merah',-5,89,12,-12,4,2.2,1],['cabai-pasta',88,86,8.5,18,4,2,1],['daun-kari',19,12,3.6,22,2,.5,0]] },
+    fl:[['cabai-merah',.5,13,14,-14,0,1.1,0],['cabai-pasta',83,11,10.5,10,0,.8,0],['cabai-merah',-5,89,12,-12,4,2.2,1],['cabai-pasta',88,86,8.5,18,4,2,1]] },
   { id:'blackpepper', sauce:'Blackpepper', word:'BLACKPEPPER', tag:'Gurih lada hitam yang harum', extra:3, img:'', sc:['lada-botol'],
     t:{c1:'#5a4336',c2:'#120b08',w1:'#fff0d6',w2:'#d9b98a',wd:'#6b4c2c',ink:'#fff1de',ac:'#f2b63c',ai:'#241307',sw:'#2b211b'},
-    fl:[['lada-giling',.3,9.5,9.5,0,0,1.2,0],['lada-mill',90,9.5,8,-6,0,1,0],['daun-kari',1.8,31,7.2,26,0,1.1,0],['lada-botol',90.5,31,6,6,0,.9,0],...LF,['lada-giling',-6,88,11,0,4,2.2,1],['lada-mill',88,84,8.5,20,4,2,1],['lada-giling',17,11,3.2,40,2,.6,0]] },
+    fl:[['lada-giling',.3,9.5,9.5,0,0,1.2,0],['lada-mill',90,9.5,8,-6,0,1,0],['lada-botol',90.5,31,6,6,0,.9,0],['lada-giling',-6,88,11,0,4,2.2,1],['lada-mill',88,84,8.5,20,4,2,1],['lada-giling',17,11,3.2,40,2,.6,0]] },
   { id:'keju', sauce:'Keju', word:'KEJU', tag:'Gurih dan creamy', extra:3, img:'', sc:['keju-leleh'],
     t:{c1:'#ffd24a',c2:'#d9820a',w1:'#fffaf0',w2:'#ffe9a6',wd:'#b5690a',ink:'#3a1c08',ac:'#e2301c',ai:'#fff4e0',sw:'#ffc83a'},
-    fl:[['keju-parut',1,11.5,12.5,-10,0,1.1,0],['keju-leleh',85,11.5,7.5,10,0,.9,0],['daun-kari',3.5,33,7.5,26,0,1.2,0],['keju-saus',89.5,33,5.2,8,0,1,0],...LF,['daun-kari',-6,89,9.5,24,4,2.2,1],['keju-parut',86,87,9,-14,3,2,1]] },
+    fl:[['keju-parut',1,11.5,12.5,-10,0,1.1,0],['keju-leleh',85,11.5,7.5,10,0,.9,0],['keju-saus',89.5,33,5.2,8,0,1,0],['keju-parut',86,87,9,-14,3,2,1]] },
   { id:'hotlava', sauce:'Hot Lava', word:'HOT LAVA', tag:'Pedas yang meleleh', extra:3, img:'', sc:['cabai-pasta','cabai-merah'],
     t:{c1:'#f2381a',c2:'#3d0803',w1:'#fff1c6',w2:'#ffae3a',wd:'#8a1a08',ink:'#fff3e2',ac:'#ffd23f',ai:'#3a0e04',sw:'#d6281c'},
-    fl:[['cabai-pasta',.5,11,10.5,-12,0,1.1,0],['cabai-minyak',82,11,10,8,0,.8,0],['cabai-merah',88,34,7.5,-20,0,1.2,0],['daun-kari',4,34,7.5,30,0,1.2,0],...LF,['cabai-merah',-5,89,13,-12,4,2.2,1],['daun-kari',88,88,9,-20,4,2,1],['spark',17,30,2.6,0,0,1.5,0],['spark',77,28,2.2,0,0,1.2,0],['spark',24,52,1.8,0,0,1,0],['spark',72,60,2.4,0,0,1.6,0],['spark',34,22,1.6,0,0,1.2,0],['spark',63,24,1.8,0,0,1.3,0]] },
+    fl:[['cabai-pasta',.5,11,10.5,-12,0,1.1,0],['cabai-minyak',82,11,10,8,0,.8,0],['cabai-merah',88,34,7.5,-20,0,1.2,0],['cabai-merah',-5,89,13,-12,4,2.2,1],['spark',17,30,2.6,0,0,1.5,0],['spark',77,28,2.2,0,0,1.2,0],['spark',24,52,1.8,0,0,1,0],['spark',72,60,2.4,0,0,1.6,0],['spark',34,22,1.6,0,0,1.2,0],['spark',63,24,1.8,0,0,1.3,0]] },
   { id:'matah', sauce:'Sambal Matah', word:'MATAH', tag:'Segar, pedas, dan harum', extra:3, img:'', sc:['bawang-iris','serai','jeruk-nipis'],
     t:{c1:'#7dbb2e',c2:'#193508',w1:'#f8ffe2',w2:'#cfe88a',wd:'#2f5e12',ink:'#f6ffe6',ac:'#ffe45c',ai:'#26400a',sw:'#8ac43a'},
-    fl:[['bawang-iris',1,12.5,14.5,-8,0,1.1,0],['serai',85,11,8,14,0,.9,0],['jeruk-nipis',3,29,7.5,-8,0,1.2,0],['daun-kari',90,35,7.5,-30,0,.9,0],...LF,['bawang-iris',-5,90,11,6,4,2.2,1],['cabai-merah',87,88,10,-24,3,2,1]] },
+    fl:[['bawang-iris',1,12.5,14.5,-8,0,1.1,0],['serai',85,11,8,14,0,.9,0],['jeruk-nipis',3,29,7.5,-8,0,1.2,0],['bawang-iris',-5,90,11,6,4,2.2,1],['cabai-merah',87,88,10,-24,3,2,1]] },
   { id:'mentai', sauce:'Mentai', word:'MENTAI', tag:'Creamy gurih khas mentai', extra:3, img:'', sc:['saus-krim'],
     t:{c1:'#ff9f55',c2:'#a63a0e',w1:'#fffaf2',w2:'#ffd9bc',wd:'#9c4a14',ink:'#fff7ee',ac:'#fff0b8',ai:'#6a2a08',sw:'#ff8a3a'},
-    fl:[['saus-krim',1.5,11,11,-8,0,1.1,0],['roe',84,11.5,8,0,0,.9,0],['daun-kari',4,32,8,30,0,1.2,0],['daun-kari',90,34,7.5,-30,0,.9,0],...LF,['roe',-6,90,10.5,0,4,2.2,1],['saus-krim',86,88,9,14,3,2,1]] }
+    fl:[['saus-krim',1.5,11,11,-8,0,1.1,0],['saus-krim',85,12,8.5,10,0,.9,0],['saus-krim',86,88,9,14,3,2,1]] }
 ];
 const PWBASE = ['Ayam crispy','Nasi daun jeruk','Telur','Kerupuk'];
 const PWC = [
   { id:'original', n:'Paket Original', word:'ORIGINAL', p:20, tag:'Klasik, sederhana, kenyang', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus cabai','Kerupuk'], img:'',
     t:{c1:'#f0502e',c2:'#6c0f06',w1:'#fff3e0',w2:'#ffc79a',wd:'#8c2412',ink:'#fff4e4',ac:'#ffd23f',ai:'#3a1406'},
-    fl:[['cabai-merah',3,5.5,10,-14,0,1,0],['daun-kari',94.5,25,6.4,-28,0,1.1,0],['daun-kari',27,83,6,26,0,.9,0],['telur',38,81,8.5,8,0,1.8,1]] },
+    fl:[['chili',2,4,9,-18,0,1,0],['leaf',94.5,25,5.4,-28,0,1.1,0],['leaf',27,87,5,26,0,.9,0],['chili',41,90,7.5,160,3,1.8,1]] },
   { id:'promo', n:'Paket Promo', word:'PROMO', p:20, tag:'Paket + Es Teh', items:['Ayam crispy fillet','Nasi daun jeruk','Kerupuk','Es teh'], img:'',
     t:{c1:'#ffd24a',c2:'#dc8408',w1:'#fffaf0',w2:'#ffe9a6',wd:'#b5690a',ink:'#3a1c08',ac:'#e2301c',ai:'#fff4e0'},
-    fl:[['jeruk-nipis',3,5.5,9,-10,0,1,0],['daun-kari',94.5,25,6.4,-26,0,1.1,0],['daun-kari',6,83,6,30,0,.9,0],['serai',38,78,6.4,14,0,1.6,1]] },
+    fl:[['cheese',3,3,8.5,-12,0,1,0],['leaf',94.5,25,5.4,-26,0,1.1,0],['leaf',6,86,5,30,0,.9,0],['cheese',40,91,6.4,14,2,1.6,1]] },
   { id:'special', n:'Paket Special', word:'SPECIAL', p:27, tag:'Saus pilihan + Es Teh', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus pilihan','Kerupuk','Es teh'], img:'',
     t:{c1:'#7dbb2e',c2:'#193508',w1:'#f8ffe2',w2:'#cfe88a',wd:'#2f5e12',ink:'#f6ffe6',ac:'#ffe45c',ai:'#26400a'},
-    fl:[['cabai-merah',3,5.5,10,-18,0,1,0],['daun-kari',94.5,25,6.4,-28,0,1.1,0],['daun-kari',28,83,5.8,28,0,.9,0],['telur',38,81,8.5,6,0,1.7,1]] },
+    fl:[['chili',3,4,8,-22,0,1,0],['leaf',94.5,25,5.4,-28,0,1.1,0],['leaf',28,86,4.8,28,0,.9,0],['onion',42,90,6.2,0,3,1.7,1]] },
   { id:'jumbo', n:'Paket Jumbo', word:'JUMBO', p:34, tag:'Ayam crispy double', items:['Ayam crispy double','Nasi daun jeruk','Telur ceplok','Saus pilihan','Kerupuk'], img:'pwc-jumbo.webp',
     t:{c1:'#5a3a2b',c2:'#140907',w1:'#ffe9c4',w2:'#ffb44a',wd:'#7a3a08',ink:'#fff0dc',ac:'#ff7a2f',ai:'#2a1005'},
-    fl:[['lada-giling',3,5.5,8.5,0,0,1,0],['daun-kari',94.5,25,6.4,-28,0,1.1,0],['daun-kari',6,83,6,30,0,.9,0],['cabai-merah',36,81,9,-10,0,1.8,1]] }
+    fl:[['pepper',3,6,3.6,0,0,1,0],['pepper',8,14,2.4,0,1,.7,0],['leaf',94.5,25,5.4,-28,0,1.1,0],['leaf',6,86,5,30,0,.9,0],['chili',40,90,8,165,3,1.8,1]] }
 ];
 
 /* ---------- latar kreatif per karakter menu (SVG prosedural, ringan) ---------- */
