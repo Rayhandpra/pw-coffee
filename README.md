@@ -181,6 +181,12 @@ git push
 - Perbaikan kecil: tombol "Lihat di 3D" tidak lagi muncul di menu yang tidak punya adegan 3D.
 - Menambah foto menu lain: simpan sebagai `img/cup-<nama-menu>.webp` (besar) dan `img/th-<nama-menu>.webp` (kecil), nama dengan huruf kecil dan tanda hubung, lalu tambahkan nama menunya ke `HAS_IMG` di `index.html`.
 
+**Perubahan v3.17**
+- **Foto Kentang Goreng Original diganti** dengan foto baru (kentang dan saus sambal).
+- **Varian saus baru: Sweet Chili** (23, +3 untuk saus), sekarang ada 7 slide saus. Foto lama di slide Cabai (ayam dengan sweet chili) dipindah ke Sweet Chili.
+- **Foto baru (ayam dengan sachet sambal) dipasang di slide Saus Cabai (20) dan poster Paket Original.**
+- **Semua tulisan "pesan ke kasir" dihapus**, termasuk bagian "Cara Pesan" beserta tautannya di menu atas dan footer, catatan di bawah daftar menu, dan catatan di jendela detail menu.
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).

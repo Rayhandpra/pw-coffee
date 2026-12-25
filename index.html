@@ -775,7 +775,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 <header id="nav" class="nav">
   <a class="brand" href="#beranda" aria-label="PW Coffee, ke atas"><img src="img/logo-pw-96.png" alt="" width="44" height="44"><span><b>PW COFFEE</b><small>Coffee • Food &amp; Chill</small></span></a>
   <nav id="links" class="links" aria-label="Navigasi utama">
-    <a href="#beranda">Menu 3D</a><a href="#menu">Minuman</a><a href="#pwchicken">PW Chicken</a><a href="#makanan">Makanan</a><a href="#cara">Cara Pesan</a><a href="#kunjungi">Kunjungi Kami</a>
+    <a href="#beranda">Menu 3D</a><a href="#menu">Minuman</a><a href="#pwchicken">PW Chicken</a><a href="#makanan">Makanan</a><a href="#kunjungi">Kunjungi Kami</a>
   </nav>
   <div id="status" class="status"><i></i><span id="statusTxt">…</span></div>
   <button id="burger" class="burger" aria-label="Buka menu navigasi" aria-expanded="false"><i></i></button>
@@ -821,7 +821,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
   <div class="wrap">
     <div class="mh rv"><span class="eyebrow">Daftar Minuman</span><h2>Semua minuman PW Coffee</h2>
       <p>Pilih kategori, cari nama minuman, atau ketuk sebuah menu untuk melihat bahan dan rasanya.</p>
-      <a class="onote" href="#cara"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M10.5 18h3"/></svg><span>Mau pesan? Sebutkan pilihanmu langsung ke <b>kasir</b>.</span></a></div>
+      </div>
     <div class="legend rv" aria-label="Cara membaca menu">
       <div><b class="sm">R · L</b><p><strong>Reg dan Large</strong>Dua ukuran gelas. Harganya berjajar dalam satu baris.</p></div>
       <div><b class="sm">LRG</b><p><strong>Large only</strong>Matcha Series hanya tersedia ukuran Large.</p></div>
@@ -910,19 +910,6 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
   </div>
 </section>
 
-<section id="cara" class="cara">
-  <div class="wrap">
-    <div class="mh rv"><span class="eyebrow">Cara Pesan</span><h2>Pilih di tablet, pesan ke kasir</h2>
-      <p>Tablet di depan kasir menampilkan website ini. Lihat dan pilih menu favoritmu, lalu sebutkan pesananmu langsung ke kasir.</p></div>
-    <ol class="steps rv">
-      <li><span class="sn">1</span><div class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M10.5 18h3"/></svg></div><b>Lihat menu di tablet</b><p>Geser dan ketuk menu di tablet depan kasir. Ada foto, bahan, rasa, dan harganya.</p></li>
-      <li><span class="sn">2</span><div class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l-1 16H8z"/><path d="M6 8h12"/></svg></div><b>Pilih menu favoritmu</b><p>Tentukan minuman dan makanan yang kamu mau, termasuk ukuran dan jumlahnya.</p></li>
-      <li><span class="sn">3</span><div class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div><b>Pesan ke kasir</b><p>Sebutkan pesananmu langsung ke kasir, lalu kasir yang memprosesnya.</p></li>
-    </ol>
-    <p class="cnote rv">Membuka web ini dari HP? Lihat dulu menunya di sini, lalu pesan langsung ke kasir saat sudah sampai di kafe.</p>
-  </div>
-</section>
-
 <section id="kunjungi" class="visit">
   <div class="wrap">
     <div class="vals rv">
@@ -949,7 +936,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 <footer class="foot"><div class="wrap">
   <div class="fin"><img src="img/logo-pw-360.png" alt="Logo PW Coffee" width="84" height="84">
     <div><h3>PW Coffee</h3><p>Coffee • Food &amp; Chill · Est. 2021</p></div>
-    <nav aria-label="Footer"><a href="#beranda">Menu 3D</a><a href="#menu">Minuman</a><a href="#pwchicken">PW Chicken</a><a href="#makanan">Makanan</a><a href="#cara">Cara Pesan</a><a href="#kunjungi">Kunjungi Kami</a></nav></div>
+    <nav aria-label="Footer"><a href="#beranda">Menu 3D</a><a href="#menu">Minuman</a><a href="#pwchicken">PW Chicken</a><a href="#makanan">Makanan</a><a href="#kunjungi">Kunjungi Kami</a></nav></div>
   <p class="copy"><span>© 2026 PW Coffee, Semarang</span><span>Harga dalam ribuan (K)</span></p>
 </div></footer>
 
@@ -958,7 +945,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
   <div class="dgrid">
     <div class="dimg" id="dimg"></div>
     <div class="dtx"><span class="catpill" id="dcat"></span><h3 id="dname"></h3><div class="dpr" id="dpr"></div>
-      <p id="ddesc"></p><h4>Bahan</h4><ul id="dings"></ul><div id="dmeters"></div><p class="dnote">Pesan langsung ke kasir, ya.</p>
+      <p id="ddesc"></p><h4>Bahan</h4><ul id="dings"></ul><div id="dmeters"></div>
       <a class="cta" id="d3d" href="#beranda" hidden>Lihat di 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></a></div>
   </div>
 </dialog>
@@ -1110,6 +1097,9 @@ const PWS = [
   { id:'hotlava', sauce:'Hot Lava', word:'HOT LAVA', tag:'Pedas yang meleleh', extra:3, img:'', sc:['cabai-pasta','cabai-merah'],
     t:{c1:'#f2381a',c2:'#3d0803',w1:'#fff1c6',w2:'#ffae3a',wd:'#8a1a08',ink:'#fff3e2',ac:'#ffd23f',ai:'#3a0e04',sw:'#d6281c'},
     fl:[['cabai-pasta',.5,11,10.5,-12,0,1.1,0],['cabai-minyak',82,11,10,8,0,.8,0],['cabai-merah',88,34,7.5,-20,0,1.2,0],['cabai-merah',-5,89,13,-12,4,2.2,1],['spark',17,30,2.6,0,0,1.5,0],['spark',77,28,2.2,0,0,1.2,0],['spark',24,52,1.8,0,0,1,0],['spark',72,60,2.4,0,0,1.6,0],['spark',34,22,1.6,0,0,1.2,0],['spark',63,24,1.8,0,0,1.3,0]] },
+  { id:'sweetchili', sauce:'Sweet Chili', word:'SWEET CHILI', tag:'Manis, pedas, dan lengket', extra:3, img:'pwc-sweetchili.webp', sc:['cabai-merah'],
+    t:{c1:'#ec4a6e',c2:'#560a24',w1:'#fff1f0',w2:'#ffc2c8',wd:'#8f1c3c',ink:'#fff3f1',ac:'#ffd23f',ai:'#40101a',sw:'#d8274a'},
+    fl:[['cabai-merah',.5,13,13,-14,0,1.1,0],['cabai-pasta',84,11,9.5,10,0,.8,0],['cabai-merah',-5,89,12,-12,4,2.2,1],['cabai-pasta',88,86,8.5,18,4,2,1]] },
   { id:'matah', sauce:'Sambal Matah', word:'MATAH', tag:'Segar, pedas, dan harum', extra:3, img:'', sc:['bawang-iris','serai','jeruk-nipis'],
     t:{c1:'#7dbb2e',c2:'#193508',w1:'#f8ffe2',w2:'#cfe88a',wd:'#2f5e12',ink:'#f6ffe6',ac:'#ffe45c',ai:'#26400a',sw:'#8ac43a'},
     fl:[['bawang-iris',1,12.5,14.5,-8,0,1.1,0],['serai',85,11,8,14,0,.9,0],['jeruk-nipis',3,29,7.5,-8,0,1.2,0],['bawang-iris',-5,90,11,6,4,2.2,1],['cabai-merah',87,88,10,-24,3,2,1]] },
