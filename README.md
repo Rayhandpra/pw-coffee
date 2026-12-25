@@ -163,7 +163,7 @@ git push
   - `daun-kari` dan `telur` tidak dipakai lagi sejak v3.14 (filenya masih ada kalau mau dipakai lagi)
 - Foto yang **tidak dipakai** karena tidak ada di daftar saus: *barbecue sauce*, *bbq sauce*, *smoked paprika*, *golden butter sauce*. Foto *garlic fried* (hasil potongnya kurang rapi), *sambel matah* (mirip semangkuk sup), dan *sliced shallot lemongrass* (ada cipratan cat di latarnya) juga belum dipasang. Kalau mau saus BBQ, golden butter, atau salted egg ditambahkan ke menu, kabari saja.
 - Kartu **Pilihan saus** juga memakai foto bahan: botol lada (Blackpepper), keju leleh (Keju), cabai + sambal (Hot Lava), bawang + serai + jeruk nipis (Sambal Matah), saus krim (Mentai).
-- **Penjelasan ayam boneless crispy** ditambahkan di beberapa tempat: tulisan kecil di atas slide ("PW Chicken · Ayam Boneless Crispy"), kalimat di bawah judul poster, pita berjalan ("Ayam boneless crispy", "Tanpa tulang"), dan bagian **Tentang PW Chicken** (judul "Ayam boneless crispy yang renyah, nasi daun jeruk yang harum", penjelasan bahwa boneless berarti tanpa tulang, dan kartu "Boneless, tanpa tulang"). Nama menu di daftar isi paket dan ala carte tetap "Ayam crispy" supaya sama dengan menu di kasir.
+- **Penjelasan ayam boneless crispy** ditambahkan di beberapa tempat: tulisan kecil di atas slide ("PW Chicken · Boneless Crispy Chicken"), kalimat di bawah judul poster, pita berjalan ("Ayam boneless crispy", "Tanpa tulang"), dan bagian **Tentang PW Chicken** (judul "Ayam boneless crispy yang renyah, nasi daun jeruk yang harum", penjelasan bahwa boneless berarti tanpa tulang, dan kartu "Boneless, tanpa tulang"). Nama menu di daftar isi paket dan ala carte tetap "Ayam crispy" supaya sama dengan menu di kasir.
 - Posisi bahan melayang digeser sedikit ke bawah supaya tidak tertutup menu atas, dan daun di depan piring dikecilkan di tablet dan HP supaya tidak menutupi ayam.
 
 **Perubahan v3.14**
@@ -174,6 +174,13 @@ git push
 **Perubahan v3.15**
 - Poster paket tidak lagi memakai elemen cabai, daun, dan bawang. Yang tersisa hanya keju (Promo) dan lada (Jumbo). Poster Original dan Special kini tanpa bahan melayang.
 
+**Perubahan v3.16**
+- **Semua deskripsi PW Chicken kini memakai "boneless crispy chicken"** (sebelumnya "ayam boneless crispy"): tulisan kecil di atas slide, kalimat di bawah judul poster, judul dan paragraf "tentang", serta pita berjalan.
+- **22 foto menu baru dari Google Drive dipasang** (latar putih dipotong jadi transparan): Hot Caffe Latte, Kopi Robusta, Kopi Tubruk (diganti), Hot Americano, Jahe Madu, Wedang Uwuh, Wedang Serai Lemon, Jahe Susu, Nasi Goreng Special (diganti), Nasi Goreng Hainan, Nasi Ayam Katsu, Nasi Ayam Geprek, Chicken Salted Egg, Chicken Teriyaki Rice, Mie Creamy Chicken, Mie Kuah / Goreng Special (2 foto: Goreng dan Kuah), Cheesy Fries, Sosis Kentang, Tempe Mendoan, Pisang Goreng Keju, Snack Platter, Kentang Goreng Original.
+- **Foto PW Chicken dipasang**: poster Original, Promo, Special; slide Saus Cabai (memakai foto Original dengan sweet chili), Keju, dan Mentai. Tiap foto memakai file `img/pwc-<nama>.webp`.
+- Perbaikan kecil: tombol "Lihat di 3D" tidak lagi muncul di menu yang tidak punya adegan 3D.
+- Menambah foto menu lain: simpan sebagai `img/cup-<nama-menu>.webp` (besar) dan `img/th-<nama-menu>.webp` (kecil), nama dengan huruf kecil dan tanda hubung, lalu tambahkan nama menunya ke `HAS_IMG` di `index.html`.
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
@@ -183,4 +190,4 @@ git push
 1. Foto drone view, tanpa latar, PNG transparan, persegi, piring memenuhi bingkai. Pakai sudut dan jarak yang sama untuk semua saus.
 2. Simpan di folder `img/`, misalnya `pwc-saus-blackpepper.webp`.
 3. Di `index.html` cari `const PWS`, lalu isi `img:'pwc-saus-blackpepper.webp'` pada saus yang sesuai. Untuk poster, cari `const PWC`.
-4. Selama `img` masih kosong, slide menampilkan "Foto segera hadir". Saat ini hanya poster Paket Jumbo yang sudah memakai foto (`img/pwc-jumbo.webp`).
+4. Selama `img` masih kosong, slide menampilkan "Foto segera hadir". Saat ini foto sudah terpasang di 4 poster paket dan 3 slide saus (Cabai, Keju, Mentai). Slide Blackpepper, Hot Lava, dan Sambal Matah masih menunggu foto.

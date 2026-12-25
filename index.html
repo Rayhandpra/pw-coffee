@@ -292,7 +292,11 @@ dialog.detail{border:0;padding:0;margin:auto;width:min(820px,calc(100vw - 28px))
 dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 .dgrid{display:grid;grid-template-columns:.9fr 1.1fr}
 .dimg{display:grid;place-items:center;padding:30px;background:radial-gradient(70% 70% at 50% 50%,#fff8,transparent),var(--tl);min-height:340px}
-.dimg img{max-height:360px;width:auto;filter:drop-shadow(0 22px 20px rgba(30,18,10,.35))}
+.dimg img{max-height:360px;max-width:100%;width:auto;filter:drop-shadow(0 22px 20px rgba(30,18,10,.35))}
+.dpair{display:flex;gap:14px;align-items:flex-end;justify-content:center;width:100%}
+.dpair figure{margin:0;flex:1 1 0;min-width:0;text-align:center}
+.dpair img{max-height:230px;width:100%;object-fit:contain}
+.dpair figcaption{margin-top:8px;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--ink2)}
 .dimg .big{width:120px;height:120px;border-radius:34px;background:rgba(255,255,255,.55);display:grid;place-items:center;color:var(--t)}
 .dimg .big svg{width:56px;height:56px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .dimg small{display:block;margin-top:12px;font-size:12.5px;color:var(--ink2);text-align:center}
@@ -385,6 +389,8 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 .hrs-days span.off{background:rgba(51,36,26,.09);color:var(--ink2);text-decoration:line-through;opacity:.8}
 .hrs-days span.today{box-shadow:0 0 0 2px var(--avo-d)}
 .hrs-all b{color:#a4412b}
+
+.cta[hidden]{display:none}
 
 /* ============================================================
    PW Chicken — gaya poster vivid (slide per saus, poster per paket)
@@ -833,7 +839,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 <section id="pwchicken" class="pwc" aria-label="PW Chicken">
   <div class="pwc-stage" id="pwcStage" tabindex="0" aria-roledescription="carousel" aria-label="Paket Original dengan pilihan saus">
     <div id="pwcSlides"></div>
-    <p class="pwc-eb"><i></i>PW Chicken · Ayam Boneless Crispy<i></i></p>
+    <p class="pwc-eb"><i></i>PW Chicken · Boneless Crispy Chicken<i></i></p>
     <div class="pwc-ctl">
       <button class="pwc-arr" id="pwcPrev" aria-label="Saus sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pwc-dots" id="pwcDots" role="tablist" aria-label="Pilih saus"></div>
@@ -841,14 +847,14 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
     </div>
   </div>
 
-  <div class="pwc-marq" aria-hidden="true"><div class="mq"><div class="mq-row"><span>Ayam boneless crispy</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Tanpa tulang</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Nasi daun jeruk</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Kriuk tahan lama</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>5 pilihan saus</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Bahan berkualitas</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Rasa lezat</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg></div><div class="mq-row"><span>Ayam boneless crispy</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Tanpa tulang</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Nasi daun jeruk</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Kriuk tahan lama</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>5 pilihan saus</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Bahan berkualitas</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Rasa lezat</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg></div></div></div>
+  <div class="pwc-marq" aria-hidden="true"><div class="mq"><div class="mq-row"><span>Boneless crispy chicken</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Tanpa tulang</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Nasi daun jeruk</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Kriuk tahan lama</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>5 pilihan saus</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Bahan berkualitas</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Rasa lezat</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg></div><div class="mq-row"><span>Boneless crispy chicken</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Tanpa tulang</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Nasi daun jeruk</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Kriuk tahan lama</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>5 pilihan saus</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Bahan berkualitas</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg><span>Rasa lezat</span><svg class="mq-b" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-burst"/></svg></div></div></div>
 
   <div class="pwc-pos">
     <div class="wrap">
       <div class="pp-head rv">
         <span class="pp-eb">PW Chicken · Pilih paketmu</span>
         <h2>4 paket.<br>Semuanya <em>kriuk.</em></h2>
-        <p>Semua paket memakai <strong>ayam boneless crispy</strong>: ayam tanpa tulang yang digoreng renyah, dengan nasi daun jeruk yang harum. Dari paket hemat sampai ayam double.</p>
+        <p>Semua paket memakai <strong>boneless crispy chicken</strong>: ayam tanpa tulang yang digoreng renyah, dengan nasi daun jeruk yang harum. Dari paket hemat sampai ayam double.</p>
       </div>
       <div id="pwcPosters" class="pwc-posters"></div>
     </div>
@@ -859,8 +865,8 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
       <div class="pm-about rv">
         <div>
           <span class="pp-eb">Tentang PW Chicken</span>
-          <h2>Ayam <em>boneless crispy</em> yang renyah, nasi daun jeruk yang harum.</h2>
-          <p><strong>PW Chicken adalah ayam boneless crispy.</strong> Boneless artinya tanpa tulang: daging ayam digoreng renyah dan kriuk, jadi enak dimakan tanpa ribet. Dipadukan dengan Nasi Daun Jeruk yang aromatik serta pilihan saus spesial yang menggugah selera.</p>
+          <h2><em>Boneless crispy chicken</em> yang renyah, nasi daun jeruk yang harum.</h2>
+          <p><strong>PW Chicken adalah boneless crispy chicken.</strong> Boneless artinya tanpa tulang: daging ayam digoreng renyah dan kriuk, jadi enak dimakan tanpa ribet. Dipadukan dengan Nasi Daun Jeruk yang aromatik serta pilihan saus spesial yang menggugah selera.</p>
         </div>
         <ul class="pm-feat">
           <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5z"/><path d="M3.5 20.5l17-17"/></svg></span>Boneless, tanpa tulang</li>
@@ -1056,8 +1062,14 @@ const DETAIL = {
 };
 
 /* foto: nama menu -> kunci file di folder img/ (cup-<kunci>.webp dan th-<kunci>.webp) */
-const IMG = (n) => n.toLowerCase().replace(/ /g, '-');
-const HAS_IMG = new Set(['Kopi Tubruk', 'Nasi Goreng Special']);   // foto asli; cup 3D otomatis ditambah dari SCENE
+const IMG = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const HAS_IMG = new Set(['Kopi Tubruk', 'Nasi Goreng Special', 'Kopi Robusta', 'Hot Americano', 'Hot Caffe Latte',
+  'Jahe Madu', 'Wedang Uwuh', 'Wedang Serai Lemon', 'Jahe Susu',
+  'Nasi Goreng Hainan', 'Nasi Ayam Katsu', 'Nasi Ayam Geprek', 'Chicken Salted Egg', 'Chicken Teriyaki Rice',
+  'Mie Creamy Chicken', 'Mie Kuah / Goreng Special',
+  'Cheesy Fries', 'Sosis Kentang', 'Tempe Mendoan', 'Pisang Goreng Keju', 'Snack Platter', 'Kentang Goreng Original']);
+/* menu dengan dua foto di detail: nama -> [[kunci file, label], ...] (file img/cup-<kunci>.webp) */
+const IMG2 = { 'Mie Kuah / Goreng Special': [['mie-kuah-goreng-special', 'Goreng'], ['mie-kuah-goreng-special-kuah', 'Kuah']] };   // foto asli; cup 3D otomatis ditambah dari SCENE
 
 /* ikon (stroke 24x24) */
 const IC = {
@@ -1086,13 +1098,13 @@ const PWIMG = {'keju-parut':[427,404],'keju-leleh':[370,520],'keju-saus':[492,56
 const LF = [];   /* daun jeruk di depan piring dihapus (permintaan pemilik, Dec 16) */
 
 const PWS = [
-  { id:'cabai', sauce:'Saus Cabai', word:'CABAI', tag:'Saus bawaan Paket Original', extra:0, img:'', sc:[],
+  { id:'cabai', sauce:'Saus Cabai', word:'CABAI', tag:'Saus bawaan Paket Original', extra:0, img:'pwc-original.webp', sc:[],
     t:{c1:'#f0502e',c2:'#6c0f06',w1:'#fff3e0',w2:'#ffc79a',wd:'#8c2412',ink:'#fff4e4',ac:'#ffd23f',ai:'#3a1406',sw:'#e8341c'},
     fl:[['cabai-merah',.5,13,14,-14,0,1.1,0],['cabai-pasta',83,11,10.5,10,0,.8,0],['cabai-merah',-5,89,12,-12,4,2.2,1],['cabai-pasta',88,86,8.5,18,4,2,1]] },
   { id:'blackpepper', sauce:'Blackpepper', word:'BLACKPEPPER', tag:'Gurih lada hitam yang harum', extra:3, img:'', sc:['lada-botol'],
     t:{c1:'#5a4336',c2:'#120b08',w1:'#fff0d6',w2:'#d9b98a',wd:'#6b4c2c',ink:'#fff1de',ac:'#f2b63c',ai:'#241307',sw:'#2b211b'},
     fl:[['lada-giling',.3,9.5,9.5,0,0,1.2,0],['lada-mill',90,9.5,8,-6,0,1,0],['lada-botol',90.5,31,6,6,0,.9,0],['lada-giling',-6,88,11,0,4,2.2,1],['lada-mill',88,84,8.5,20,4,2,1],['lada-giling',17,11,3.2,40,2,.6,0]] },
-  { id:'keju', sauce:'Keju', word:'KEJU', tag:'Gurih dan creamy', extra:3, img:'', sc:['keju-leleh'],
+  { id:'keju', sauce:'Keju', word:'KEJU', tag:'Gurih dan creamy', extra:3, img:'pwc-keju.webp', sc:['keju-leleh'],
     t:{c1:'#ffd24a',c2:'#d9820a',w1:'#fffaf0',w2:'#ffe9a6',wd:'#b5690a',ink:'#3a1c08',ac:'#e2301c',ai:'#fff4e0',sw:'#ffc83a'},
     fl:[['keju-parut',1,11.5,12.5,-10,0,1.1,0],['keju-leleh',85,11.5,7.5,10,0,.9,0],['keju-saus',89.5,33,5.2,8,0,1,0],['keju-parut',86,87,9,-14,3,2,1]] },
   { id:'hotlava', sauce:'Hot Lava', word:'HOT LAVA', tag:'Pedas yang meleleh', extra:3, img:'', sc:['cabai-pasta','cabai-merah'],
@@ -1101,19 +1113,19 @@ const PWS = [
   { id:'matah', sauce:'Sambal Matah', word:'MATAH', tag:'Segar, pedas, dan harum', extra:3, img:'', sc:['bawang-iris','serai','jeruk-nipis'],
     t:{c1:'#7dbb2e',c2:'#193508',w1:'#f8ffe2',w2:'#cfe88a',wd:'#2f5e12',ink:'#f6ffe6',ac:'#ffe45c',ai:'#26400a',sw:'#8ac43a'},
     fl:[['bawang-iris',1,12.5,14.5,-8,0,1.1,0],['serai',85,11,8,14,0,.9,0],['jeruk-nipis',3,29,7.5,-8,0,1.2,0],['bawang-iris',-5,90,11,6,4,2.2,1],['cabai-merah',87,88,10,-24,3,2,1]] },
-  { id:'mentai', sauce:'Mentai', word:'MENTAI', tag:'Creamy gurih khas mentai', extra:3, img:'', sc:['saus-krim'],
+  { id:'mentai', sauce:'Mentai', word:'MENTAI', tag:'Creamy gurih khas mentai', extra:3, img:'pwc-mentai.webp', sc:['saus-krim'],
     t:{c1:'#ff9f55',c2:'#a63a0e',w1:'#fffaf2',w2:'#ffd9bc',wd:'#9c4a14',ink:'#fff7ee',ac:'#fff0b8',ai:'#6a2a08',sw:'#ff8a3a'},
     fl:[['saus-krim',1.5,11,11,-8,0,1.1,0],['saus-krim',85,12,8.5,10,0,.9,0],['saus-krim',86,88,9,14,3,2,1]] }
 ];
 const PWBASE = ['Ayam crispy','Nasi daun jeruk','Telur','Kerupuk'];
 const PWC = [
-  { id:'original', n:'Paket Original', word:'ORIGINAL', p:20, tag:'Klasik, sederhana, kenyang', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus cabai','Kerupuk'], img:'',
+  { id:'original', n:'Paket Original', word:'ORIGINAL', p:20, tag:'Klasik, sederhana, kenyang', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus cabai','Kerupuk'], img:'pwc-original.webp',
     t:{c1:'#f0502e',c2:'#6c0f06',w1:'#fff3e0',w2:'#ffc79a',wd:'#8c2412',ink:'#fff4e4',ac:'#ffd23f',ai:'#3a1406'},
     fl:[] },
-  { id:'promo', n:'Paket Promo', word:'PROMO', p:20, tag:'Paket + Es Teh', items:['Ayam crispy fillet','Nasi daun jeruk','Kerupuk','Es teh'], img:'',
+  { id:'promo', n:'Paket Promo', word:'PROMO', p:20, tag:'Paket + Es Teh', items:['Ayam crispy fillet','Nasi daun jeruk','Kerupuk','Es teh'], img:'pwc-promo.webp',
     t:{c1:'#ffd24a',c2:'#dc8408',w1:'#fffaf0',w2:'#ffe9a6',wd:'#b5690a',ink:'#3a1c08',ac:'#e2301c',ai:'#fff4e0'},
     fl:[['cheese',3,3,8.5,-12,0,1,0],['cheese',40,91,6.4,14,2,1.6,1]] },
-  { id:'special', n:'Paket Special', word:'SPECIAL', p:27, tag:'Saus pilihan + Es Teh', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus pilihan','Kerupuk','Es teh'], img:'',
+  { id:'special', n:'Paket Special', word:'SPECIAL', p:27, tag:'Saus pilihan + Es Teh', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus pilihan','Kerupuk','Es teh'], img:'pwc-special.webp',
     t:{c1:'#7dbb2e',c2:'#193508',w1:'#f8ffe2',w2:'#cfe88a',wd:'#2f5e12',ink:'#f6ffe6',ac:'#ffe45c',ai:'#26400a'},
     fl:[] },
   { id:'jumbo', n:'Paket Jumbo', word:'JUMBO', p:34, tag:'Ayam crispy double', items:['Ayam crispy double','Nasi daun jeruk','Telur ceplok','Saus pilihan','Kerupuk'], img:'pwc-jumbo.webp',
@@ -1677,7 +1689,7 @@ function openDetail(name) {
   const f = findItem(name); if (!f) return;
   const { c, it } = f, d = DETAIL[name] || ['', '', null];
   dl.className = 'detail tone-' + c.tone;
-  $('#dimg').innerHTML = hasImg(name) ? `<img src="${cupSrc(name)}" alt="${esc(name)}">` : `<div><div class="big">${ico(c.ic)}</div><small>Foto segera hadir</small></div>`;
+  $('#dimg').innerHTML = IMG2[name] ? `<div class="dpair">${IMG2[name].map(([k, l]) => `<figure><img src="img/cup-${k}.webp" alt="${esc(name)} ${l}"><figcaption>${l}</figcaption></figure>`).join('')}</div>` : hasImg(name) ? `<img src="${cupSrc(name)}" alt="${esc(name)}">` : `<div><div class="big">${ico(c.ic)}</div><small>Foto segera hadir</small></div>`;
   $('#dcat').textContent = c.t; $('#dname').textContent = name;
   $('#dpr').innerHTML = priceText(c, it).map(x => { const [l, v] = x.split('|'); return `<span>${l === 'Harga' ? 'Harga' : l}<b>${v}</b>K</span>`; }).join('') + (it.out ? '<span>Sedang habis</span>' : '');
   $('#ddesc').textContent = d[0];
