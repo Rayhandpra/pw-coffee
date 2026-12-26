@@ -202,6 +202,9 @@ git push
 **Perubahan v3.21**
 - **Es teh di poster Paket Promo dan Paket Special diganti** dengan foto Iced Tea dari daftar minuman (gelas PW Coffee).
 
+**Perubahan v3.22**
+- **Skala rasa (Manis, Kuat, Creamy) dihapus** dari tampilan 3D dan jendela detail menu.
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).

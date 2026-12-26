@@ -820,7 +820,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 <section id="menu" class="menu" data-list="minuman">
   <div class="wrap">
     <div class="mh rv"><span class="eyebrow">Daftar Minuman</span><h2>Semua minuman PW Coffee</h2>
-      <p>Pilih kategori, cari nama minuman, atau ketuk sebuah menu untuk melihat bahan dan rasanya.</p>
+      <p>Pilih kategori, cari nama minuman, atau ketuk sebuah menu untuk melihat bahannya.</p>
       </div>
     <div class="legend rv" aria-label="Cara membaca menu">
       <div><b class="sm">R · L</b><p><strong>Reg dan Large</strong>Dua ukuran gelas. Harganya berjajar dalam satu baris.</p></div>
@@ -1261,7 +1261,7 @@ const rangeOf = c => {
 const hasImg = n => !!SCENE[n] || HAS_IMG.has(n);
 const cupSrc = n => `img/cup-${IMG(n)}.webp`, thSrc = n => `img/th-${IMG(n)}.webp`;
 const priceText = (c, it) => c.cols.map((l, i) => it.p[i] !== null ? `${l === 'Harga' ? 'Harga' : l}|${it.p[i]}` : null).filter(Boolean);
-const metersHTML = t => t ? LABELS.map((l, i) => `<div class="meter"><span>${l}</span><span class="dots5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= t[i] ? 'on' : ''}"></i>`).join('')}</span></div>`).join('') : '';
+const metersHTML = t => false ? LABELS.map((l, i) => `<div class="meter"><span>${l}</span><span class="dots5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= t[i] ? 'on' : ''}"></i>`).join('')}</span></div>`).join('') : '';
 
 /* ---------- adegan 3D ---------- */
 const TABS = [{ id: 'matcha', t: 'Matcha Series' }, { id: 'icecoffee', t: 'Ice Coffee' }, { id: 'non', t: 'Non Coffee' }];
@@ -1331,7 +1331,7 @@ function paintScene(i) {
   $('#prices').innerHTML = priceText(sc.c, sc.it).map(x => { const [l, v] = x.split('|'); return `<div class="pr"><small>${l}</small><b>${v}</b><em>K</em></div>`; }).join('') + (sc.it.out ? '<span class="gone-tag">Sedang habis</span>' : '');
   const cta = $('#cta'); cta.dataset.go = sc.c.id; cta.dataset.item = sc.name;
   $('#ings').innerHTML = d[1].split('|').map(x => `<li>${esc(x)}</li>`).join('');
-  $('#meters').innerHTML = metersHTML(d[2]); $('#mh').style.display = d[2] ? '' : 'none';
+  $('#meters').innerHTML = metersHTML(d[2]); $('#mh').style.display = 'none';
   const info = $('#info'); info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
   const spec = $('#spec'); spec.classList.remove('swap'); void spec.offsetWidth; spec.classList.add('swap');
   $('#idx').textContent = `${pad2(i + 1)} / ${pad2(N)}`;
