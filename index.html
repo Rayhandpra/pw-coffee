@@ -1051,7 +1051,7 @@ const DETAIL = {
 /* foto: nama menu -> kunci file di folder img/ (cup-<kunci>.webp dan th-<kunci>.webp) */
 const IMG = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const HAS_IMG = new Set(['Kopi Tubruk', 'Nasi Goreng Special', 'Kopi Robusta', 'Hot Americano', 'Hot Caffe Latte',
-  'Jahe Madu', 'Wedang Uwuh', 'Wedang Serai Lemon', 'Jahe Susu',
+  'Jahe Madu', 'Wedang Uwuh', 'Wedang Serai Lemon', 'Jahe Susu', 'Teh Rempah',
   'Nasi Goreng Hainan', 'Nasi Ayam Katsu', 'Nasi Ayam Geprek', 'Chicken Salted Egg', 'Chicken Teriyaki Rice',
   'Mie Creamy Chicken', 'Mie Kuah / Goreng Special',
   'Cheesy Fries', 'Sosis Kentang', 'Tempe Mendoan', 'Pisang Goreng Keju', 'Snack Platter', 'Kentang Goreng Original']);
@@ -1088,7 +1088,7 @@ const PWS = [
   { id:'cabai', sauce:'Saus Cabai', word:'CABAI', tag:'Saus bawaan Paket Original', extra:0, img:'pwc-original.webp', sc:[],
     t:{c1:'#f0502e',c2:'#6c0f06',w1:'#fff3e0',w2:'#ffc79a',wd:'#8c2412',ink:'#fff4e4',ac:'#ffd23f',ai:'#3a1406',sw:'#e8341c'},
     fl:[['cabai-merah',.5,13,14,-14,0,1.1,0],['cabai-pasta',83,11,10.5,10,0,.8,0],['cabai-merah',-5,89,12,-12,4,2.2,1],['cabai-pasta',88,86,8.5,18,4,2,1]] },
-  { id:'blackpepper', sauce:'Blackpepper', word:'BLACKPEPPER', tag:'Gurih lada hitam yang harum', extra:3, img:'', sc:['lada-botol'],
+  { id:'blackpepper', sauce:'Blackpepper', word:'BLACKPEPPER', tag:'Gurih lada hitam yang harum', extra:3, img:'pwc-blackpepper.webp', sc:['lada-botol'],
     t:{c1:'#5a4336',c2:'#120b08',w1:'#fff0d6',w2:'#d9b98a',wd:'#6b4c2c',ink:'#fff1de',ac:'#f2b63c',ai:'#241307',sw:'#2b211b'},
     fl:[['lada-giling',.3,9.5,9.5,0,0,1.2,0],['lada-mill',90,9.5,8,-6,0,1,0],['lada-botol',90.5,31,6,6,0,.9,0],['lada-giling',-6,88,11,0,4,2.2,1],['lada-mill',88,84,8.5,20,4,2,1],['lada-giling',17,11,3.2,40,2,.6,0]] },
   { id:'keju', sauce:'Keju', word:'KEJU', tag:'Gurih dan creamy', extra:3, img:'pwc-keju.webp', sc:['keju-leleh'],

@@ -187,6 +187,11 @@ git push
 - **Foto baru (ayam dengan sachet sambal) dipasang di slide Saus Cabai (20) dan poster Paket Original.**
 - **Semua tulisan "pesan ke kasir" dihapus**, termasuk bagian "Cara Pesan" beserta tautannya di menu atas dan footer, catatan di bawah daftar menu, dan catatan di jendela detail menu.
 
+**Perubahan v3.18**
+- **Penghapusan background dibuat ulang secara menyeluruh** untuk semua foto menu dan PW Chicken yang baru: sisa putih, abu-abu bayangan, dan tepi putih di sekitar piring, cangkir, gelas, dan poster dibuang (kantong kerupuk putih dan bibir cangkir tetap utuh). Setiap foto diperiksa di atas latar hijau gelap supaya sisa putih kelihatan.
+- **Slide Saus Blackpepper (23) kini ada fotonya** (`img/pwc-blackpepper.webp`).
+- **Teh Rempah (15K) kini ada fotonya** (`img/cup-teh-rempah.webp` dan `img/th-teh-rempah.webp`).
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
@@ -196,4 +201,4 @@ git push
 1. Foto drone view, tanpa latar, PNG transparan, persegi, piring memenuhi bingkai. Pakai sudut dan jarak yang sama untuk semua saus.
 2. Simpan di folder `img/`, misalnya `pwc-saus-blackpepper.webp`.
 3. Di `index.html` cari `const PWS`, lalu isi `img:'pwc-saus-blackpepper.webp'` pada saus yang sesuai. Untuk poster, cari `const PWC`.
-4. Selama `img` masih kosong, slide menampilkan "Foto segera hadir". Saat ini foto sudah terpasang di 4 poster paket dan 3 slide saus (Cabai, Keju, Mentai). Slide Blackpepper, Hot Lava, dan Sambal Matah masih menunggu foto.
+4. Selama `img` masih kosong, slide menampilkan "Foto segera hadir". Saat ini foto sudah terpasang di 4 poster paket dan 5 slide saus (Cabai, Blackpepper, Keju, Sweet Chili, Mentai). Slide Hot Lava dan Sambal Matah masih menunggu foto.
