@@ -199,6 +199,9 @@ git push
 **Perubahan v3.20**
 - **Foto baru dipasang**: Mie Chili Chicken, Chicken Black Pepper Rice, dan Nasi Ayam Sambal Matah (foto dari file "nasi ayam geprek.png" di Drive yang isinya sambal matah). Sekarang semua menu makanan sudah punya foto.
 
+**Perubahan v3.21**
+- **Es teh di poster Paket Promo dan Paket Special diganti** dengan foto Iced Tea dari daftar minuman (gelas PW Coffee).
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
