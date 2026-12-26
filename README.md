@@ -196,6 +196,9 @@ git push
 - **Menu yang habis dihapus**: Hot Butterscotch, Hot Vanilla Latte, Hot Cappuccino, Hot Mocaccino, Kunyit Asam, Pentol Kriwil.
 - **Urutan menu dari harga termurah di atas** di setiap kategori (misalnya Non Coffee mulai Le Minerale lalu Iced Tea, Menu Nasi mulai Nasi Goreng Hainan, Menu Mie mulai Mie Kuah / Goreng Special, Cemilan mulai Kentang Goreng Original).
 
+**Perubahan v3.20**
+- **Foto baru dipasang**: Mie Chili Chicken, Chicken Black Pepper Rice, dan Nasi Ayam Sambal Matah (foto dari file "nasi ayam geprek.png" di Drive yang isinya sambal matah). Sekarang semua menu makanan sudah punya foto.
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
