@@ -192,6 +192,10 @@ git push
 - **Slide Saus Blackpepper (23) kini ada fotonya** (`img/pwc-blackpepper.webp`).
 - **Teh Rempah (15K) kini ada fotonya** (`img/cup-teh-rempah.webp` dan `img/th-teh-rempah.webp`).
 
+**Perubahan v3.19**
+- **Menu yang habis dihapus**: Hot Butterscotch, Hot Vanilla Latte, Hot Cappuccino, Hot Mocaccino, Kunyit Asam, Pentol Kriwil.
+- **Urutan menu dari harga termurah di atas** di setiap kategori (misalnya Non Coffee mulai Le Minerale lalu Iced Tea, Menu Nasi mulai Nasi Goreng Hainan, Menu Mie mulai Mie Kuah / Goreng Special, Cemilan mulai Kentang Goreng Original).
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
