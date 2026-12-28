@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PW Coffee — Coffee, Food &amp; Chill | Semarang</title>
-<meta name="description" content="Menu PW Coffee Semarang Barat: matcha, kopi, nasi, mie, dan cemilan. Lihat minuman dalam 3D. Buka setiap hari 10.00–23.00 WIB.">
+<meta name="description" content="Menu PW Coffee Semarang Barat: matcha, kopi, nasi, mie, dan cemilan. Lihat minuman dalam 3D. Buka Selasa–Minggu 10.00–23.00, Senin 10.00–17.00 WIB.">
 <meta name="theme-color" content="#6f8a3d">
 <meta property="og:title" content="PW Coffee — Coffee, Food &amp; Chill">
-<meta property="og:description" content="Menu lengkap PW Coffee, Semarang Barat. Buka setiap hari 10.00–23.00 WIB.">
+<meta property="og:description" content="Menu lengkap PW Coffee, Semarang Barat. Buka Selasa–Minggu 10.00–23.00, Senin 10.00–17.00 WIB.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/logo-pw-360.png">
 <link rel="icon" type="image/png" href="img/logo-pw-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anton&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "PW Coffee", "description": "PW Coffee, Coffee, Food & Chill di Semarang Barat.", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Puspowarno Selatan III No.63, Salamanmloyo", "addressLocality": "Semarang", "addressRegion": "Jawa Tengah", "postalCode": "50149", "addressCountry": "ID"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "23:00"}], "sameAs": ["https://instagram.com/pwcoffee.smg"], "foundingDate": "2021"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "PW Coffee", "description": "PW Coffee, Coffee, Food & Chill di Semarang Barat.", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Puspowarno Selatan III No.63, Salamanmloyo", "addressLocality": "Semarang", "addressRegion": "Jawa Tengah", "postalCode": "50149", "addressCountry": "ID"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "23:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday"], "opens": "10:00", "closes": "17:00"}], "sameAs": ["https://instagram.com/pwcoffee.smg"], "foundingDate": "2021"}</script>
 <style>
 :root{
   --cream:#f6f0e0; --paper:#fffcf3; --oat:#ebe1c8; --ink:#33241a; --ink2:#6b5646;
@@ -391,6 +391,13 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 .hrs-all b{color:#a4412b}
 
 .cta[hidden]{display:none}
+
+.bs{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 9px 3px 7px;border-radius:99px;background:linear-gradient(135deg,#ffd23f,#f0a21c);color:#4a2b07;font:800 10.5px var(--sans,inherit);letter-spacing:.07em;text-transform:uppercase;vertical-align:2px;white-space:nowrap;box-shadow:0 2px 6px rgba(240,162,28,.35)}
+.bs svg{width:12px;height:12px;fill:currentColor}
+#name .bs,#dname .bs{font-size:12px;padding:5px 12px 5px 9px;vertical-align:middle;letter-spacing:.09em}
+#name .bs{margin-left:14px;font-size:13px}
+.bs-pp{margin:0 0 10px;display:flex;width:max-content;font-size:12px}
+.hrs-days .half{position:relative}.hrs-days .half:after{content:"17.00";display:block;font-size:9px;opacity:.7;margin-top:1px}
 
 /* ============================================================
    PW Chicken — gaya poster vivid (slide per saus, poster per paket)
@@ -800,8 +807,8 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
     <a class="cta" id="cta" href="#menu" data-go="all">Lihat di daftar menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 
-  <aside class="spec" id="spec" aria-label="Bahan dan rasa">
-    <h2>Bahan</h2><ul id="ings"></ul>
+  <aside class="spec" id="spec" aria-label="Ingredients">
+    <h2>Ingredients</h2><ul id="ings"></ul>
     <h2 id="mh">Rasa</h2><div id="meters"></div>
   </aside>
 
@@ -820,7 +827,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 <section id="menu" class="menu" data-list="minuman">
   <div class="wrap">
     <div class="mh rv"><span class="eyebrow">Daftar Minuman</span><h2>Semua minuman PW Coffee</h2>
-      <p>Pilih kategori, cari nama minuman, atau ketuk sebuah menu untuk melihat bahannya.</p>
+      <p>Pilih kategori, cari nama minuman, atau ketuk sebuah menu to see its ingredients.</p>
       </div>
     <div class="legend rv" aria-label="Cara membaca menu">
       <div><b class="sm">R · L</b><p><strong>Reg dan Large</strong>Dua ukuran gelas. Harganya berjajar dalam satu baris.</p></div>
@@ -884,7 +891,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
           <div class="alc-paper">
             <div class="pm-h"><h3>Ala carte</h3><span>tanpa nasi</span></div>
             <ul>
-              <li><span>Ayam Crispy</span><i></i><b>15</b></li>
+              <li><span>Ayam PW</span><i></i><b>15</b></li>
               <li><span>Nasi Daun Jeruk</span><i></i><b>7</b></li>
               <li><span>Nasi Putih</span><i></i><b>5</b></li>
               <li><span>Telur Ceplok</span><i></i><b>5</b></li>
@@ -896,6 +903,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
     </div>
   </div>
 </section>
+
 
 <section id="makanan" class="menu menu-food" data-list="makanan">
   <div class="wrap">
@@ -921,7 +929,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
       <div class="hrs-wrap"><div id="dial" class="hrs" aria-live="polite"></div></div>
       <div class="vtx">
         <span class="eyebrow">Kunjungi Kami</span>
-        <h2>Buka Selasa sampai Minggu, 10.00 – 23.00 WIB.</h2>
+        <h2>Selasa – Minggu 10.00 – 23.00 WIB, Senin 10.00 – 17.00 WIB.</h2>
         <address>Jl. Puspowarno Selatan III No.63, Salamanmloyo, Semarang Barat, Semarang 50149</address>
         <div class="vbtn">
           <a class="cta" href="https://www.google.com/maps/search/?api=1&query=PW+Coffee+Jl.+Puspowarno+Selatan+III+No.63+Semarang" target="_blank" rel="noopener">Buka di Google Maps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -945,7 +953,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
   <div class="dgrid">
     <div class="dimg" id="dimg"></div>
     <div class="dtx"><span class="catpill" id="dcat"></span><h3 id="dname"></h3><div class="dpr" id="dpr"></div>
-      <p id="ddesc"></p><h4>Bahan</h4><ul id="dings"></ul><div id="dmeters"></div>
+      <p id="ddesc"></p><h4>Ingredients</h4><ul id="dings"></ul><div id="dmeters"></div>
       <a class="cta" id="d3d" href="#beranda" hidden>Lihat di 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></a></div>
   </div>
 </dialog>
@@ -959,9 +967,10 @@ const SCENE = {"Ice Matcha Latte": {"word": "MATCHA", "scene": ["#C3D27E", "#8DA
    DETAIL = data DUMMY sementara (deskripsi, bahan, rasa) — ganti bila sudah ada data asli
    DETAIL[nama] = ['deskripsi', 'bahan1|bahan2|...', [manis, kuat, creamy] (1-5) atau null]
    ============================================================ */
-const OPEN = 10, CLOSE = 23;           // jam buka WIB
+const BEST = new Set(['Ice Matcha Latte','Matcha Cocoa Brown','Hot Caffe Latte','Butterscotch','Ice Chocolate','Lychee Tea','Wedang Serai Lemon','Chicken Salted Egg','Nasi Goreng Special','Vanilla Cloud','Mie Creamy Chicken','Pisang Goreng Keju']);
+const OPEN = 10, CLOSE = 23, CLOSE_MON = 17;           // jam buka WIB
 const MENU = [
-  { id:'matcha', t:'Matcha Series', short:'Matcha', grp:'minuman', tone:'matcha', ic:'leaf', cols:['Large'], note:'Cup Large only', items:[
+  { id:'matcha', t:'Matcha Series', short:'Matcha', grp:'minuman', tone:'matcha', ic:'leaf', cols:['Large'], note:'Large size only', items:[
     ['Ice Matcha Latte',17],['Matcha Caramel Milk',17],['Coconut Matcha Latte',17],['Matcha Honey Latte',17],
     ['Matcha Cocoa Brown',18] ]},
   { id:'icecoffee', t:'Ice Coffee', short:'Ice Coffee', grp:'minuman', tone:'coffee', ic:'iced', cols:['Reg','Large'], items:[
@@ -969,86 +978,81 @@ const MENU = [
     ['Coconut Latte',16,19],['Pandan Latte',16,19],['Sea Salt Caramel',16,19],['Vanilla Cloud',16,19],['Creamy Aren',16,19] ]},
   { id:'hot', t:'Hot Coffee', short:'Hot Coffee', grp:'minuman', tone:'coffee', ic:'cup', cols:['Reg'], items:[
     ['Kopi Tubruk',10],['Kopi Robusta',10],['Hot Americano',12],['Hot Caffe Latte',17] ]},
-  { id:'non', t:'Non Coffee', short:'Non Coffee', grp:'minuman', tone:'matcha', ic:'glass', cols:['Harga'], items:[
+  { id:'non', t:'Non Coffee', short:'Non Coffee', grp:'minuman', tone:'matcha', ic:'glass', cols:['Price'], items:[
     ['Le Minerale',5],['Iced Tea',5],['Lemon Tea',12],['Lychee Tea',15],['Ice Thai Tea',15],['Ice Chocolate',17] ]},
-  { id:'rempah', t:'Minuman Rempah', short:'Rempah', grp:'minuman', tone:'food', ic:'drop', cols:['Harga'], full:true, items:[
+  { id:'rempah', t:'Minuman Rempah', short:'Rempah', grp:'minuman', tone:'food', ic:'drop', cols:['Price'], full:true, items:[
     ['Wedang Uwuh',12],['Jahe Susu',12],['Jahe Madu',15],['Wedang Serai Lemon',15],['Teh Rempah',15] ]},
-  { id:'nasi', t:'Menu Nasi', short:'Nasi', grp:'makanan', tone:'food', ic:'bowl', cols:['Harga'], full:true, items:[
+  { id:'nasi', t:'Menu Nasi', short:'Nasi', grp:'makanan', tone:'food', ic:'bowl', cols:['Price'], full:true, items:[
     ['Nasi Goreng Hainan',20],['Nasi Goreng Special',22],['Nasi Ayam Sambal Matah',22],['Nasi Ayam Geprek',22],['Chicken Black Pepper Rice',23],
     ['Chicken Teriyaki Rice',23],['Chicken Salted Egg',25],['Nasi Ayam Katsu',25] ]},
-  { id:'mie', t:'Menu Mie', short:'Mie', grp:'makanan', tone:'food', ic:'noodle', cols:['Harga'], items:[
+  { id:'mie', t:'Menu Mie', short:'Mie', grp:'makanan', tone:'food', ic:'noodle', cols:['Price'], items:[
     ['Mie Kuah / Goreng Special',20],['Mie Chili Chicken',22],['Mie Creamy Chicken',23] ]},
-  { id:'cemilan', t:'Cemilan Favorit', short:'Cemilan', grp:'makanan', tone:'coffee', ic:'fries', cols:['Harga'], items:[
+  { id:'cemilan', t:'Cemilan Favorit', short:'Cemilan', grp:'makanan', tone:'coffee', ic:'fries', cols:['Price'], items:[
     ['Kentang Goreng Original',15],['Tempe Mendoan',15],['Pisang Goreng Keju',18],['Cheesy Fries',20],['Sosis Kentang',20],
     ['Snack Platter',25] ]}
 ];
 
 const DETAIL = {
   /* Matcha Series */
-  'Ice Matcha Latte':['Matcha premium dikocok dingin bersama susu. Lembut, sedikit pahit, dan manis secukupnya.','Gula|Es batu|Susu|Matcha',[3,4,4]],
-  'Matcha Caramel Milk':['Matcha susu dengan sirup caramel. Manis legit dengan aroma teh hijau.','Sirup caramel|Es batu|Susu|Matcha',[4,3,4]],
-  'Coconut Matcha Latte':['Matcha dingin dengan sirup dan susu coconut. Segar dan wangi tropis.','Sirup coconut|Es batu|Susu coconut|Matcha',[3,3,4]],
-  'Matcha Honey Latte':['Matcha latte dengan madu murni. Manisnya ringan dan terasa natural.','Madu|Es batu|Susu|Matcha',[3,3,4]],
-  'Matcha Cocoa Brown':['Matcha bertemu cokelat pekat, ditutup saus cokelat di atasnya.','Matcha|Susu segar|Saus cokelat|Bubuk kakao',[4,3,4]],
+  'Ice Matcha Latte':['Premium matcha shaken cold with milk. Smooth, lightly bitter, and just sweet enough.','Sugar|Ice|Milk|Matcha',[3,4,4]],
+  'Matcha Caramel Milk':['Matcha milk with caramel syrup. Rich and sweet with a green tea aroma.','Caramel syrup|Ice|Milk|Matcha',[4,3,4]],
+  'Coconut Matcha Latte':['Iced matcha with coconut syrup and coconut milk. Fresh with a tropical aroma.','Coconut syrup|Ice|Coconut milk|Matcha',[3,3,4]],
+  'Matcha Honey Latte':['Matcha latte with pure honey. Lightly sweet and naturally smooth.','Honey|Ice|Milk|Matcha',[3,3,4]],
+  'Matcha Cocoa Brown':['Matcha meets rich chocolate, topped with chocolate sauce.','Matcha|Fresh milk|Chocolate sauce|Cocoa powder',[4,3,4]],
   /* Ice Coffee */
-  'Coffee Latte':['Kopi dengan susu. Rasa kopi seimbang, lembut, dan creamy.','Gula|Es batu|Susu|Kopi',[3,3,4]],
-  'Brown Sugar':['Kopi susu dengan brown sugar yang meleleh di dinding gelas.','Brown sugar|Es batu|Susu|Kopi',[4,3,4]],
-  'Butterscotch':['Kopi susu dengan sirup butterscotch. Beraroma mentega karamel yang hangat.','Sirup butterscotch|Es batu|Susu|Kopi',[4,3,4]],
-  'Vanilla Latte':['Kopi susu dengan sirup vanila. Lembut, wangi, dan tidak terlalu manis.','Sirup vanila|Es batu|Susu|Kopi',[3,3,4]],
-  'Americano':['Kopi dan air dingin tanpa susu. Pilihan untuk pencinta kopi murni.','Kopi|Air|Es batu',[1,5,1]],
-  'Coconut Latte':['Kopi susu dengan susu kelapa. Gurih manis dengan wangi tropis.','Espresso|Susu kelapa|Gula cair|Serutan kelapa',[3,3,4]],
-  'Pandan Latte':['Kopi susu dengan sirup pandan. Wangi khas jajanan Nusantara.','Espresso|Susu segar|Sirup pandan|Es batu',[3,3,4]],
-  'Sea Salt Caramel':['Kopi susu dengan sirup salted dan whipped cream di atasnya. Perpaduan manis dan gurih.','Sirup salted|Es batu|Susu|Kopi|Whipped cream',[4,3,4]],
-  'Vanilla Cloud':['Kopi susu vanila dengan whipped cream tebal selembut awan.','Sirup vanila|Es batu|Susu|Kopi|Whipped cream',[3,3,5]],
-  'Creamy Aren':['Kopi susu gula aren. Legit, creamy, dan favorit untuk nongkrong.','Gula aren|Es batu|Susu|Kopi|Creamy aren',[4,3,5]],
+  'Coffee Latte':['Coffee with milk. Balanced coffee flavor, smooth and creamy.','Sugar|Ice|Milk|Coffee',[3,3,4]],
+  'Brown Sugar':['Milk coffee with brown sugar melting down the sides of the glass.','Brown sugar|Ice|Milk|Coffee',[4,3,4]],
+  'Butterscotch':['Milk coffee with butterscotch syrup. A warm buttery caramel aroma.','Butterscotch syrup|Ice|Milk|Coffee',[4,3,4]],
+  'Vanilla Latte':['Milk coffee with vanilla syrup. Smooth, fragrant, and not too sweet.','Vanilla syrup|Ice|Milk|Coffee',[3,3,4]],
+  'Americano':['Coffee and cold water, no milk. For pure coffee lovers.','Coffee|Water|Ice',[1,5,1]],
+  'Coconut Latte':['Milk coffee with coconut milk. Savory-sweet with a tropical aroma.','Espresso|Coconut milk|Liquid sugar|Shredded coconut',[3,3,4]],
+  'Pandan Latte':['Milk coffee with pandan syrup. The classic scent of Indonesian sweets.','Espresso|Fresh milk|Pandan syrup|Ice',[3,3,4]],
+  'Sea Salt Caramel':['Milk coffee with salted syrup topped with whipped cream. Sweet meets savory.','Salted syrup|Ice|Milk|Coffee|Whipped cream',[4,3,4]],
+  'Vanilla Cloud':['Vanilla milk coffee with thick, cloud-soft whipped cream.','Vanilla syrup|Ice|Milk|Coffee|Whipped cream',[3,3,5]],
+  'Creamy Aren':['Palm sugar milk coffee. Rich, creamy, and a favorite for hanging out.','Palm sugar|Ice|Milk|Coffee|Creamy aren',[4,3,5]],
   /* Hot Coffee */
-  'Kopi Tubruk':['Kopi hitam seduh tradisional dengan ampas yang mengendap. Pekat dan hangat.','Kopi bubuk|Air panas|Gula (opsional)',[2,5,1]],
-  'Kopi Robusta':['Biji robusta diseduh panas. Pahit tegas dengan aroma kuat.','Kopi robusta|Air panas',[1,5,1]],
-  'Hot Americano':['Espresso dengan air panas, bersih dan ringan.','Espresso|Air panas',[1,4,1]],
-  'Hot Caffe Latte':['Espresso dengan susu steam dan lapisan foam halus.','Espresso|Susu steam|Foam',[3,3,5]],
-  'Hot Butterscotch':['Latte panas dengan saus butterscotch.','Espresso|Susu steam|Saus butterscotch',[4,3,4]],
-  'Hot Vanilla Latte':['Latte panas dengan sirup vanila yang wangi.','Espresso|Susu steam|Sirup vanila',[3,3,4]],
-  'Hot Cappuccino':['Espresso dengan susu steam dan foam tebal. Kopi lebih terasa.','Espresso|Susu steam|Foam tebal',[2,4,4]],
-  'Hot Mocaccino':['Kopi, cokelat, dan susu steam dalam satu cangkir hangat.','Espresso|Cokelat|Susu steam|Foam',[4,3,4]],
+  'Kopi Tubruk':['Traditional black coffee brewed with the grounds left in. Bold and warm.','Ground coffee|Hot water|Sugar (optional)',[2,5,1]],
+  'Kopi Robusta':['Robusta beans brewed hot. Bold bitterness with a strong aroma.','Robusta coffee|Hot water',[1,5,1]],
+  'Hot Americano':['Espresso with hot water. Clean and light.','Espresso|Hot water',[1,4,1]],
+  'Hot Caffe Latte':['Espresso with steamed milk and a fine layer of foam.','Espresso|Steamed milk|Foam',[3,3,5]],
   /* Non Coffee */
-  'Lemon Tea':['Teh dingin dengan sirup lemon dan lemon. Segar dengan asam manis yang pas.','Sirup lemon|Gula|Teh|Es batu|Lemon',[3,1,1]],
-  'Lychee Tea':['Teh dingin dengan sirup lychee dan buah lychee. Manis segar dan wangi.','Sirup lychee|Gula|Teh|Es batu|Lychee',[4,1,1]],
-  'Ice Chocolate':['Cokelat pekat dengan susu dingin. Manis dan creamy.','Gula|Cokelat|Susu|Es batu',[4,2,4]],
-  'Iced Tea':['Teh seduh dingin yang segar dengan manis yang pas. Teman paling pas untuk makan.','Teh|Gula|Es batu',[3,2,1]],
-  'Le Minerale':['Air mineral dalam kemasan botol, disajikan dingin dan menyegarkan.','Air mineral',null],
-  'Ice Thai Tea':['Teh Thai dengan susu. Manis, wangi rempah, dan dingin.','Gula|Thai tea|Es batu|Susu',[4,3,4]],
-  /* Minuman Rempah */
-  'Jahe Madu':['Wedang jahe dengan madu. Hangat di tenggorokan dan manis alami.','Jahe|Madu|Air',[3,4,1]],
-  'Wedang Uwuh':['Minuman tradisional rempah dengan secang dan jahe, disajikan hangat.','Wedang uwuh',[3,3,1]],
-  'Wedang Serai Lemon':['Seduhan serai dan lemon yang segar dan menenangkan.','Serai|Lemon|Jahe|Gula',[3,3,1]],
-  'Jahe Susu':['Jahe hangat dengan susu. Lembut dan menghangatkan badan.','Jahe|Susu|Gula|Air',[3,3,4]],
-  'Teh Rempah':['Teh dengan kayu manis, cengkeh, dan jahe. Wangi dan hangat.','Teh|Kayu manis|Cengkeh|Jahe',[2,3,1]],
-  'Kunyit Asam':['Jamu kunyit asam yang segar dengan rasa manis asam.','Kunyit|Asam jawa|Gula aren',[3,2,1]],
-  /* Menu Nasi */
-  'Nasi Goreng Special':['Nasi goreng bumbu khas dengan telur mata sapi, kerupuk, serta irisan tomat, timun, dan selada.','Nasi|Telur mata sapi|Kerupuk|Tomat, timun, selada',null],
-  'Nasi Goreng Hainan':['Nasi goreng gurih beraroma kaldu ayam, disajikan dengan kerupuk dan timun.','Nasi|Kaldu ayam|Kerupuk|Timun',null],
-  'Nasi Ayam Sambal Matah':['Nasi dengan ayam goreng dan sambal matah segar dari serai dan bawang.','Nasi|Ayam goreng|Sambal matah|Lalapan',null],
-  'Nasi Ayam Geprek':['Ayam krispi digeprek dengan sambal bawang pedas, ditemani nasi hangat.','Nasi|Ayam krispi|Sambal bawang|Lalapan',null],
-  'Nasi Ayam Katsu':['Ayam katsu renyah dengan saus katsu dan mayones di atas nasi hangat.','Nasi|Ayam katsu|Saus katsu|Mayones',null],
-  'Chicken Salted Egg':['Ayam krispi berbalut saus telur asin yang gurih dan creamy.','Nasi|Ayam krispi|Saus telur asin|Daun kari',null],
-  'Chicken Black Pepper Rice':['Ayam tumis saus lada hitam dengan bawang bombay di atas nasi.','Nasi|Ayam|Saus lada hitam|Bawang bombay',null],
-  'Chicken Teriyaki Rice':['Ayam dengan saus teriyaki manis gurih dan taburan wijen.','Nasi|Ayam|Saus teriyaki|Wijen',null],
-  /* Menu Mie */
-  'Mie Creamy Chicken':['Mie dengan ayam dan saus krim gurih, ditaburi nori.','Mie|Ayam|Saus krim|Nori',null],
-  'Mie Chili Chicken':['Mie dengan ayam dan saus cabai pedas manis.','Mie|Ayam|Saus cabai|Sayuran',null],
-  'Mie Kuah / Goreng Special':['Mie kuah atau goreng dengan telur dan sayuran, bumbu spesial dapur PW.','Mie|Telur|Sayuran|Bumbu spesial',null],
-  /* Cemilan */
-  'Cheesy Fries':['Kentang goreng dengan saus keju dan taburan keju.','Kentang|Saus keju|Bubuk keju',null],
-  'Sosis Kentang':['Sosis dan kentang goreng, cocok untuk dimakan bersama.','Sosis|Kentang goreng|Saus sambal',null],
-  'Tempe Mendoan':['Tempe tipis berbalut tepung bumbu, digoreng setengah matang, dengan sambal kecap.','Tempe|Tepung bumbu|Sambal kecap',null],
-  'Pisang Goreng Keju':['Pisang goreng renyah dengan keju parut dan susu kental manis.','Pisang|Keju|Susu kental manis',null],
-  'Snack Platter':['Piring camilan campur untuk berbagi: nugget, kentang, dan lainnya.','Nugget|Kentang goreng|Sosis|Saus',null],
-  'Kentang Goreng Original':['Kentang goreng renyah dengan garam, disajikan dengan saus sambal.','Kentang|Garam|Saus sambal',null],
-  'Pentol Kriwil':['Pentol goreng dengan bumbu pedas manis.','Pentol|Bumbu pedas manis|Saus sambal',null]
+  'Lemon Tea':['Iced tea with lemon syrup and fresh lemon. Refreshing with a balanced sweet-sour taste.','Lemon syrup|Sugar|Tea|Ice|Lemon',[3,1,1]],
+  'Lychee Tea':['Iced tea with lychee syrup and lychee fruit. Sweet, fresh, and fragrant.','Lychee syrup|Sugar|Tea|Ice|Lychee',[4,1,1]],
+  'Ice Chocolate':['Rich chocolate with cold milk. Sweet and creamy.','Sugar|Chocolate|Milk|Ice',[4,2,4]],
+  'Iced Tea':['Freshly brewed iced tea with just the right sweetness. The perfect partner for a meal.','Tea|Sugar|Ice',[3,2,1]],
+  'Le Minerale':['Bottled mineral water, served cold and refreshing.','Mineral water',null],
+  'Ice Thai Tea':['Thai tea with milk. Sweet, spiced, and cold.','Sugar|Thai tea|Ice|Milk',[4,3,4]],
+  /* Herbal Drinks */
+  'Jahe Madu':['Ginger wedang with honey. Warms the throat, naturally sweet.','Ginger|Honey|Water',[3,4,1]],
+  'Wedang Uwuh':['A traditional herbal drink with sappanwood and ginger, served warm.','Wedang uwuh herbs',[3,3,1]],
+  'Wedang Serai Lemon':['A fresh and calming brew of lemongrass and lemon.','Lemongrass|Lemon|Ginger|Sugar',[3,3,1]],
+  'Jahe Susu':['Warm ginger with milk. Smooth and comforting.','Ginger|Milk|Sugar|Water',[3,3,4]],
+  'Teh Rempah':['Tea with cinnamon, cloves, and ginger. Fragrant and warm.','Tea|Cinnamon|Cloves|Ginger',[2,3,1]],
+  /* Rice Dishes */
+  'Nasi Goreng Special':['House-spiced fried rice with a sunny-side-up egg, crackers, and slices of tomato, cucumber, and lettuce.','Rice|Sunny-side-up egg|Crackers|Tomato, cucumber, lettuce',null],
+  'Nasi Goreng Hainan':['Savory fried rice with chicken broth aroma, served with crackers and cucumber.','Rice|Chicken broth|Crackers|Cucumber',null],
+  'Nasi Ayam Sambal Matah':['Rice with fried chicken and fresh sambal matah of lemongrass and shallots.','Rice|Fried chicken|Sambal matah|Fresh vegetables',null],
+  'Nasi Ayam Geprek':['Crispy chicken smashed with spicy shallot sambal, served with warm rice.','Rice|Crispy chicken|Shallot sambal|Fresh vegetables',null],
+  'Nasi Ayam Katsu':['Crunchy chicken katsu with katsu sauce and mayo over warm rice.','Rice|Chicken katsu|Katsu sauce|Mayonnaise',null],
+  'Chicken Salted Egg':['Crispy chicken coated in savory, creamy salted egg sauce.','Rice|Crispy chicken|Salted egg sauce|Curry leaves',null],
+  'Chicken Black Pepper Rice':['Stir-fried chicken in black pepper sauce with onions, over rice.','Rice|Chicken|Black pepper sauce|Onion',null],
+  'Chicken Teriyaki Rice':['Chicken in sweet-savory teriyaki sauce sprinkled with sesame.','Rice|Chicken|Teriyaki sauce|Sesame',null],
+  /* Noodle Dishes */
+  'Mie Creamy Chicken':['Noodles with chicken and a savory cream sauce, topped with nori.','Noodles|Chicken|Cream sauce|Nori',null],
+  'Mie Chili Chicken':['Noodles with chicken in a sweet and spicy chili sauce.','Noodles|Chicken|Chili sauce|Vegetables',null],
+  'Mie Kuah / Goreng Special':['Soup or fried noodles with egg and vegetables, in the PW kitchen\'s special seasoning.','Noodles|Egg|Vegetables|Special seasoning',null],
+  /* Favorite Snacks */
+  'Cheesy Fries':['French fries with cheese sauce and a sprinkle of cheese.','Potato|Cheese sauce|Cheese powder',null],
+  'Sosis Kentang':['Sausage and french fries, perfect for sharing.','Sausage|French fries|Chili sauce',null],
+  'Tempe Mendoan':['Thin tempeh in seasoned batter, fried half-done, served with sweet soy chili dip.','Tempeh|Seasoned batter|Sweet soy chili dip',null],
+  'Pisang Goreng Keju':['Crispy fried banana with grated cheese and sweetened condensed milk.','Banana|Cheese|Sweetened condensed milk',null],
+  'Snack Platter':['A mixed snack platter to share: nuggets, fries, and more.','Nuggets|French fries|Sausage|Sauces',null],
+  'Kentang Goreng Original':['Crispy salted french fries, served with chili sauce.','Potato|Salt|Chili sauce',null]
 };
 
+const IMGALIAS = {'Wedang Uwuh': 'wedang-serai-lemon', 'Kopi Tubruk': 'kopi-tubruk', 'Kopi Robusta': 'kopi-robusta', 'Jahe Susu': 'jahe-susu', 'Jahe Madu': 'jahe-madu', 'Wedang Serai Lemon': 'wedang-serai-lemon', 'Teh Rempah': 'teh-rempah', 'Nasi Goreng Hainan': 'nasi-goreng-hainan', 'Nasi Goreng Special': 'nasi-goreng-special', 'Nasi Ayam Sambal Matah': 'nasi-ayam-sambal-matah', 'Nasi Ayam Geprek': 'nasi-ayam-geprek', 'Chicken Black Pepper Rice': 'chicken-black-pepper-rice', 'Chicken Teriyaki Rice': 'chicken-teriyaki-rice', 'Chicken Salted Egg': 'chicken-salted-egg', 'Nasi Ayam Katsu': 'nasi-ayam-katsu', 'Mie Kuah / Goreng Special': 'mie-kuah-goreng-special', 'Mie Chili Chicken': 'mie-chili-chicken', 'Mie Creamy Chicken': 'mie-creamy-chicken', 'Kentang Goreng Original': 'kentang-goreng-original', 'Pisang Goreng Keju': 'pisang-goreng-keju', 'Cheesy Fries': 'cheesy-fries', 'Sosis Kentang': 'sosis-kentang', 'Snack Platter': 'snack-platter'};   // nama tampilan -> kunci file foto
 /* foto: nama menu -> kunci file di folder img/ (cup-<kunci>.webp dan th-<kunci>.webp) */
-const IMG = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const IMG = (n) => IMGALIAS[n] || n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const HAS_IMG = new Set(['Kopi Tubruk', 'Nasi Goreng Special', 'Kopi Robusta', 'Hot Americano', 'Hot Caffe Latte',
   'Jahe Madu', 'Wedang Uwuh', 'Wedang Serai Lemon', 'Jahe Susu', 'Teh Rempah', 'Nasi Ayam Sambal Matah', 'Mie Chili Chicken', 'Chicken Black Pepper Rice',
   'Nasi Goreng Hainan', 'Nasi Ayam Katsu', 'Nasi Ayam Geprek', 'Chicken Salted Egg', 'Chicken Teriyaki Rice',
@@ -1106,18 +1110,18 @@ const PWS = [
     t:{c1:'#ff9f55',c2:'#a63a0e',w1:'#fffaf2',w2:'#ffd9bc',wd:'#9c4a14',ink:'#fff7ee',ac:'#fff0b8',ai:'#6a2a08',sw:'#ff8a3a'},
     fl:[['saus-krim',1.5,11,11,-8,0,1.1,0],['saus-krim',85,12,8.5,10,0,.9,0],['saus-krim',86,88,9,14,3,2,1]] }
 ];
-const PWBASE = ['Ayam crispy','Nasi daun jeruk','Telur','Kerupuk'];
+const PWBASE = ['Ayam PW','Nasi daun jeruk','Telur','Kerupuk'];
 const PWC = [
-  { id:'original', n:'Paket Original', word:'ORIGINAL', p:20, tag:'Klasik, sederhana, kenyang', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus cabai','Kerupuk'], img:'pwc-original.webp',
+  { id:'original', n:'Paket Original', word:'ORIGINAL', p:20, tag:'Klasik, sederhana, kenyang', items:['Ayam PW','Nasi daun jeruk','Telur','Saus cabai','Kerupuk'], img:'pwc-original.webp',
     t:{c1:'#f0502e',c2:'#6c0f06',w1:'#fff3e0',w2:'#ffc79a',wd:'#8c2412',ink:'#fff4e4',ac:'#ffd23f',ai:'#3a1406'},
     fl:[] },
-  { id:'promo', n:'Paket Promo', word:'PROMO', p:20, tag:'Paket + Es Teh', items:['Ayam crispy fillet','Nasi daun jeruk','Kerupuk','Es teh'], img:'pwc-promo.webp',
+  { id:'promo', n:'Paket Promo', word:'PROMO', p:20, tag:'Paket + Es Teh', items:['Ayam PW','Nasi daun jeruk','Kerupuk','Es teh'], img:'pwc-promo.webp',
     t:{c1:'#ffd24a',c2:'#dc8408',w1:'#fffaf0',w2:'#ffe9a6',wd:'#b5690a',ink:'#3a1c08',ac:'#e2301c',ai:'#fff4e0'},
     fl:[['cheese',3,3,8.5,-12,0,1,0],['cheese',40,91,6.4,14,2,1.6,1]] },
-  { id:'special', n:'Paket Special', word:'SPECIAL', p:27, tag:'Saus pilihan + Es Teh', items:['Ayam crispy','Nasi daun jeruk','Telur','Saus pilihan','Kerupuk','Es teh'], img:'pwc-special.webp',
+  { id:'special', n:'Paket Special', word:'SPECIAL', p:27, tag:'Saus pilihan + Es Teh', items:['Ayam PW','Nasi daun jeruk','Telur','Saus pilihan','Kerupuk','Es teh'], img:'pwc-special.webp',
     t:{c1:'#7dbb2e',c2:'#193508',w1:'#f8ffe2',w2:'#cfe88a',wd:'#2f5e12',ink:'#f6ffe6',ac:'#ffe45c',ai:'#26400a'},
     fl:[] },
-  { id:'jumbo', n:'Paket Jumbo', word:'JUMBO', p:34, tag:'Ayam crispy double', items:['Ayam crispy double','Nasi daun jeruk','Telur ceplok','Saus pilihan','Kerupuk'], img:'pwc-jumbo.webp',
+  { id:'jumbo', n:'Paket Jumbo', word:'JUMBO', p:34, tag:'Ayam PW double', items:['Ayam PW double','Nasi daun jeruk','Telur ceplok','Saus pilihan','Kerupuk'], img:'pwc-jumbo.webp',
     t:{c1:'#5a3a2b',c2:'#140907',w1:'#ffe9c4',w2:'#ffb44a',wd:'#7a3a08',ink:'#fff0dc',ac:'#ff7a2f',ai:'#2a1005'},
     fl:[['pepper',3,6,3.6,0,0,1,0],['pepper',8,14,2.4,0,1,.7,0]] }
 ];
@@ -1240,6 +1244,7 @@ function mixHex(a, b, t) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i,
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => s.replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const BADGE = '<span class="bs" title="Best Seller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 16.8 6.1 20.1l1.3-6.6L2.5 8.9l6.6-.8L12 2z"/></svg>Best Seller</span>';
 const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const pad2 = n => String(n).padStart(2, '0');
 const REDUCED = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1325,7 +1330,7 @@ function paintScene(i) {
   const w = $('#word'); w.textContent = s.word; w.style.setProperty('--wl', Math.max(5, s.word.length)); w.classList.remove('out');
   fls.innerHTML = floatsHTML(s); sizeFloats();
   $('#kick').innerHTML = `${sc.c.t} · ${pad2(k + 1)}/${pad2(tabIdx.length)}${sc.tab === 'matcha' ? ' <b>Baru</b>' : ''}`;
-  $('#name').textContent = sc.name;
+  $('#name').innerHTML = esc(sc.name) + (BEST.has(sc.name) ? BADGE : '');
   const d = DETAIL[sc.name] || ['', '', null];
   $('#desc').textContent = d[0];
   $('#prices').innerHTML = priceText(sc.c, sc.it).map(x => { const [l, v] = x.split('|'); return `<div class="pr"><small>${l}</small><b>${v}</b><em>K</em></div>`; }).join('') + (sc.it.out ? '<span class="gone-tag">Sedang habis</span>' : '');
@@ -1429,7 +1434,7 @@ function makeList(root, grp) {
   function rowHTML(c, it) {
     const th = hasImg(it.n) ? `<span class="th"><img src="${thSrc(it.n)}" alt="" loading="lazy"></span>` : `<span class="th">${ico(c.ic)}</span>`;
     const prices = it.p.map(v => `<span class="pc${v === null ? ' na' : ''}">${v === null ? '–' : v}</span>`).join('');
-    return `<li class="row${it.out ? ' out' : ''}" data-name="${esc(it.n)}" tabindex="0" role="button" aria-label="Detail ${esc(it.n)}">${th}<span class="rl"><span class="nm">${esc(it.n)}${it.out ? '<span class="tag-out">Habis</span>' : ''}</span><span class="dots"></span></span>${prices}</li>`;
+    return `<li class="row${it.out ? ' out' : ''}" data-name="${esc(it.n)}" tabindex="0" role="button" aria-label="Detail ${esc(it.n)}">${th}<span class="rl"><span class="nm">${esc(it.n)}${BEST.has(it.n) ? BADGE : ''}${it.out ? '<span class="tag-out">Habis</span>' : ''}</span><span class="dots"></span></span>${prices}</li>`;
   }
   function cardHTML(c, items) {
     const a = avail(c).length, o = c.list.length - a, r = rangeOf(c);
@@ -1610,7 +1615,7 @@ document.addEventListener('click', e => {
         ${p.fl.map((a, k) => flHTML(a, k + i * 3)).join('')}
         <div class="pp-txt">
           <span class="pp-no">${pad(i + 1)}</span>
-          <h3>${p.n}</h3>
+          <h3>${p.n}</h3>${['Paket Promo', 'Paket Jumbo'].includes(p.n) ? '<span class="bs bs-pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 16.8 6.1 20.1l1.3-6.6L2.5 8.9l6.6-.8L12 2z"/></svg>Best Seller</span>' : ''}
           <p class="pp-tag">${p.tag}</p>
           <ul class="pp-ck">${p.items.map(t => `<li>${CK}${t}</li>`).join('')}</ul>
         </div>
@@ -1678,8 +1683,8 @@ function openDetail(name) {
   const f = findItem(name); if (!f) return;
   const { c, it } = f, d = DETAIL[name] || ['', '', null];
   dl.className = 'detail tone-' + c.tone;
-  $('#dimg').innerHTML = IMG2[name] ? `<div class="dpair">${IMG2[name].map(([k, l]) => `<figure><img src="img/cup-${k}.webp" alt="${esc(name)} ${l}"><figcaption>${l}</figcaption></figure>`).join('')}</div>` : hasImg(name) ? `<img src="${cupSrc(name)}" alt="${esc(name)}">` : `<div><div class="big">${ico(c.ic)}</div><small>Foto segera hadir</small></div>`;
-  $('#dcat').textContent = c.t; $('#dname').textContent = name;
+  $('#dimg').innerHTML = IMG2[name] ? `<div class="dpair">${IMG2[name].map(([k, l]) => `<figure><img src="img/cup-${k}.webp" alt="${esc(name)} ${l}"><figcaption>${l}</figcaption></figure>`).join('')}</div>` : hasImg(name) ? `<img src="${cupSrc(name)}" alt="${esc(name)}">` : `<div><div class="big">${ico(c.ic)}</div><small>Photo coming soon</small></div>`;
+  $('#dcat').textContent = c.t; $('#dname').innerHTML = esc(name) + (BEST.has(name) ? BADGE : '');
   $('#dpr').innerHTML = priceText(c, it).map(x => { const [l, v] = x.split('|'); return `<span>${l === 'Harga' ? 'Harga' : l}<b>${v}</b>K</span>`; }).join('') + (it.out ? '<span>Sedang habis</span>' : '');
   $('#ddesc').textContent = d[0];
   $('#dings').innerHTML = d[1].split('|').map(x => `<li>${esc(x)}</li>`).join('');
@@ -1698,36 +1703,34 @@ $('#dx').addEventListener('click', () => dl.close());
 dl.addEventListener('click', e => { if (e.target === dl) dl.close(); });
 
 /* ---------- status buka + jam melingkar ---------- */
-const DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'], CLOSED_DAY = 1; // 1 = Senin tutup
+const DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']; // Senin tutup lebih awal (CLOSE_MON)
 function wib() {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
   const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.find(x => x.type === 'weekday').value);
   return { t: (+p.find(x => x.type === 'hour').value % 24) + (+p.find(x => x.type === 'minute').value) / 60, d: wd };
 }
+const closeOf = d => d === 1 ? CLOSE_MON : CLOSE;
 function statusNow() {
-  const { t, d } = wib(), nextD = (d + 1) % 7, skip = nextD === CLOSED_DAY;
-  const base = { t, d };
-  if (d === CLOSED_DAY) return { ...base, open: false, off: true, txt: 'Libur hari ini · buka Selasa 10.00', sub: `Hari Senin kami libur. Buka lagi besok, Selasa pukul ${OPEN}.00` };
-  if (t >= OPEN && t < CLOSE) return { ...base, open: true, txt: `Buka · sampai ${CLOSE}.00 WIB`, sub: CLOSE - t < 1 ? `Hampir tutup, tinggal ${fmtDur(CLOSE - t)} lagi` : `Tutup ${fmtDur(CLOSE - t)} lagi, pukul ${CLOSE}.00` };
+  const { t, d } = wib(), nextD = (d + 1) % 7, C = closeOf(d), base = { t, d, C };
+  if (t >= OPEN && t < C) return { ...base, open: true, txt: `Buka · sampai ${C}.00 WIB`, sub: C - t < 1 ? `Hampir tutup, tinggal ${fmtDur(C - t)} lagi` : `Tutup ${fmtDur(C - t)} lagi, pukul ${C}.00` };
   if (t < OPEN) return { ...base, open: false, txt: `Tutup · buka ${OPEN}.00 WIB`, sub: `Buka ${fmtDur(OPEN - t)} lagi, pukul ${OPEN}.00` };
-  return { ...base, open: false, txt: skip ? `Tutup · buka Selasa ${OPEN}.00` : `Tutup · buka besok ${OPEN}.00`,
-    sub: skip ? `Besok (Senin) kami libur. Buka lagi Selasa pukul ${OPEN}.00` : `Buka besok pukul ${OPEN}.00 (${fmtDur(24 - t + OPEN)} lagi)` };
+  return { ...base, open: false, txt: `Tutup · buka besok ${OPEN}.00`, sub: `Buka besok pukul ${OPEN}.00 (${fmtDur(24 - t + OPEN)} lagi)` };
 }
 function fmtDur(h) { const m = Math.max(1, Math.round(h * 60)), hh = Math.floor(m / 60), mm = m % 60; return hh ? (mm ? `${hh} jam ${mm} menit` : `${hh} jam`) : `${mm} menit`; }
 function clock(t) { const h = Math.floor(t), m = Math.floor((t - h) * 60); return `${pad2(h)}.${pad2(m)}`; }
 function drawDial(s) {
-  const t = s.t, left = OPEN / 24 * 100, wid = (CLOSE - OPEN) / 24 * 100, pos = Math.min(99, Math.max(1, t / 24 * 100));
+  const t = s.t, left = OPEN / 24 * 100, wid = (s.C - OPEN) / 24 * 100, pos = Math.min(99, Math.max(1, t / 24 * 100));
   const order = [1, 2, 3, 4, 5, 6, 0];
   $('#dial').innerHTML = `
-    <div class="hrs-top"><span class="hpill ${s.open ? 'open' : 'closed'}"><i></i>${s.open ? 'Sedang buka' : s.off ? 'Libur hari ini' : 'Sedang tutup'}</span><small>Waktu Semarang (WIB)</small></div>
-    <div class="hrs-time"><div><small>Buka</small><b>${OPEN}.00</b></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><div><small>Tutup</small><b>${CLOSE}.00</b></div></div>
+    <div class="hrs-top"><span class="hpill ${s.open ? 'open' : 'closed'}"><i></i>${s.open ? 'Sedang buka' : 'Sedang tutup'}</span><small>Waktu Semarang (WIB)</small></div>
+    <div class="hrs-time"><div><small>Buka</small><b>${OPEN}.00</b></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><div><small>Tutup</small><b>${s.C}.00</b></div></div>
     <div class="hrs-bar" aria-hidden="true">
       <div class="hrs-track"><i class="seg" style="left:${left}%;width:${wid}%"></i><span class="now" style="left:${pos}%"><em>Sekarang</em></span></div>
       <div class="hrs-tk"><span style="left:0">00</span><span style="left:25%">06</span><span style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div>
     </div>
     <p class="hrs-now"><b>Sekarang ${clock(t)}.</b> ${s.sub}.</p>
-    <div class="hrs-days" aria-label="Buka Selasa sampai Minggu, Senin tutup">${order.map(k => `<span class="${k === CLOSED_DAY ? 'off' : ''}${k === s.d ? ' today' : ''}">${DAYS[k]}</span>`).join('')}</div>
-    <p class="hrs-all">Selasa – Minggu, 10.00 – 23.00 WIB. <b>Senin tutup.</b></p>`;
+    <div class="hrs-days" aria-label="Buka setiap hari, Senin sampai pukul 17.00">${order.map(k => `<span class="${k === 1 ? 'half' : ''}${k === s.d ? ' today' : ''}">${DAYS[k]}</span>`).join('')}</div>
+    <p class="hrs-all">Selasa – Minggu, 10.00 – 23.00 WIB. <b>Senin 10.00 – 17.00 WIB.</b></p>`;
 }
 function paintStatus() { const s = statusNow(); $('#status').classList.toggle('open', s.open); $('#statusTxt').textContent = s.txt; drawDial(s); }
 paintStatus(); setInterval(paintStatus, 60000);

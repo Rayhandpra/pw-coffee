@@ -205,6 +205,21 @@ git push
 **Perubahan v3.22**
 - **Skala rasa (Manis, Kuat, Creamy) dihapus** dari tampilan 3D dan jendela detail menu.
 
+**Perubahan v3.23**
+- **Nama menu makanan diseragamkan ke bahasa Indonesia** (nama minuman kafe tetap istilah umum seperti Latte, Americano, Iced Tea): Nasi Goreng Spesial, Nasi Ayam Lada Hitam, Nasi Ayam Teriyaki, Nasi Ayam Telur Asin, Mie Kuah / Goreng Spesial, Mie Ayam Cabai, Mie Ayam Creamy, Kentang Goreng Keju, Cemilan Campur. Catatan "Cup Large only" menjadi "Hanya ukuran Large". Nama file foto tidak berubah.
+
+**Perubahan v3.24**: seluruh isi menu (nama menu, kategori, deskripsi, bahan, paket/saus/a la carte PW Chicken) kini satu bahasa: Inggris. Menu khas seperti Wedang Uwuh, Tempe Mendoan, Creamy Aren tetap. Hanya index.html yang berubah.
+
+**Perubahan v3.25**: nama menu dikembalikan ke nama lama (campuran Indonesia/Inggris); jam buka: Selasa–Minggu 10.00–23.00, Senin 10.00–17.00 WIB (status buka & jam melingkar ikut); badge Best Seller (bintang emas) di daftar menu, detail, 3D, dan poster Promo Pack. Hanya index.html yang berubah.
+
+**Perubahan v3.26**: foto Wedang Uwuh diganti dengan foto Wedang Serai Lemon (daftar, detail). Hanya index.html yang berubah.
+
+**Perubahan v3.27**: seluruh teks PW Chicken (paket, saus, ala carte, poster, slide) dikembalikan ke bahasa Indonesia asli. Hanya index.html yang berubah.
+
+**Perubahan v3.28**: daftar Best Seller diperbarui: Nasi Goreng Special menggantikan Nasi Ayam Katsu; ditambah Vanilla Cloud dan Paket Jumbo (Paket Promo tetap). Hanya index.html yang berubah.
+
+**Perubahan v3.29**: keterangan paket PW Chicken memakai "Ayam PW" (Jumbo: "Ayam PW double"), termasuk Ala carte (Ayam PW 15). Hanya index.html yang berubah.
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
