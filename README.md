@@ -226,6 +226,8 @@ git push
 
 **Perubahan v3.32** — Foto Wedang Uwuh diganti dengan foto asli (img/cup-wedang-uwuh.webp dan img/th-wedang-uwuh.webp), dan deskripsinya disesuaikan lagi.
 
+**Perubahan v3.33** — Slide saus Hot Lava dan Sambal Matah kini memakai foto asli (img/pwc-hotlava.webp dan img/pwc-matah.webp), dengan background sudah dipotong.
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
