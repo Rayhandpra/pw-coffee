@@ -967,7 +967,7 @@ const SCENE = {"Ice Matcha Latte": {"word": "MATCHA", "scene": ["#C3D27E", "#8DA
    DETAIL = data DUMMY sementara (deskripsi, bahan, rasa) — ganti bila sudah ada data asli
    DETAIL[nama] = ['deskripsi', 'bahan1|bahan2|...', [manis, kuat, creamy] (1-5) atau null]
    ============================================================ */
-const BEST = new Set(['Ice Matcha Latte','Matcha Cocoa Brown','Hot Caffe Latte','Butterscotch','Ice Chocolate','Lychee Tea','Wedang Serai Lemon','Chicken Salted Egg','Nasi Goreng Special','Vanilla Cloud','Mie Creamy Chicken','Pisang Goreng Keju']);
+const BEST = new Set(['Ice Matcha Latte','Matcha Cocoa Brown','Hot Coffee Latte','Butterscotch','Ice Chocolate','Lychee Tea','Wedang Serai Lemon','Chicken Salted Egg','Nasi Goreng Special','Vanilla Cloud','Mie Creamy Chicken','Pisang Goreng Keju']);
 const OPEN = 10, CLOSE = 23, CLOSE_MON = 17;           // jam buka WIB
 const MENU = [
   { id:'matcha', t:'Matcha Series', short:'Matcha', grp:'minuman', tone:'matcha', ic:'leaf', cols:['Large'], note:'Hanya ukuran Large', items:[
@@ -977,7 +977,7 @@ const MENU = [
     ['Coffee Latte',13,16],['Vanilla Latte',14,18],['Americano',14,null],['Brown Sugar',16,19],['Butterscotch',16,19],
     ['Coconut Latte',16,19],['Pandan Latte',16,19],['Sea Salt Caramel',16,19],['Vanilla Cloud',16,19],['Creamy Aren',16,19] ]},
   { id:'hot', t:'Hot Coffee', short:'Hot Coffee', grp:'minuman', tone:'coffee', ic:'cup', cols:['Reg'], items:[
-    ['Kopi Tubruk',10],['Kopi Robusta',10],['Hot Americano',12],['Hot Caffe Latte',17] ]},
+    ['Kopi Tubruk',10],['Kopi Robusta',10],['Hot Americano',12],['Hot Coffee Latte',17] ]},
   { id:'non', t:'Non Coffee', short:'Non Coffee', grp:'minuman', tone:'matcha', ic:'glass', cols:['Harga'], items:[
     ['Le Minerale',5],['Iced Tea',5],['Lemon Tea',12],['Lychee Tea',15],['Ice Thai Tea',15],['Ice Chocolate',17] ]},
   { id:'rempah', t:'Minuman Rempah', short:'Rempah', grp:'minuman', tone:'food', ic:'drop', cols:['Harga'], full:true, items:[
@@ -1014,7 +1014,7 @@ const DETAIL = {
   'Kopi Tubruk':['Kopi hitam seduh tradisional yang diseduh langsung bersama ampasnya. Pekat, harum, dan hangat, kopi sederhana yang selalu dirindukan.','Kopi bubuk|Air panas|Gula (sesuai selera)',[2,5,1]],
   'Kopi Robusta':['Biji kopi robusta yang diseduh panas. Pahitnya tegas, aromanya kuat, dan rasanya mantap untuk menemani obrolan panjang.','Kopi robusta|Air panas',[1,5,1]],
   'Hot Americano':['Espresso yang dipadukan dengan air panas. Bersih, ringan, dan hangat di tangan, rasa kopinya tetap terasa jelas.','Espresso|Air panas',[1,4,1]],
-  'Hot Caffe Latte':['Espresso dengan susu panas yang di-steam dan lapisan foam halus di atasnya. Hangat, lembut, dan creamy, klasik yang tidak pernah salah.','Espresso|Susu steam|Foam susu',[3,3,5]],
+  'Hot Coffee Latte':['Espresso dengan susu panas yang di-steam dan lapisan foam halus di atasnya. Hangat, lembut, dan creamy, klasik yang tidak pernah salah.','Espresso|Susu steam|Foam susu',[3,3,5]],
   /* Non Coffee */
   'Lemon Tea':['Teh dingin dengan sirup lemon dan irisan lemon segar. Asam manisnya seimbang, ringan, dan menyegarkan, terutama di siang hari yang panas.','Teh|Sirup lemon|Gula|Irisan lemon|Es batu',[3,1,1]],
   'Lychee Tea':['Teh dingin dengan sirup leci dan buah leci. Manis, segar, dan harum bunga, minuman andalan yang selalu bikin senang.','Teh|Sirup leci|Gula|Buah leci|Es batu',[4,1,1]],
@@ -1050,10 +1050,10 @@ const DETAIL = {
   'Kentang Goreng Original':['Kentang goreng renyah di luar dan lembut di dalam, dengan taburan garam. Disajikan bersama saus sambal.','Kentang goreng|Garam|Saus sambal',null]
 };
 
-const IMGALIAS = {'Kopi Tubruk': 'kopi-tubruk', 'Kopi Robusta': 'kopi-robusta', 'Jahe Susu': 'jahe-susu', 'Jahe Madu': 'jahe-madu', 'Wedang Serai Lemon': 'wedang-serai-lemon', 'Teh Rempah': 'teh-rempah', 'Nasi Goreng Hainan': 'nasi-goreng-hainan', 'Nasi Goreng Special': 'nasi-goreng-special', 'Nasi Ayam Sambal Matah': 'nasi-ayam-sambal-matah', 'Nasi Ayam Geprek': 'nasi-ayam-geprek', 'Chicken Black Pepper Rice': 'chicken-black-pepper-rice', 'Chicken Teriyaki Rice': 'chicken-teriyaki-rice', 'Chicken Salted Egg': 'chicken-salted-egg', 'Nasi Ayam Katsu': 'nasi-ayam-katsu', 'Mie Kuah / Goreng Special': 'mie-kuah-goreng-special', 'Mie Chili Chicken': 'mie-chili-chicken', 'Mie Creamy Chicken': 'mie-creamy-chicken', 'Kentang Goreng Original': 'kentang-goreng-original', 'Pisang Goreng Keju': 'pisang-goreng-keju', 'Cheesy Fries': 'cheesy-fries', 'Sosis Kentang': 'sosis-kentang', 'Snack Platter': 'snack-platter'};   // nama tampilan -> kunci file foto
+const IMGALIAS = {'Hot Coffee Latte': 'hot-caffe-latte', 'Kopi Tubruk': 'kopi-tubruk', 'Kopi Robusta': 'kopi-robusta', 'Jahe Susu': 'jahe-susu', 'Jahe Madu': 'jahe-madu', 'Wedang Serai Lemon': 'wedang-serai-lemon', 'Teh Rempah': 'teh-rempah', 'Nasi Goreng Hainan': 'nasi-goreng-hainan', 'Nasi Goreng Special': 'nasi-goreng-special', 'Nasi Ayam Sambal Matah': 'nasi-ayam-sambal-matah', 'Nasi Ayam Geprek': 'nasi-ayam-geprek', 'Chicken Black Pepper Rice': 'chicken-black-pepper-rice', 'Chicken Teriyaki Rice': 'chicken-teriyaki-rice', 'Chicken Salted Egg': 'chicken-salted-egg', 'Nasi Ayam Katsu': 'nasi-ayam-katsu', 'Mie Kuah / Goreng Special': 'mie-kuah-goreng-special', 'Mie Chili Chicken': 'mie-chili-chicken', 'Mie Creamy Chicken': 'mie-creamy-chicken', 'Kentang Goreng Original': 'kentang-goreng-original', 'Pisang Goreng Keju': 'pisang-goreng-keju', 'Cheesy Fries': 'cheesy-fries', 'Sosis Kentang': 'sosis-kentang', 'Snack Platter': 'snack-platter'};   // nama tampilan -> kunci file foto
 /* foto: nama menu -> kunci file di folder img/ (cup-<kunci>.webp dan th-<kunci>.webp) */
 const IMG = (n) => IMGALIAS[n] || n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const HAS_IMG = new Set(['Kopi Tubruk', 'Nasi Goreng Special', 'Kopi Robusta', 'Hot Americano', 'Hot Caffe Latte',
+const HAS_IMG = new Set(['Kopi Tubruk', 'Nasi Goreng Special', 'Kopi Robusta', 'Hot Americano', 'Hot Coffee Latte',
   'Jahe Madu', 'Wedang Uwuh', 'Wedang Serai Lemon', 'Jahe Susu', 'Teh Rempah', 'Nasi Ayam Sambal Matah', 'Mie Chili Chicken', 'Chicken Black Pepper Rice',
   'Nasi Goreng Hainan', 'Nasi Ayam Katsu', 'Nasi Ayam Geprek', 'Chicken Salted Egg', 'Chicken Teriyaki Rice',
   'Mie Creamy Chicken', 'Mie Kuah / Goreng Special',

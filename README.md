@@ -228,6 +228,8 @@ git push
 
 **Perubahan v3.33** — Slide saus Hot Lava dan Sambal Matah kini memakai foto asli (img/pwc-hotlava.webp dan img/pwc-matah.webp), dengan background sudah dipotong.
 
+**Perubahan v3.34** — Typo diperbaiki: 'Hot Caffe Latte' menjadi 'Hot Coffee Latte'. Foto tetap sama.
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
