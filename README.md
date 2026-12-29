@@ -220,6 +220,10 @@ git push
 
 **Perubahan v3.29**: keterangan paket PW Chicken memakai "Ayam PW" (Jumbo: "Ayam PW double"), termasuk Ala carte (Ayam PW 15). Hanya index.html yang berubah.
 
+**Perubahan v3.30** — Semua keterangan dan daftar bahan menu kini berbahasa Indonesia dengan deskripsi yang lebih menarik. Bahan minuman dicocokkan dengan kartu resep barista, bahan makanan dan cemilan dicocokkan dengan foto menu. Label 'Ingredients' menjadi 'Bahan', 'Price' menjadi 'Harga', 'Large only' menjadi 'Hanya ukuran Large'.
+
+**Perubahan v3.31** — Whipped cream kini tercantum di tiga menu sesuai resep barista: Sea Salt Caramel, Vanilla Cloud, dan Creamy Aren. Deskripsi Wedang Uwuh disesuaikan dengan fotonya.
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).

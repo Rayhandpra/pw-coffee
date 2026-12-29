@@ -807,8 +807,8 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
     <a class="cta" id="cta" href="#menu" data-go="all">Lihat di daftar menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 
-  <aside class="spec" id="spec" aria-label="Ingredients">
-    <h2>Ingredients</h2><ul id="ings"></ul>
+  <aside class="spec" id="spec" aria-label="Bahan">
+    <h2>Bahan</h2><ul id="ings"></ul>
     <h2 id="mh">Rasa</h2><div id="meters"></div>
   </aside>
 
@@ -827,11 +827,11 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
 <section id="menu" class="menu" data-list="minuman">
   <div class="wrap">
     <div class="mh rv"><span class="eyebrow">Daftar Minuman</span><h2>Semua minuman PW Coffee</h2>
-      <p>Pilih kategori, cari nama minuman, atau ketuk sebuah menu to see its ingredients.</p>
+      <p>Pilih kategori, cari nama minuman, atau ketuk sebuah menu untuk melihat bahan-bahannya.</p>
       </div>
     <div class="legend rv" aria-label="Cara membaca menu">
       <div><b class="sm">R · L</b><p><strong>Reg dan Large</strong>Dua ukuran gelas. Harganya berjajar dalam satu baris.</p></div>
-      <div><b class="sm">LRG</b><p><strong>Large only</strong>Matcha Series hanya tersedia ukuran Large.</p></div>
+      <div><b class="sm">LRG</b><p><strong>Hanya Large</strong>Matcha Series hanya tersedia ukuran Large.</p></div>
       <div><b class="hb">Habis</b><p><strong>Sedang habis</strong>Menu belum bisa dipesan hari ini.</p></div>
     </div>
     <div class="ctl">
@@ -953,7 +953,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
   <div class="dgrid">
     <div class="dimg" id="dimg"></div>
     <div class="dtx"><span class="catpill" id="dcat"></span><h3 id="dname"></h3><div class="dpr" id="dpr"></div>
-      <p id="ddesc"></p><h4>Ingredients</h4><ul id="dings"></ul><div id="dmeters"></div>
+      <p id="ddesc"></p><h4>Bahan</h4><ul id="dings"></ul><div id="dmeters"></div>
       <a class="cta" id="d3d" href="#beranda" hidden>Lihat di 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></a></div>
   </div>
 </dialog>
@@ -970,7 +970,7 @@ const SCENE = {"Ice Matcha Latte": {"word": "MATCHA", "scene": ["#C3D27E", "#8DA
 const BEST = new Set(['Ice Matcha Latte','Matcha Cocoa Brown','Hot Caffe Latte','Butterscotch','Ice Chocolate','Lychee Tea','Wedang Serai Lemon','Chicken Salted Egg','Nasi Goreng Special','Vanilla Cloud','Mie Creamy Chicken','Pisang Goreng Keju']);
 const OPEN = 10, CLOSE = 23, CLOSE_MON = 17;           // jam buka WIB
 const MENU = [
-  { id:'matcha', t:'Matcha Series', short:'Matcha', grp:'minuman', tone:'matcha', ic:'leaf', cols:['Large'], note:'Large size only', items:[
+  { id:'matcha', t:'Matcha Series', short:'Matcha', grp:'minuman', tone:'matcha', ic:'leaf', cols:['Large'], note:'Hanya ukuran Large', items:[
     ['Ice Matcha Latte',17],['Matcha Caramel Milk',17],['Coconut Matcha Latte',17],['Matcha Honey Latte',17],
     ['Matcha Cocoa Brown',18] ]},
   { id:'icecoffee', t:'Ice Coffee', short:'Ice Coffee', grp:'minuman', tone:'coffee', ic:'iced', cols:['Reg','Large'], items:[
@@ -978,76 +978,76 @@ const MENU = [
     ['Coconut Latte',16,19],['Pandan Latte',16,19],['Sea Salt Caramel',16,19],['Vanilla Cloud',16,19],['Creamy Aren',16,19] ]},
   { id:'hot', t:'Hot Coffee', short:'Hot Coffee', grp:'minuman', tone:'coffee', ic:'cup', cols:['Reg'], items:[
     ['Kopi Tubruk',10],['Kopi Robusta',10],['Hot Americano',12],['Hot Caffe Latte',17] ]},
-  { id:'non', t:'Non Coffee', short:'Non Coffee', grp:'minuman', tone:'matcha', ic:'glass', cols:['Price'], items:[
+  { id:'non', t:'Non Coffee', short:'Non Coffee', grp:'minuman', tone:'matcha', ic:'glass', cols:['Harga'], items:[
     ['Le Minerale',5],['Iced Tea',5],['Lemon Tea',12],['Lychee Tea',15],['Ice Thai Tea',15],['Ice Chocolate',17] ]},
-  { id:'rempah', t:'Minuman Rempah', short:'Rempah', grp:'minuman', tone:'food', ic:'drop', cols:['Price'], full:true, items:[
+  { id:'rempah', t:'Minuman Rempah', short:'Rempah', grp:'minuman', tone:'food', ic:'drop', cols:['Harga'], full:true, items:[
     ['Wedang Uwuh',12],['Jahe Susu',12],['Jahe Madu',15],['Wedang Serai Lemon',15],['Teh Rempah',15] ]},
-  { id:'nasi', t:'Menu Nasi', short:'Nasi', grp:'makanan', tone:'food', ic:'bowl', cols:['Price'], full:true, items:[
+  { id:'nasi', t:'Menu Nasi', short:'Nasi', grp:'makanan', tone:'food', ic:'bowl', cols:['Harga'], full:true, items:[
     ['Nasi Goreng Hainan',20],['Nasi Goreng Special',22],['Nasi Ayam Sambal Matah',22],['Nasi Ayam Geprek',22],['Chicken Black Pepper Rice',23],
     ['Chicken Teriyaki Rice',23],['Chicken Salted Egg',25],['Nasi Ayam Katsu',25] ]},
-  { id:'mie', t:'Menu Mie', short:'Mie', grp:'makanan', tone:'food', ic:'noodle', cols:['Price'], items:[
+  { id:'mie', t:'Menu Mie', short:'Mie', grp:'makanan', tone:'food', ic:'noodle', cols:['Harga'], items:[
     ['Mie Kuah / Goreng Special',20],['Mie Chili Chicken',22],['Mie Creamy Chicken',23] ]},
-  { id:'cemilan', t:'Cemilan Favorit', short:'Cemilan', grp:'makanan', tone:'coffee', ic:'fries', cols:['Price'], items:[
+  { id:'cemilan', t:'Cemilan Favorit', short:'Cemilan', grp:'makanan', tone:'coffee', ic:'fries', cols:['Harga'], items:[
     ['Kentang Goreng Original',15],['Tempe Mendoan',15],['Pisang Goreng Keju',18],['Cheesy Fries',20],['Sosis Kentang',20],
     ['Snack Platter',25] ]}
 ];
 
 const DETAIL = {
-  /* Matcha Series */
-  'Ice Matcha Latte':['Premium matcha shaken cold with milk. Smooth, lightly bitter, and just sweet enough.','Sugar|Ice|Milk|Matcha',[3,4,4]],
-  'Matcha Caramel Milk':['Matcha milk with caramel syrup. Rich and sweet with a green tea aroma.','Caramel syrup|Ice|Milk|Matcha',[4,3,4]],
-  'Coconut Matcha Latte':['Iced matcha with coconut syrup and coconut milk. Fresh with a tropical aroma.','Coconut syrup|Ice|Coconut milk|Matcha',[3,3,4]],
-  'Matcha Honey Latte':['Matcha latte with pure honey. Lightly sweet and naturally smooth.','Honey|Ice|Milk|Matcha',[3,3,4]],
-  'Matcha Cocoa Brown':['Matcha meets rich chocolate, topped with chocolate sauce.','Matcha|Fresh milk|Chocolate sauce|Cocoa powder',[4,3,4]],
+  /* Matcha Series — matcha 10 g + air 30 ml di-mixer dulu, lalu dituang di atas susu + sirup/gula + es */
+  'Ice Matcha Latte':['Matcha pilihan yang dikocok dingin bersama susu segar. Lembut di lidah, sedikit pahit khas teh hijau, dan manisnya pas. Si hijau yang paling banyak dicari.','Bubuk matcha|Susu UHT|Gula / sirup|Es batu',[3,4,4]],
+  'Matcha Caramel Milk':['Matcha yang berpadu dengan sirup karamel legit. Perpaduan pahit teh hijau dan manis karamel yang bikin ketagihan, wangi dan creamy di setiap tegukan.','Bubuk matcha|Susu UHT|Sirup karamel|Es batu',[4,3,4]],
+  'Coconut Matcha Latte':['Matcha dingin dengan susu kelapa yang gurih dan harum. Rasanya segar dan lembut, seperti liburan tropis dalam satu gelas.','Bubuk matcha|Susu kelapa|Gula / sirup|Es batu',[3,3,4]],
+  'Matcha Honey Latte':['Matcha latte dengan madu yang meleleh di dasar gelas. Manisnya ringan dan alami, pas untuk kamu yang suka matcha tidak terlalu manis.','Bubuk matcha|Susu UHT|Madu|Es batu',[3,3,4]],
+  'Matcha Cocoa Brown':['Dua lapisan favorit dalam satu gelas: coklat pekat di bawah dan matcha segar di atas. Aduk sendiri, dan nikmati perpaduan pahit-manis yang unik.','Bubuk matcha|Susu UHT|Coklat|Es batu',[4,3,4]],
   /* Ice Coffee */
-  'Coffee Latte':['Coffee with milk. Balanced coffee flavor, smooth and creamy.','Sugar|Ice|Milk|Coffee',[3,3,4]],
-  'Brown Sugar':['Milk coffee with brown sugar melting down the sides of the glass.','Brown sugar|Ice|Milk|Coffee',[4,3,4]],
-  'Butterscotch':['Milk coffee with butterscotch syrup. A warm buttery caramel aroma.','Butterscotch syrup|Ice|Milk|Coffee',[4,3,4]],
-  'Vanilla Latte':['Milk coffee with vanilla syrup. Smooth, fragrant, and not too sweet.','Vanilla syrup|Ice|Milk|Coffee',[3,3,4]],
-  'Americano':['Coffee and cold water, no milk. For pure coffee lovers.','Coffee|Water|Ice',[1,5,1]],
-  'Coconut Latte':['Milk coffee with coconut milk. Savory-sweet with a tropical aroma.','Espresso|Coconut milk|Liquid sugar|Shredded coconut',[3,3,4]],
-  'Pandan Latte':['Milk coffee with pandan syrup. The classic scent of Indonesian sweets.','Espresso|Fresh milk|Pandan syrup|Ice',[3,3,4]],
-  'Sea Salt Caramel':['Milk coffee with salted syrup topped with whipped cream. Sweet meets savory.','Salted syrup|Ice|Milk|Coffee|Whipped cream',[4,3,4]],
-  'Vanilla Cloud':['Vanilla milk coffee with thick, cloud-soft whipped cream.','Vanilla syrup|Ice|Milk|Coffee|Whipped cream',[3,3,5]],
-  'Creamy Aren':['Palm sugar milk coffee. Rich, creamy, and a favorite for hanging out.','Palm sugar|Ice|Milk|Coffee|Creamy aren',[4,3,5]],
+  'Coffee Latte':['Espresso yang berpadu dengan susu dingin. Rasa kopinya seimbang, lembut, dan creamy. Pilihan aman untuk semua orang, kapan saja.','Espresso|Susu UHT|Gula / sirup|Es batu',[3,3,4]],
+  'Brown Sugar':['Kopi susu dengan sirup brown sugar yang meleleh di dinding gelas. Manis legit dengan aroma karamel yang hangat, cocok untuk teman santai sore hari.','Espresso|Susu UHT|Sirup brown sugar|Es batu',[4,3,4]],
+  'Butterscotch':['Kopi susu dengan sirup butterscotch. Aroma mentega karamel yang hangat berpadu dengan kopi, manis, wangi, dan bikin nagih.','Espresso|Susu UHT|Sirup butterscotch|Es batu',[4,3,4]],
+  'Vanilla Latte':['Kopi susu dengan sirup vanila yang wangi. Lembut, harum, dan manisnya tidak berlebihan, nyaman diminum kapan saja.','Espresso|Susu UHT|Sirup vanila|Es batu',[3,3,4]],
+  'Americano':['Espresso dengan air dingin, tanpa susu. Segar, ringan, dan rasa kopinya terasa jelas. Pilihan untuk pencinta kopi sejati.','Espresso|Air|Es batu',[1,5,1]],
+  'Coconut Latte':['Kopi susu dengan susu kelapa yang gurih. Perpaduan kopi dan kelapa yang harum dan lembut, dengan sentuhan tropis yang menyegarkan.','Espresso|Susu kelapa|Gula / sirup|Es batu',[3,3,4]],
+  'Pandan Latte':['Kopi susu dengan sirup pandan. Wangi daun pandan yang khas jajanan Nusantara bertemu espresso, hasilnya unik dan menenangkan.','Espresso|Susu UHT|Sirup pandan|Es batu',[3,3,4]],
+  'Sea Salt Caramel':['Kopi susu dengan sirup sea salt caramel. Manis karamel yang bertemu sedikit gurih asin, dengan whipped cream lembut di atasnya. Rasanya berlapis dan sulit dilupakan.','Espresso|Susu UHT|Sirup sea salt caramel|Es batu|Whipped cream',[4,3,4]],
+  'Vanilla Cloud':['Kopi susu vanila dengan whipped cream tebal di atasnya yang selembut awan. Wangi vanila, creamy, dan manis yang lembut. Cocok untuk kamu yang suka kopi manis.','Espresso|Susu UHT|Sirup vanila|Es batu|Whipped cream',[3,3,5]],
+  'Creamy Aren':['Kopi susu gula aren dengan lapisan krim lembut di atasnya. Legit, gurih, dan creamy, kopi susu kekinian yang cocok untuk nongkrong.','Espresso|Susu UHT|Gula aren|Es batu|Whipped cream',[4,3,5]],
   /* Hot Coffee */
-  'Kopi Tubruk':['Traditional black coffee brewed with the grounds left in. Bold and warm.','Ground coffee|Hot water|Sugar (optional)',[2,5,1]],
-  'Kopi Robusta':['Robusta beans brewed hot. Bold bitterness with a strong aroma.','Robusta coffee|Hot water',[1,5,1]],
-  'Hot Americano':['Espresso with hot water. Clean and light.','Espresso|Hot water',[1,4,1]],
-  'Hot Caffe Latte':['Espresso with steamed milk and a fine layer of foam.','Espresso|Steamed milk|Foam',[3,3,5]],
+  'Kopi Tubruk':['Kopi hitam seduh tradisional yang diseduh langsung bersama ampasnya. Pekat, harum, dan hangat, kopi sederhana yang selalu dirindukan.','Kopi bubuk|Air panas|Gula (sesuai selera)',[2,5,1]],
+  'Kopi Robusta':['Biji kopi robusta yang diseduh panas. Pahitnya tegas, aromanya kuat, dan rasanya mantap untuk menemani obrolan panjang.','Kopi robusta|Air panas',[1,5,1]],
+  'Hot Americano':['Espresso yang dipadukan dengan air panas. Bersih, ringan, dan hangat di tangan, rasa kopinya tetap terasa jelas.','Espresso|Air panas',[1,4,1]],
+  'Hot Caffe Latte':['Espresso dengan susu panas yang di-steam dan lapisan foam halus di atasnya. Hangat, lembut, dan creamy, klasik yang tidak pernah salah.','Espresso|Susu steam|Foam susu',[3,3,5]],
   /* Non Coffee */
-  'Lemon Tea':['Iced tea with lemon syrup and fresh lemon. Refreshing with a balanced sweet-sour taste.','Lemon syrup|Sugar|Tea|Ice|Lemon',[3,1,1]],
-  'Lychee Tea':['Iced tea with lychee syrup and lychee fruit. Sweet, fresh, and fragrant.','Lychee syrup|Sugar|Tea|Ice|Lychee',[4,1,1]],
-  'Ice Chocolate':['Rich chocolate with cold milk. Sweet and creamy.','Sugar|Chocolate|Milk|Ice',[4,2,4]],
-  'Iced Tea':['Freshly brewed iced tea with just the right sweetness. The perfect partner for a meal.','Tea|Sugar|Ice',[3,2,1]],
-  'Le Minerale':['Bottled mineral water, served cold and refreshing.','Mineral water',null],
-  'Ice Thai Tea':['Thai tea with milk. Sweet, spiced, and cold.','Sugar|Thai tea|Ice|Milk',[4,3,4]],
-  /* Herbal Drinks */
-  'Jahe Madu':['Ginger wedang with honey. Warms the throat, naturally sweet.','Ginger|Honey|Water',[3,4,1]],
-  'Wedang Uwuh':['A traditional herbal drink with sappanwood and ginger, served warm.','Wedang uwuh herbs',[3,3,1]],
-  'Wedang Serai Lemon':['A fresh and calming brew of lemongrass and lemon.','Lemongrass|Lemon|Ginger|Sugar',[3,3,1]],
-  'Jahe Susu':['Warm ginger with milk. Smooth and comforting.','Ginger|Milk|Sugar|Water',[3,3,4]],
-  'Teh Rempah':['Tea with cinnamon, cloves, and ginger. Fragrant and warm.','Tea|Cinnamon|Cloves|Ginger',[2,3,1]],
-  /* Rice Dishes */
-  'Nasi Goreng Special':['House-spiced fried rice with a sunny-side-up egg, crackers, and slices of tomato, cucumber, and lettuce.','Rice|Sunny-side-up egg|Crackers|Tomato, cucumber, lettuce',null],
-  'Nasi Goreng Hainan':['Savory fried rice with chicken broth aroma, served with crackers and cucumber.','Rice|Chicken broth|Crackers|Cucumber',null],
-  'Nasi Ayam Sambal Matah':['Rice with fried chicken and fresh sambal matah of lemongrass and shallots.','Rice|Fried chicken|Sambal matah|Fresh vegetables',null],
-  'Nasi Ayam Geprek':['Crispy chicken smashed with spicy shallot sambal, served with warm rice.','Rice|Crispy chicken|Shallot sambal|Fresh vegetables',null],
-  'Nasi Ayam Katsu':['Crunchy chicken katsu with katsu sauce and mayo over warm rice.','Rice|Chicken katsu|Katsu sauce|Mayonnaise',null],
-  'Chicken Salted Egg':['Crispy chicken coated in savory, creamy salted egg sauce.','Rice|Crispy chicken|Salted egg sauce|Curry leaves',null],
-  'Chicken Black Pepper Rice':['Stir-fried chicken in black pepper sauce with onions, over rice.','Rice|Chicken|Black pepper sauce|Onion',null],
-  'Chicken Teriyaki Rice':['Chicken in sweet-savory teriyaki sauce sprinkled with sesame.','Rice|Chicken|Teriyaki sauce|Sesame',null],
-  /* Noodle Dishes */
-  'Mie Creamy Chicken':['Noodles with chicken and a savory cream sauce, topped with nori.','Noodles|Chicken|Cream sauce|Nori',null],
-  'Mie Chili Chicken':['Noodles with chicken in a sweet and spicy chili sauce.','Noodles|Chicken|Chili sauce|Vegetables',null],
-  'Mie Kuah / Goreng Special':['Soup or fried noodles with egg and vegetables, in the PW kitchen\'s special seasoning.','Noodles|Egg|Vegetables|Special seasoning',null],
-  /* Favorite Snacks */
-  'Cheesy Fries':['French fries with cheese sauce and a sprinkle of cheese.','Potato|Cheese sauce|Cheese powder',null],
-  'Sosis Kentang':['Sausage and french fries, perfect for sharing.','Sausage|French fries|Chili sauce',null],
-  'Tempe Mendoan':['Thin tempeh in seasoned batter, fried half-done, served with sweet soy chili dip.','Tempeh|Seasoned batter|Sweet soy chili dip',null],
-  'Pisang Goreng Keju':['Crispy fried banana with grated cheese and sweetened condensed milk.','Banana|Cheese|Sweetened condensed milk',null],
-  'Snack Platter':['A mixed snack platter to share: nuggets, fries, and more.','Nuggets|French fries|Sausage|Sauces',null],
-  'Kentang Goreng Original':['Crispy salted french fries, served with chili sauce.','Potato|Salt|Chili sauce',null]
+  'Lemon Tea':['Teh dingin dengan sirup lemon dan irisan lemon segar. Asam manisnya seimbang, ringan, dan menyegarkan, terutama di siang hari yang panas.','Teh|Sirup lemon|Gula|Irisan lemon|Es batu',[3,1,1]],
+  'Lychee Tea':['Teh dingin dengan sirup leci dan buah leci. Manis, segar, dan harum bunga, minuman andalan yang selalu bikin senang.','Teh|Sirup leci|Gula|Buah leci|Es batu',[4,1,1]],
+  'Ice Chocolate':['Coklat pekat yang dikocok bersama susu dingin. Manis, creamy, dan lembut di lidah, favorit semua umur.','Coklat bubuk|Susu|Es batu',[4,2,4]],
+  'Iced Tea':['Es teh segar dengan manis yang pas. Teman paling pas untuk menikmati makan siang maupun makan malam.','Teh|Gula cair|Es batu',[3,2,1]],
+  'Le Minerale':['Air mineral dalam kemasan botol, disajikan dingin dan menyegarkan.','Air mineral',null],
+  'Ice Thai Tea':['Teh Thailand khas berwarna jingga dengan susu. Manis, wangi rempah, dan dingin, dikocok sampai rata supaya rasanya pekat dan creamy.','Thai tea|Gula cair|Susu UHT|Es batu',[4,3,4]],
+  /* Minuman Rempah */
+  'Jahe Madu':['Wedang jahe hangat dengan madu. Menghangatkan tenggorokan dan badan, dengan manis alami yang menenangkan.','Jahe|Madu|Air panas',[3,4,1]],
+  'Wedang Uwuh':['Minuman tradisional khas Yogyakarta dari racikan rempah pilihan. Hangat, harum, dan menyegarkan, dinikmati dengan gula batu.','Rempah uwuh|Gula batu|Air panas',[3,3,1]],
+  'Wedang Serai Lemon':['Seduhan serai segar, madu, dan irisan lemon. Wangi, hangat, dan menenangkan, kesegaran yang pas setelah seharian beraktivitas.','Serai|Madu lemon|Irisan lemon|Sirup lemon|Gula',[3,3,1]],
+  'Jahe Susu':['Jahe hangat yang berpadu dengan susu dan manisnya susu kental. Lembut, gurih, dan menghangatkan badan, rasanya bikin nyaman.','Jahe|Susu UHT|Susu kental manis|Gula cair|Air panas',[3,3,4]],
+  'Teh Rempah':['Teh hangat yang diracik dengan jahe, kayu manis, pala, cengkeh, dan madu. Wanginya khas dan rasanya hangat. Gula aren disajikan terpisah, silakan atur manisnya sendiri.','Teh|Madu|Jahe|Kayu manis|Pala|Cengkeh|Gula aren (terpisah)',[2,3,1]],
+  /* Menu Nasi */
+  'Nasi Goreng Special':['Nasi goreng berbumbu khas dapur PW dengan telur mata sapi yang gurih. Disajikan bersama kerupuk renyah serta segarnya tomat, timun, dan selada.','Nasi goreng|Telur mata sapi|Kerupuk|Tomat, timun, selada',null],
+  'Nasi Goreng Hainan':['Nasi goreng ala Hainan yang gurih dan ringan, dimasak bersama telur, wortel, dan kacang polong. Ditemani kerupuk, tomat, timun, dan selada.','Nasi goreng|Telur|Wortel & kacang polong|Kerupuk|Tomat, timun, selada',null],
+  'Nasi Ayam Sambal Matah':['Ayam goreng krispi dengan sambal matah segar dari irisan bawang merah dan cabai. Pedas, segar, dan wangi, disajikan bersama nasi hangat.','Nasi|Ayam goreng krispi|Sambal matah|Bawang goreng|Tomat, timun, selada',null],
+  'Nasi Ayam Geprek':['Ayam krispi yang digeprek dengan sambal cabai merah segar yang pedas menggoda. Cocok untuk kamu yang suka pedas, dinikmati dengan nasi hangat.','Nasi|Ayam krispi geprek|Sambal cabai|Bawang goreng|Tomat, timun',null],
+  'Nasi Ayam Katsu':['Ayam katsu berbalut tepung roti yang renyah, dengan saus katsu dan siraman mayones. Gurih manis, disajikan bersama nasi hangat.','Nasi|Ayam katsu|Saus katsu|Mayones|Wijen|Tomat, timun',null],
+  'Chicken Salted Egg':['Ayam krispi yang dibalut saus telur asin yang gurih dan creamy, harum dengan daun kari. Salah satu menu andalan yang paling banyak dipesan.','Nasi|Ayam krispi|Saus telur asin|Daun kari|Tomat, timun, selada',null],
+  'Chicken Black Pepper Rice':['Ayam krispi yang ditumis dengan saus lada hitam yang pekat, ditemani bawang bombay dan potongan cabai. Gurih, harum, dan sedikit pedas di atas nasi hangat.','Nasi|Ayam krispi|Saus lada hitam|Bawang bombay|Cabai merah & hijau|Tomat, timun, selada',null],
+  'Chicken Teriyaki Rice':['Ayam krispi dalam saus teriyaki yang manis gurih dan mengkilap, ditumis bersama bawang putih dan potongan cabai. Disajikan di atas nasi hangat.','Nasi|Ayam krispi|Saus teriyaki|Bawang putih|Cabai merah & hijau|Tomat, timun, selada',null],
+  /* Menu Mie */
+  'Mie Creamy Chicken':['Mie pipih yang lembut dalam saus krim gurih, bersama potongan ayam krispi dan taburan peterseli. Creamy, kaya rasa, dan mengenyangkan.','Mie|Ayam krispi|Saus krim|Peterseli',null],
+  'Mie Chili Chicken':['Mie goreng pedas dengan ayam suwir, taburan daun bawang, dan bawang goreng. Pedasnya nendang dan bikin nambah terus.','Mie|Ayam suwir|Saus cabai|Daun bawang|Bawang goreng',null],
+  'Mie Kuah / Goreng Special':['Pilih mie kuah hangat atau mie goreng, keduanya dengan telur mata sapi, sayuran segar, dan bumbu spesial dapur PW. Kuahnya gurih dan menghangatkan.','Mie|Telur mata sapi|Sayur sawi|Tomat|Bumbu spesial|Ayam suwir (mie kuah)',null],
+  /* Cemilan Favorit */
+  'Cheesy Fries':['Kentang goreng renyah dengan saus keju yang lumer. Gurih, creamy, dan susah berhenti, cemilan yang cocok untuk dinikmati bersama teman.','Kentang goreng|Saus keju',null],
+  'Sosis Kentang':['Kentang goreng renyah ditemani potongan sosis yang gurih, dengan saus sambal dan saus tomat. Pas untuk dimakan ramai-ramai.','Kentang goreng|Sosis|Saus sambal|Saus tomat',null],
+  'Tempe Mendoan':['Tempe tipis berbalut tepung bumbu, digoreng setengah matang agar tetap lembut. Dinikmati dengan kecap pedas berisi irisan cabai.','Tempe|Tepung bumbu|Kecap pedas',null],
+  'Pisang Goreng Keju':['Pisang goreng yang hangat dan renyah, ditaburi keju parut yang gurih dan disiram saus coklat. Perpaduan manis dan gurih yang selalu juara.','Pisang|Keju parut|Saus coklat',null],
+  'Snack Platter':['Piring cemilan komplet untuk berbagi: kentang goreng, sosis, dan nugget stick, ditemani saus sambal dan saus tomat. Lengkap untuk ngobrol bersama.','Kentang goreng|Sosis|Nugget stick|Saus sambal|Saus tomat',null],
+  'Kentang Goreng Original':['Kentang goreng renyah di luar dan lembut di dalam, dengan taburan garam. Disajikan bersama saus sambal.','Kentang goreng|Garam|Saus sambal',null]
 };
 
 const IMGALIAS = {'Wedang Uwuh': 'wedang-serai-lemon', 'Kopi Tubruk': 'kopi-tubruk', 'Kopi Robusta': 'kopi-robusta', 'Jahe Susu': 'jahe-susu', 'Jahe Madu': 'jahe-madu', 'Wedang Serai Lemon': 'wedang-serai-lemon', 'Teh Rempah': 'teh-rempah', 'Nasi Goreng Hainan': 'nasi-goreng-hainan', 'Nasi Goreng Special': 'nasi-goreng-special', 'Nasi Ayam Sambal Matah': 'nasi-ayam-sambal-matah', 'Nasi Ayam Geprek': 'nasi-ayam-geprek', 'Chicken Black Pepper Rice': 'chicken-black-pepper-rice', 'Chicken Teriyaki Rice': 'chicken-teriyaki-rice', 'Chicken Salted Egg': 'chicken-salted-egg', 'Nasi Ayam Katsu': 'nasi-ayam-katsu', 'Mie Kuah / Goreng Special': 'mie-kuah-goreng-special', 'Mie Chili Chicken': 'mie-chili-chicken', 'Mie Creamy Chicken': 'mie-creamy-chicken', 'Kentang Goreng Original': 'kentang-goreng-original', 'Pisang Goreng Keju': 'pisang-goreng-keju', 'Cheesy Fries': 'cheesy-fries', 'Sosis Kentang': 'sosis-kentang', 'Snack Platter': 'snack-platter'};   // nama tampilan -> kunci file foto
