@@ -224,6 +224,8 @@ git push
 
 **Perubahan v3.31** — Whipped cream kini tercantum di tiga menu sesuai resep barista: Sea Salt Caramel, Vanilla Cloud, dan Creamy Aren. Deskripsi Wedang Uwuh disesuaikan dengan fotonya.
 
+**Perubahan v3.32** — Foto Wedang Uwuh diganti dengan foto asli (img/cup-wedang-uwuh.webp dan img/th-wedang-uwuh.webp), dan deskripsinya disesuaikan lagi.
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
