@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PW Coffee — Coffee, Food &amp; Chill | Semarang</title>
-<meta name="description" content="Menu PW Coffee Semarang Barat: matcha, kopi, nasi, mie, dan cemilan. Lihat minuman dalam 3D. Buka Selasa–Minggu 10.00–23.00, Senin 10.00–17.00 WIB.">
+<meta name="description" content="Menu PW Coffee Semarang Barat: matcha, kopi, nasi, mie, dan cemilan. Lihat minuman dalam 3D. Buka setiap hari 10.00–23.00 WIB.">
 <meta name="theme-color" content="#6f8a3d">
 <meta property="og:title" content="PW Coffee — Coffee, Food &amp; Chill">
-<meta property="og:description" content="Menu lengkap PW Coffee, Semarang Barat. Buka Selasa–Minggu 10.00–23.00, Senin 10.00–17.00 WIB.">
+<meta property="og:description" content="Menu lengkap PW Coffee, Semarang Barat. Buka setiap hari 10.00–23.00 WIB.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/logo-pw-360.png">
 <link rel="icon" type="image/png" href="img/logo-pw-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anton&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "PW Coffee", "description": "PW Coffee, Coffee, Food & Chill di Semarang Barat.", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Puspowarno Selatan III No.63, Salamanmloyo", "addressLocality": "Semarang", "addressRegion": "Jawa Tengah", "postalCode": "50149", "addressCountry": "ID"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "23:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday"], "opens": "10:00", "closes": "17:00"}], "sameAs": ["https://instagram.com/pwcoffee.smg"], "foundingDate": "2021"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "PW Coffee", "description": "PW Coffee, Coffee, Food & Chill di Semarang Barat.", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Puspowarno Selatan III No.63, Salamanmloyo", "addressLocality": "Semarang", "addressRegion": "Jawa Tengah", "postalCode": "50149", "addressCountry": "ID"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "23:00"}], "sameAs": ["https://instagram.com/pwcoffee.smg"], "foundingDate": "2021"}</script>
 <style>
 :root{
   --cream:#f6f0e0; --paper:#fffcf3; --oat:#ebe1c8; --ink:#33241a; --ink2:#6b5646;
@@ -929,7 +929,7 @@ dialog.detail::backdrop{background:rgba(36,24,16,.55);backdrop-filter:blur(5px)}
       <div class="hrs-wrap"><div id="dial" class="hrs" aria-live="polite"></div></div>
       <div class="vtx">
         <span class="eyebrow">Kunjungi Kami</span>
-        <h2>Selasa – Minggu 10.00 – 23.00 WIB, Senin 10.00 – 17.00 WIB.</h2>
+        <h2>Buka setiap hari, 10.00 – 23.00 WIB.</h2>
         <address>Jl. Puspowarno Selatan III No.63, Salamanmloyo, Semarang Barat, Semarang 50149</address>
         <div class="vbtn">
           <a class="cta" href="https://www.google.com/maps/search/?api=1&query=PW+Coffee+Jl.+Puspowarno+Selatan+III+No.63+Semarang" target="_blank" rel="noopener">Buka di Google Maps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -968,7 +968,7 @@ const SCENE = {"Ice Matcha Latte": {"word": "MATCHA", "scene": ["#C3D27E", "#8DA
    DETAIL[nama] = ['deskripsi', 'bahan1|bahan2|...', [manis, kuat, creamy] (1-5) atau null]
    ============================================================ */
 const BEST = new Set(['Ice Matcha Latte','Matcha Cocoa Brown','Hot Coffee Latte','Butterscotch','Ice Chocolate','Lychee Tea','Wedang Serai Lemon','Chicken Salted Egg','Nasi Goreng Special','Vanilla Cloud','Mie Creamy Chicken','Pisang Goreng Keju']);
-const OPEN = 10, CLOSE = 23, CLOSE_MON = 17;           // jam buka WIB
+const OPEN = 10, CLOSE = 23, CLOSE_MON = 23;           // jam buka WIB
 const MENU = [
   { id:'matcha', t:'Matcha Series', short:'Matcha', grp:'minuman', tone:'matcha', ic:'leaf', cols:['Large'], note:'Hanya ukuran Large', items:[
     ['Ice Matcha Latte',17],['Matcha Caramel Milk',17],['Coconut Matcha Latte',17],['Matcha Honey Latte',17],
@@ -1729,8 +1729,8 @@ function drawDial(s) {
       <div class="hrs-tk"><span style="left:0">00</span><span style="left:25%">06</span><span style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div>
     </div>
     <p class="hrs-now"><b>Sekarang ${clock(t)}.</b> ${s.sub}.</p>
-    <div class="hrs-days" aria-label="Buka setiap hari, Senin sampai pukul 17.00">${order.map(k => `<span class="${k === 1 ? 'half' : ''}${k === s.d ? ' today' : ''}">${DAYS[k]}</span>`).join('')}</div>
-    <p class="hrs-all">Selasa – Minggu, 10.00 – 23.00 WIB. <b>Senin 10.00 – 17.00 WIB.</b></p>`;
+    <div class="hrs-days" aria-label="Buka setiap hari, pukul 10.00 sampai 23.00">${order.map(k => `<span class="${k === s.d ? ' today' : ''}">${DAYS[k]}</span>`).join('')}</div>
+    <p class="hrs-all"><b>Buka setiap hari</b>, 10.00 – 23.00 WIB.</p>`;
 }
 function paintStatus() { const s = statusNow(); $('#status').classList.toggle('open', s.open); $('#statusTxt').textContent = s.txt; drawDial(s); }
 paintStatus(); setInterval(paintStatus, 60000);

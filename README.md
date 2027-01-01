@@ -230,6 +230,10 @@ git push
 
 **Perubahan v3.34** — Typo diperbaiki: 'Hot Caffe Latte' menjadi 'Hot Coffee Latte'. Foto tetap sama.
 
+**Perubahan v3.35**: jam buka kini setiap hari 10.00 – 23.00 WIB (Senin tidak lagi tutup 17.00). Diubah di status buka, jam melingkar, bagian Kunjungi Kami, dan data SEO.
+
+**Perubahan v3.36**: deskripsi Google dan pratinjau link juga memakai jam baru (setiap hari 10.00–23.00 WIB).
+
 **Cara mengganti bahan melayang PW Chicken**
 1. Siapkan foto bahan dengan latar putih (atau sudah transparan). Potong latarnya lalu simpan sebagai `.webp` di `img/pwc/`, misalnya `cabai-baru.webp`.
 2. Di `index.html` cari `const PWIMG` dan tambahkan `'cabai-baru':[lebar,tinggi]` (ukuran piksel fotonya).
